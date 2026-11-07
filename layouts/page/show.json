@@ -62,38 +62,21 @@
             {
                 "type": "layout",
                 "name": "Container",
-                "responsive": {
-                    "portable": {
-                        "props": {
-                            "className": "py-6 px-4"
-                        }
-                    }
-                },
                 "props": {
-                    "className": "py-12"
+                    "className": "mg-article"
                 },
                 "children": [
                     {
                         "type": "basic",
                         "name": "Div",
-                        "props": {
-                            "className": "max-w-3xl mx-auto"
-                        },
                         "children": [
                             {
                                 "id": "page_content_card",
                                 "type": "basic",
                                 "name": "Div",
                                 "if": "{{page?.data}}",
-                                "responsive": {
-                                    "portable": {
-                                        "props": {
-                                            "className": "bg-white dark:bg-gray-800 rounded-lg shadow p-5"
-                                        }
-                                    }
-                                },
                                 "props": {
-                                    "className": "bg-white dark:bg-gray-800 rounded-lg shadow p-10"
+                                    "className": "mg-article-card"
                                 },
                                 "children": [
                                     {
@@ -121,95 +104,88 @@
                                         ]
                                     },
                                     {
+                                        "comment": "문서 머리 — 글 보기와 같은 매거진 머리말. 관리 권한이 있으면 판 번호와 [수정] 단추를 함께 보인다.",
                                         "type": "basic",
                                         "name": "Div",
-                                        "responsive": {
-                                            "portable": {
-                                                "props": {
-                                                    "className": "flex flex-wrap items-center justify-between gap-2 mb-3"
-                                                }
-                                            }
-                                        },
                                         "props": {
-                                            "className": "flex flex-wrap items-center justify-between gap-2 mb-4"
+                                            "className": "mg-article-head"
                                         },
                                         "children": [
                                             {
-                                                "comment": "제목은 판 번호 배지와 같은 flex 줄이라 줄어들 수 있게(min-w-0) 하고 아무 데서나 줄을 바꾼다(#143).",
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-kicker"
+                                                },
+                                                "text": "$t:magazine.footer_blog"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H1",
+                                                "props": {
+                                                    "className": "mg-article-title"
+                                                },
+                                                "text": "{{page?.data?.title ?? ''}}"
+                                            },
+                                            {
                                                 "type": "basic",
                                                 "name": "Div",
                                                 "props": {
-                                                    "className": "flex flex-wrap items-center gap-2 min-w-0"
+                                                    "className": "mg-byline"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
-                                                        "name": "H1",
-                                                        "responsive": {
-                                                            "portable": {
-                                                                "props": {
-                                                                    "className": "text-xl font-bold text-gray-900 dark:text-white min-w-0 wrap-anywhere"
-                                                                }
-                                                            }
-                                                        },
+                                                        "name": "Div",
                                                         "props": {
-                                                            "className": "text-2xl font-bold text-gray-900 dark:text-white min-w-0 wrap-anywhere"
+                                                            "className": "mg-meta"
                                                         },
-                                                        "text": "{{page?.data?.title ?? ''}}"
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{page?.data?.published_at}}",
+                                                                "text": "{{page?.data?.published_at | date}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{page?.data?.abilities?.can_update === true}}",
+                                                                "props": {
+                                                                    "className": "mg-tag mg-tag-muted"
+                                                                },
+                                                                "text": "v{{page?.data?.current_version ?? 1}}"
+                                                            }
+                                                        ]
                                                     },
                                                     {
+                                                        "id": "page_admin_edit_button",
                                                         "type": "basic",
-                                                        "name": "Span",
+                                                        "name": "A",
                                                         "if": "{{page?.data?.abilities?.can_update === true}}",
                                                         "props": {
-                                                            "className": "px-2 py-0.5 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded"
+                                                            "href": "/admin/pages/{{page?.data?.id}}/edit",
+                                                            "className": "mg-btn mg-btn-line"
                                                         },
-                                                        "text": "v{{page?.data?.current_version ?? 1}}"
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "id": "page_admin_edit_button",
-                                                "type": "basic",
-                                                "name": "A",
-                                                "if": "{{page?.data?.abilities?.can_update === true}}",
-                                                "props": {
-                                                    "href": "/admin/pages/{{page?.data?.id}}/edit",
-                                                    "className": "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors no-underline"
-                                                },
-                                                "children": [
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Icon",
-                                                        "props": {
-                                                            "name": "pencil",
-                                                            "className": "text-xs"
-                                                        }
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Span",
-                                                        "text": "$t:user.page.admin_edit"
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "pencil",
+                                                                    "size": "sm"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:user.page.admin_edit"
+                                                            }
+                                                        ]
                                                     }
                                                 ]
                                             }
                                         ]
-                                    },
-                                    {
-                                        "type": "basic",
-                                        "name": "P",
-                                        "if": "{{page?.data?.published_at}}",
-                                        "responsive": {
-                                            "portable": {
-                                                "props": {
-                                                    "className": "text-sm text-gray-500 dark:text-gray-400 mb-4"
-                                                }
-                                            }
-                                        },
-                                        "props": {
-                                            "className": "text-sm text-gray-500 dark:text-gray-400 mb-6"
-                                        },
-                                        "text": "$t:user.page.published_at: {{page?.data?.published_at | date}}"
                                     },
                                     {
                                         "id": "page_html_content",
@@ -218,7 +194,7 @@
                                         "props": {
                                             "content": "{{page?.data?.content ?? ''}}",
                                             "isHtml": "{{(page?.data?.content_mode ?? 'html') === 'html'}}",
-                                            "className": "text-gray-700 dark:text-gray-300"
+                                            "className": "prose dark:prose-invert max-w-none mg-prose mg-article-body"
                                         },
                                         "default": [
                                             {
@@ -227,7 +203,7 @@
                                                 "props": {
                                                     "content": "{{page?.data?.content ?? ''}}",
                                                     "isHtml": "{{(page?.data?.content_mode ?? 'html') === 'html'}}",
-                                                    "className": "text-gray-700 dark:text-gray-300"
+                                                    "className": "prose dark:prose-invert max-w-none mg-prose mg-article-body"
                                                 }
                                             }
                                         ]
@@ -477,15 +453,8 @@
                                 "type": "basic",
                                 "name": "Div",
                                 "if": "{{page?.data}}",
-                                "responsive": {
-                                    "portable": {
-                                        "props": {
-                                            "className": "mt-6 text-center"
-                                        }
-                                    }
-                                },
                                 "props": {
-                                    "className": "mt-8 text-center"
+                                    "className": "mg-article-bar"
                                 },
                                 "children": [
                                     {
@@ -499,7 +468,7 @@
                                         ],
                                         "props": {
                                             "href": "/",
-                                            "className": "inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white cursor-pointer"
+                                            "className": "mg-more"
                                         },
                                         "children": [
                                             {
