@@ -136,25 +136,39 @@
                                         "type": "basic",
                                         "name": "Div",
                                         "props": {
-                                            "className": "flex items-center gap-2 mb-6"
+                                            "className": "mg-page-head mg-page-head-sm"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
-                                                "name": "Icon",
+                                                "name": "Span",
                                                 "props": {
-                                                    "name": "user",
-                                                    "size": "xl",
-                                                    "className": "text-gray-900 dark:text-white"
-                                                }
+                                                    "className": "mg-kicker"
+                                                },
+                                                "text": "$t:magazine.kicker_people"
                                             },
                                             {
                                                 "type": "basic",
                                                 "name": "H1",
                                                 "props": {
-                                                    "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                                    "className": "mg-page-title"
                                                 },
-                                                "text": "$t:user.profile.page_title"
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "🙂"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:user.profile.page_title"
+                                                    }
+                                                ]
                                             }
                                         ]
                                     },
@@ -378,7 +392,7 @@
                                                         "type": "basic",
                                                         "name": "Div",
                                                         "props": {
-                                                            "className": "text-3xl font-bold text-green-600 dark:text-green-400"
+                                                            "className": "text-3xl font-bold text-gray-900 dark:text-white"
                                                         },
                                                         "text": "{{postStats.data?.comments_count ?? 0 | number}}"
                                                     },

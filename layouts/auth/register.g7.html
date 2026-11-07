@@ -28,8 +28,12 @@
     <flex data-type="layout" data-blur-until-loaded="{{_global?.currentUser?.uuid}}" justify="center" class="min-h-[60vh] py-12">
       <include src="partials/auth/_redirect_if_logged_in.g7.html"/>
       <!-- 회원가입 폼 -->
-      <div class="w-full max-w-md p-8 bg-white dark:bg-gray-800 rounded-lg shadow">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">$t:auth.register.title</h2>
+      <div class="mg-auth">
+        <div class="mg-auth-head">
+          <span class="mg-auth-emoji" aria-hidden="true">🌱</span>
+          <h1 class="mg-auth-title">$t:magazine.register_title</h1>
+          <p class="mg-auth-desc">$t:magazine.register_desc</p>
+        </div>
         <include src="partials/auth/_register_form.g7.html"/>
         <div class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
           <span>$t:auth.already_member</span>

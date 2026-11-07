@@ -133,7 +133,7 @@
         </div>
         <!-- 회원 비밀글 - 비로그인 시 로그인 안내 -->
         <div data-if="{{post?.data?.content === null &amp;&amp; !post?.data?.is_guest_post &amp;&amp; !_global.currentUser?.uuid &amp;&amp; post?.data?.status !== 'blinded'}}" class="text-center py-12">
-          <icon name="lock" size="3x" class="mx-auto text-gray-500 dark:text-gray-500 mb-4"/>
+          <span class="mg-empty-emoji" aria-hidden="true">🔒</span>
           <p class="text-gray-600 dark:text-gray-400 mb-6">$t:board.secret_post_login_required</p>
           <button type="button" class="px-6 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 cursor-pointer">
             <on type="click">
@@ -144,12 +144,12 @@
         </div>
         <!-- 회원 비밀글 - 로그인했으나 권한 없음 -->
         <div data-if="{{post?.data?.content === null &amp;&amp; !post?.data?.is_guest_post &amp;&amp; _global.currentUser?.uuid &amp;&amp; post?.data?.status !== 'blinded'}}" class="text-center py-12">
-          <icon name="lock" size="3x" class="mx-auto text-gray-500 dark:text-gray-500 mb-4"/>
+          <span class="mg-empty-emoji" aria-hidden="true">🔒</span>
           <p class="text-gray-600 dark:text-gray-400">$t:board.secret_post_no_permission</p>
         </div>
         <!-- 비회원 비밀글 - 비밀번호 입력 필요 -->
         <div data-if="{{post?.data?.content === null &amp;&amp; post?.data?.is_guest_post &amp;&amp; post?.data?.status !== 'blinded'}}" class="text-center py-12">
-          <icon name="lock" size="3x" class="mx-auto text-gray-500 dark:text-gray-500 mb-4"/>
+          <span class="mg-empty-emoji" aria-hidden="true">🔒</span>
           <p class="text-gray-600 dark:text-gray-400 mb-6">$t:board.secret_post_locked</p>
           <!-- 비밀번호 입력 폼 -->
           <form data-key="secretPasswordForm" id="secretPasswordForm" class="max-w-md mx-auto">
@@ -400,7 +400,7 @@
     <!-- 댓글 조회 권한 없음 안내 (댓글 기능 활성화 + 조회 권한 X) -->
     <div data-if="{{post?.data?.board?.use_comment &amp;&amp; !post?.data?.abilities?.can_read_comments &amp;&amp; (!post?.data?.is_secret || post?.data?.content !== null)}}" class="mt-6 bg-white dark:bg-gray-800 rounded-lg">
       <div class="px-6 py-8 text-center">
-        <icon name="lock" size="xl" class="mx-auto text-gray-500 dark:text-gray-500 mb-3"/>
+        <span class="mg-empty-emoji" aria-hidden="true">🔒</span>
         <p class="text-gray-500 dark:text-gray-400">$t:board.no_comment_read_permission</p>
       </div>
     </div>

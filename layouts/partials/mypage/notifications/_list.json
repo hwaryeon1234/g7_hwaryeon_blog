@@ -499,11 +499,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "bell-off",
-                                "className": "text-5xl mx-auto text-gray-500 dark:text-gray-500 mb-3"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "🔕"
                         },
                         {
                             "type": "basic",

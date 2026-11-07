@@ -74,12 +74,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "file-text",
-                                "size": "lg",
-                                "className": "mx-auto text-gray-500 dark:text-gray-500 mb-2"
-                            }
+                                "className": "mg-stat-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "📝"
                         },
                         {
                             "type": "basic",
@@ -109,12 +109,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "comment",
-                                "size": "lg",
-                                "className": "mx-auto text-gray-500 dark:text-gray-500 mb-2"
-                            }
+                                "className": "mg-stat-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "💬"
                         },
                         {
                             "type": "basic",
@@ -144,12 +144,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "eye",
-                                "size": "lg",
-                                "className": "mx-auto text-gray-500 dark:text-gray-500 mb-2"
-                            }
+                                "className": "mg-stat-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "👀"
                         },
                         {
                             "type": "basic",
@@ -179,12 +179,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "heart",
-                                "size": "lg",
-                                "className": "mx-auto text-gray-500 dark:text-gray-500 mb-2"
-                            }
+                                "className": "mg-stat-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "❤️"
                         },
                         {
                             "type": "basic",
@@ -214,12 +214,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "flag",
-                                "size": "lg",
-                                "className": "mx-auto text-gray-500 dark:text-gray-500 mb-2"
-                            }
+                                "className": "mg-stat-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "🚩"
                         },
                         {
                             "type": "basic",

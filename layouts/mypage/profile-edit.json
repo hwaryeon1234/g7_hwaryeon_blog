@@ -293,25 +293,39 @@
                                 "type": "basic",
                                 "name": "Div",
                                 "props": {
-                                    "className": "flex items-center gap-2 mb-6"
+                                    "className": "mg-page-head mg-page-head-sm"
                                 },
                                 "children": [
                                     {
                                         "type": "basic",
-                                        "name": "Icon",
+                                        "name": "Span",
                                         "props": {
-                                            "name": "pen-to-square",
-                                            "size": "xl",
-                                            "className": "text-gray-900 dark:text-white"
-                                        }
+                                            "className": "mg-kicker"
+                                        },
+                                        "text": "$t:magazine.kicker_my"
                                     },
                                     {
                                         "type": "basic",
                                         "name": "H1",
                                         "props": {
-                                            "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                            "className": "mg-page-title"
                                         },
-                                        "text": "$t:mypage.profile_edit_title"
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-emoji",
+                                                    "aria-hidden": "true"
+                                                },
+                                                "text": "✏️"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "text": "$t:mypage.profile_edit_title"
+                                            }
+                                        ]
                                     }
                                 ]
                             },

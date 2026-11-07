@@ -15,8 +15,12 @@
       </on>
       <include src="partials/auth/_redirect_if_logged_in.g7.html"/>
       <!-- 로그인 폼 -->
-      <div class="w-full max-w-md p-8 bg-white dark:bg-gray-800 rounded-lg shadow">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">$t:auth.login</h2>
+      <div class="mg-auth">
+        <div class="mg-auth-head">
+          <span class="mg-auth-emoji" aria-hidden="true">👋</span>
+          <h1 class="mg-auth-title">$t:magazine.login_title</h1>
+          <p class="mg-auth-desc">$t:magazine.login_desc</p>
+        </div>
         <include src="partials/auth/_login_form.g7.html"/>
         <!-- 하단 링크 영역 -->
         <div class="mt-4 flex items-center justify-between text-sm">

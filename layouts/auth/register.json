@@ -81,16 +81,42 @@
                         "type": "basic",
                         "name": "Div",
                         "props": {
-                            "className": "w-full max-w-md p-8 bg-white dark:bg-gray-800 rounded-lg shadow"
+                            "className": "mg-auth"
                         },
                         "children": [
                             {
                                 "type": "basic",
-                                "name": "H2",
+                                "name": "Div",
                                 "props": {
-                                    "className": "text-2xl font-bold text-gray-900 dark:text-white mb-6"
+                                    "className": "mg-auth-head"
                                 },
-                                "text": "$t:auth.register.title"
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "mg-auth-emoji",
+                                            "aria-hidden": "true"
+                                        },
+                                        "text": "🌱"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "H1",
+                                        "props": {
+                                            "className": "mg-auth-title"
+                                        },
+                                        "text": "$t:magazine.register_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "mg-auth-desc"
+                                        },
+                                        "text": "$t:magazine.register_desc"
+                                    }
+                                ]
                             },
                             {
                                 "partial": "partials/auth/_register_form.json"

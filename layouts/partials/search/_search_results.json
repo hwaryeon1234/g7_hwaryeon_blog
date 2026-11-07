@@ -54,11 +54,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "file-text",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "📄"
                         }
                     ]
                 },
@@ -98,11 +99,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "triangle-exclamation",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "⚠️"
                         }
                     ]
                 },
@@ -153,11 +155,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "file-alt",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "📄"
                         }
                     ]
                 },
@@ -197,11 +200,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "triangle-exclamation",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "⚠️"
                         }
                     ]
                 },

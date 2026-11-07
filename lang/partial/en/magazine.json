@@ -48,5 +48,13 @@
   "topics_title_emoji": "🗂️ Browse by topic",
   "popular_title_emoji": "🔥 Most read",
   "boards_title_emoji": "🗂️ All topics",
-  "footer_hello": "Have a lovely day ☕"
+  "footer_hello": "Have a lovely day ☕",
+  "kicker_my": "My space",
+  "kicker_people": "People",
+  "search_title": "Search",
+  "login_title": "Welcome back",
+  "login_desc": "Log in to keep commenting and saving posts.",
+  "register_title": "Nice to meet you",
+  "register_desc": "Join to leave comments and save the posts you like.",
+  "no_comments": "No comments yet. Be the first to say hello."
 }

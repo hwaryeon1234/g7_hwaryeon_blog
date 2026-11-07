@@ -2531,3 +2531,162 @@
 .dark .mg-root button.dark\:bg-white:hover {
   background-color: var(--mg-accent-strong);
 }
+
+/* ───────────────────────── 기본 템플릿 냄새 지우기 (1.2.0) ─────────────────────────
+ * 물려받은 화면(마이페이지·로그인·검색·댓글·프로필)을 홈·게시판과 같은 말투로: 이모지 머리, 따뜻한 띠,
+ * 둥근 카드, 회색 큰 아이콘 대신 이모지. */
+
+.mg-page-head-sm {
+  padding: 32px 0 20px;
+}
+
+/* 로그인·가입·비밀번호 찾기 카드 */
+.mg-auth {
+  width: 100%;
+  max-width: 440px;
+  padding: 0 32px 32px;
+  overflow: hidden;
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-card-line);
+  border-radius: var(--mg-radius-lg);
+}
+
+.mg-auth-head {
+  margin: 0 -32px 28px;
+  padding: 30px 32px 24px;
+  background: var(--mg-warm);
+  text-align: left;
+}
+
+.mg-auth-emoji {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.mg-auth-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--mg-ink);
+}
+
+.mg-auth-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--mg-ink-2);
+}
+
+@media (max-width: 599px) {
+  .mg-auth {
+    padding: 0 20px 24px;
+    border-radius: var(--mg-radius);
+  }
+
+  .mg-auth-head {
+    margin: 0 -20px 24px;
+    padding: 24px 20px 20px;
+  }
+}
+
+.mg-emoji-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mg-warm);
+  font-size: 30px;
+}
+
+/* 빈 화면 이모지 — 회색 큰 아이콘 자리 */
+span.mg-empty-emoji {
+  display: block;
+  margin: 0 auto 12px;
+  font-size: 40px;
+  line-height: 1;
+  opacity: 1;
+}
+
+.mg-stat-emoji {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* 댓글 */
+.mg-comments {
+  margin-top: 8px;
+  border-top: 1px solid var(--mg-line);
+}
+
+.mg-comments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 24px 0 16px;
+}
+
+.mg-comments-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mg-ink);
+}
+
+.mg-comments-title .mg-emoji {
+  margin-right: 2px;
+}
+
+.mg-comments-count {
+  min-width: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mg-accent-soft);
+  color: var(--mg-accent);
+  font-size: 13px;
+  text-align: center;
+}
+
+.mg-comments-empty {
+  padding: 28px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  border-radius: var(--mg-radius);
+  background: var(--mg-warm);
+  color: var(--mg-ink-2);
+}
+
+/* 물려받은 화면의 카드·입력칸 모서리를 같은 둥글기로 */
+.mg-root .bg-white.rounded-lg,
+.mg-root .bg-white.rounded-xl,
+.mg-root .rounded-lg.border {
+  border-radius: var(--mg-radius);
+}
+
+.mg-root input[type='text'],
+.mg-root input[type='email'],
+.mg-root input[type='password'],
+.mg-root input[type='search'],
+.mg-root input[type='tel'],
+.mg-root input[type='url'],
+.mg-root textarea,
+.mg-root select {
+  border-radius: 10px;
+}
+
+.mg-root button.rounded-lg,
+.mg-root a.rounded-lg {
+  border-radius: 10px;
+}

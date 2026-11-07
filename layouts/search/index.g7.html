@@ -51,11 +51,9 @@
     <container data-type="layout" class="py-4">
       <responsive on="desktop" class="py-8"/>
       <!-- 페이지 헤더 -->
-      <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <icon name="search" size="lg"/>
-          <span>$t:search.title</span>
-        </h1>
+      <div class="mg-page-head mg-page-head-sm">
+        <span class="mg-kicker">$t:magazine.footer_blog</span>
+        <h1 class="mg-page-title"><span class="mg-emoji" aria-hidden="true">🔍</span><span>$t:magazine.search_title</span></h1>
       </div>
       <include src="partials/search/_search_input.g7.html"/>
       <include src="partials/search/_search_tabs.g7.html"/>

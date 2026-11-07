@@ -17,7 +17,7 @@
     <!-- 검색어 없는 초기 상태 -->
     <div data-if="{{!query?.q}}" class="py-16 text-center">
       <div class="mb-5 text-gray-500 dark:text-gray-500">
-        <icon name="search" size="4x"/>
+        <span class="mg-empty-emoji" aria-hidden="true">🔍</span>
       </div>
       <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">$t:search.initial.title</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">$t:search.initial.description</p>
@@ -42,7 +42,7 @@
     <!-- 전체 탭 검색 실패 — 결과가 0건이고 실패가 있으면 '결과 없음' 대신 오류 안내 (키 부재(구버전 코어)는 종전 렌더 유지) -->
     <div data-if="{{query?.q &amp;&amp; searchResults?.data &amp;&amp; (searchResults?.data?.total ?? 0) === 0 &amp;&amp; (query?.type ?? 'all') === 'all' &amp;&amp; (searchResults?.data?.search_failed ?? false)}}" class="py-16 text-center">
       <div class="mb-5 text-red-500 dark:text-red-500/60">
-        <icon name="triangle-exclamation" size="4x"/>
+        <span class="mg-empty-emoji" aria-hidden="true">⚠️</span>
       </div>
       <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">$t:search.failed.title</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">$t:search.failed.suggestion</p>
@@ -50,7 +50,7 @@
     <!-- 검색 결과 없음 (전체 탭) -->
     <div data-if="{{query?.q &amp;&amp; searchResults?.data &amp;&amp; (searchResults?.data?.total ?? 0) === 0 &amp;&amp; (query?.type ?? 'all') === 'all' &amp;&amp; !(searchResults?.data?.search_failed ?? false)}}" class="py-16 text-center">
       <div class="mb-5 text-gray-500 dark:text-gray-500">
-        <icon name="search" size="4x"/>
+        <span class="mg-empty-emoji" aria-hidden="true">🔍</span>
       </div>
       <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">$t:search.empty.all</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">$t:search.empty.suggestion</p>

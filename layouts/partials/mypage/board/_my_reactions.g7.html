@@ -395,7 +395,7 @@
     </div>
     <!-- 반응 없음 -->
     <div data-testid="my-reactions-empty" data-if="{{myReactions !== undefined &amp;&amp; (myReactions?.data?.data ?? []).length === 0}}" class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8 text-center">
-      <icon name="heart" size="3x" class="mx-auto text-gray-500 dark:text-gray-500 mb-3"/>
+      <span class="mg-empty-emoji" aria-hidden="true">🤍</span>
       <!-- 검색어·조건을 건 채 0건이면 「아직 없음」이 아니라 조건에 맞는 것이 없다는 뜻이다 — 둘을 섞으면 있는 항목이 사라진 것으로 읽힌다 -->
       <p data-if="{{!(!!_global.myReactionsSearchApplied || !!_global.myReactionsBoard || !!_global.myReactionsTypeId || !!_global.myReactionsTargetType)}}" class="text-gray-500 dark:text-gray-400">$t:mypage.board_activities.reactions.empty</p>
       <p data-if="{{!!_global.myReactionsSearchApplied || !!_global.myReactionsBoard || !!_global.myReactionsTypeId || !!_global.myReactionsTargetType}}" class="text-gray-500 dark:text-gray-400">$t:board.no_search_results</p>

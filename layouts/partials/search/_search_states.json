@@ -89,11 +89,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "search",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "🔍"
                         }
                     ]
                 },
@@ -220,11 +221,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "triangle-exclamation",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "⚠️"
                         }
                     ]
                 },
@@ -264,11 +266,12 @@
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "search",
-                                "size": "4x"
-                            }
+                                "className": "mg-empty-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "🔍"
                         }
                     ]
                 },

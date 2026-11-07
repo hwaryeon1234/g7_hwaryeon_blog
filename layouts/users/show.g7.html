@@ -48,9 +48,9 @@
         <!-- 프로필 내용 -->
         <div data-if="{{profile.data}}" class="space-y-6">
           <!-- 페이지 헤더 -->
-          <div class="flex items-center gap-2 mb-6">
-            <icon name="user" size="xl" class="text-gray-900 dark:text-white"/>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">$t:user.profile.page_title</h1>
+          <div class="mg-page-head mg-page-head-sm">
+            <span class="mg-kicker">$t:magazine.kicker_people</span>
+            <h1 class="mg-page-title"><span class="mg-emoji" aria-hidden="true">🙂</span><span>$t:user.profile.page_title</span></h1>
           </div>
           <!-- 프로필 카드 -->
           <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
@@ -100,7 +100,7 @@
             </div>
             <!-- 댓글 수 -->
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 text-center">
-              <div class="text-3xl font-bold text-green-600 dark:text-green-400">{{postStats.data?.comments_count ?? 0 | number}}</div>
+              <div class="text-3xl font-bold text-gray-900 dark:text-white">{{postStats.data?.comments_count ?? 0 | number}}</div>
               <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">$t:user.profile.comments_count</div>
             </div>
           </div>

@@ -7,30 +7,31 @@
     "type": "basic",
     "name": "Div",
     "props": {
-        "className": "bg-white dark:bg-gray-800 rounded-lg shadow"
+        "className": "mg-comments"
     },
     "children": [
         {
             "type": "basic",
             "name": "H3",
             "props": {
-                "className": "text-lg font-semibold text-gray-900 dark:text-white flex items-center justify-between px-6 pt-6 pb-4"
+                "className": "mg-comments-head"
             },
             "children": [
                 {
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "flex items-center gap-2"
+                        "className": "mg-comments-title"
                     },
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Icon",
+                            "name": "Span",
                             "props": {
-                                "name": "message-square",
-                                "size": "lg"
-                            }
+                                "className": "mg-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "💬"
                         },
                         {
                             "type": "basic",
@@ -40,6 +41,9 @@
                         {
                             "type": "basic",
                             "name": "Span",
+                            "props": {
+                                "className": "mg-comments-count"
+                            },
                             "text": "{{post?.data?.comment_count ?? 0}}"
                         }
                     ]
@@ -85,38 +89,30 @@
             ]
         },
         {
-            "comment": "헤더 구분선",
-            "type": "basic",
-            "name": "Div",
-            "props": {
-                "className": "border-b border-gray-200 dark:border-gray-700"
-            }
-        },
-        {
             "comment": "댓글 없음 안내 (조회+작성 권한 O, 댓글 0개, 블라인드 아님)",
             "type": "basic",
             "name": "Div",
             "if": "{{(post?.data?.comment_count ?? 0) === 0 && post?.data?.abilities?.can_write_comments && post?.data?.status !== 'blinded'}}",
             "props": {
-                "className": "px-6 py-8 text-center"
+                "className": "mg-comments-empty"
             },
             "children": [
                 {
                     "type": "basic",
-                    "name": "Icon",
+                    "name": "P",
                     "props": {
-                        "name": "message-square",
-                        "size": "xl",
-                        "className": "mx-auto text-gray-500 dark:text-gray-500 mb-3"
-                    }
+                        "className": "mg-empty-emoji",
+                        "aria-hidden": "true"
+                    },
+                    "text": "🌿"
                 },
                 {
                     "type": "basic",
                     "name": "P",
                     "props": {
-                        "className": "text-gray-500 dark:text-gray-400"
+                        "className": "mg-empty-desc"
                     },
-                    "text": "$t:board.no_comments_yet"
+                    "text": "$t:magazine.no_comments"
                 }
             ]
         },
@@ -221,12 +217,12 @@
             "children": [
                 {
                     "type": "basic",
-                    "name": "Icon",
+                    "name": "Span",
                     "props": {
-                        "name": "lock",
-                        "size": "xl",
-                        "className": "mx-auto text-gray-500 dark:text-gray-500 mb-3"
-                    }
+                        "className": "mg-empty-emoji",
+                        "aria-hidden": "true"
+                    },
+                    "text": "🔒"
                 },
                 {
                     "type": "basic",
