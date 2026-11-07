@@ -2030,3 +2030,8 @@ body {
     font-size: 14px;
   }
 }
+
+/* 두 단 목록 중 한쪽 게시판만 글이 있으면 그쪽이 전체 폭을 쓴다(빈 칸으로 반쪽이 비지 않게) */
+.mg-split > .mg-section:only-child {
+  grid-column: 1 / -1;
+}
