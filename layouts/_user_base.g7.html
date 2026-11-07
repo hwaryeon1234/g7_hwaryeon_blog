@@ -90,6 +90,18 @@
     <action handler="initTheme"/>
     <!-- 비밀글 열람 토큰 복원 — 탭 세션(sessionStorage)에 남은 토큰을 _global.secretViewToken 으로 되살린다. -->
     <action handler="initSecretViewToken"/>
+    <!-- 주제(게시판)별 이모지 — 머리글·서랍·홈 섹션·게시판 제목·주제 목록이 모두 이 표를 본다.
+         게시판 슬러그 → 이모지. 새 게시판을 만들면 여기에 한 줄 더하면 되고, 없는 슬러그는 기본값(📝)을 쓴다. -->
+    <set-state target="global">
+      <field name="mgEmoji">
+        <field name="magazine" value="📖"/>
+        <field name="tech" value="💻"/>
+        <field name="daily" value="🌿"/>
+        <field name="photo" value="📷"/>
+        <field name="free" value="💬"/>
+        <field name="notice" value="📢"/>
+      </field>
+    </set-state>
   </init>
   <toast data-type="composite" data-ref="global_toast" toasts="{{_global.toasts}}" position="bottom-center" :duration="5000"/>
   <page-transition-indicator data-type="composite" data-ref="page_transition_indicator"/>
@@ -327,7 +339,7 @@
               <navigate path="/"/>
             </sequence>
           </on>
-          <span>$t:magazine.home</span>
+          <span><span class="mg-emoji" aria-hidden="true">🏡</span><span>$t:magazine.home</span></span>
           <icon name="chevron-right" class="mg-arrow"/>
         </a>
         <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-drawer-link">
@@ -337,7 +349,7 @@
               <navigate path="/board/{{board.slug}}"/>
             </sequence>
           </on>
-          <span>{{board.name}}</span>
+          <span><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span><span>{{board.name}}</span></span>
           <icon name="chevron-right" class="mg-arrow"/>
         </a>
         <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-drawer-link">
@@ -347,7 +359,7 @@
               <navigate path="/boards/popular"/>
             </sequence>
           </on>
-          <span>$t:magazine.popular</span>
+          <span><span class="mg-emoji" aria-hidden="true">🔥</span><span>$t:magazine.popular</span></span>
           <icon name="chevron-right" class="mg-arrow"/>
         </a>
       </div>
@@ -428,6 +440,7 @@
           <div>
             <div class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
             <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
+            <p class="mg-footer-hello">$t:magazine.footer_hello</p>
           </div>
           <!-- 주제 — 앞 6개 -->
           <div data-if="{{(boards?.data ?? []).length > 0}}">

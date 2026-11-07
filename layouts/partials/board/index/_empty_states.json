@@ -71,6 +71,15 @@
                     "type": "basic",
                     "name": "P",
                     "props": {
+                        "className": "mg-empty-emoji",
+                        "aria-hidden": "true"
+                    },
+                    "text": "🌱"
+                },
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
                         "className": "mg-empty-title"
                     },
                     "text": "$t:magazine.board_empty_title"
@@ -86,6 +95,15 @@
                 "className": "mg-empty"
             },
             "children": [
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
+                        "className": "mg-empty-emoji",
+                        "aria-hidden": "true"
+                    },
+                    "text": "🔍"
+                },
                 {
                     "type": "basic",
                     "name": "P",

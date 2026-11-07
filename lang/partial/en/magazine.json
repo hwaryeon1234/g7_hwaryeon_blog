@@ -41,5 +41,12 @@
   "footer_terms": "Terms",
   "back_home": "Go home",
   "go_back": "Go back",
-  "write": "Write"
+  "write": "Write",
+  "hello": "👋 Hello, thanks for stopping by",
+  "latest_emoji": "✍️ Latest",
+  "topics_emoji": "🗂️ Topics",
+  "topics_title_emoji": "🗂️ Browse by topic",
+  "popular_title_emoji": "🔥 Most read",
+  "boards_title_emoji": "🗂️ All topics",
+  "footer_hello": "Have a lovely day ☕"
 }

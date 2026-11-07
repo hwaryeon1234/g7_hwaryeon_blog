@@ -173,6 +173,21 @@
         {
             "comment": "비밀글 열람 토큰 복원 — 탭 세션(sessionStorage)에 남은 토큰을 _global.secretViewToken 으로 되살린다.",
             "handler": "initSecretViewToken"
+        },
+        {
+            "comment": "주제(게시판)별 이모지 — 머리글·서랍·홈 섹션·게시판 제목·주제 목록이 모두 이 표를 본다.\n         게시판 슬러그 → 이모지. 새 게시판을 만들면 여기에 한 줄 더하면 되고, 없는 슬러그는 기본값(📝)을 쓴다.",
+            "handler": "setState",
+            "params": {
+                "target": "global",
+                "mgEmoji": {
+                    "magazine": "📖",
+                    "tech": "💻",
+                    "daily": "🌿",
+                    "photo": "📷",
+                    "free": "💬",
+                    "notice": "📢"
+                }
+            }
         }
     ],
     "components": [
@@ -1055,7 +1070,22 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "text": "$t:magazine.home"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "mg-emoji",
+                                                        "aria-hidden": "true"
+                                                    },
+                                                    "text": "🏡"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "$t:magazine.home"
+                                                }
+                                            ]
                                         },
                                         {
                                             "type": "basic",
@@ -1103,7 +1133,22 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "text": "{{board.name}}"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "mg-emoji",
+                                                        "aria-hidden": "true"
+                                                    },
+                                                    "text": "{{_global.mgEmoji?.[board.slug] ?? '📝'}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{board.name}}"
+                                                }
+                                            ]
                                         },
                                         {
                                             "type": "basic",
@@ -1148,7 +1193,22 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "text": "$t:magazine.popular"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "mg-emoji",
+                                                        "aria-hidden": "true"
+                                                    },
+                                                    "text": "🔥"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "$t:magazine.popular"
+                                                }
+                                            ]
                                         },
                                         {
                                             "type": "basic",
@@ -1475,6 +1535,14 @@
                                                         "className": "mg-footer-desc"
                                                     },
                                                     "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "P",
+                                                    "props": {
+                                                        "className": "mg-footer-hello"
+                                                    },
+                                                    "text": "$t:magazine.footer_hello"
                                                 }
                                             ]
                                         },

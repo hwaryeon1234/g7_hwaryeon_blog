@@ -30,7 +30,22 @@
                     "props": {
                         "className": "mg-topic-name"
                     },
-                    "text": "{{board.name}}"
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-emoji",
+                                "aria-hidden": "true"
+                            },
+                            "text": "{{_global.mgEmoji?.[board.slug] ?? '📝'}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "{{board.name}}"
+                        }
+                    ]
                 },
                 {
                     "type": "basic",

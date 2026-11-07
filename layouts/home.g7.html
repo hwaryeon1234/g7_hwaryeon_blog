@@ -126,7 +126,10 @@
     <div data-ref="home_root" class="mg-home">
       <!-- 머리말 — 사이트 이름과 한 줄 소개 -->
       <div class="mg-intro">
-        <h1 class="mg-intro-title">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
+        <div class="mg-minw0">
+          <span class="mg-hello">$t:magazine.hello</span>
+          <h1 class="mg-intro-title">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
+        </div>
         <p class="mg-intro-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
       </div>
       <!-- ① 표지 + 새 글 -->
@@ -179,14 +182,16 @@
           </a>
           <!-- 아직 글이 하나도 없을 때 -->
           <div data-if="{{(cover_posts?.data?.data ?? []).length === 0 &amp;&amp; (recent_posts?.data ?? []).length === 0}}" class="mg-empty">
+            <p class="mg-empty-emoji" aria-hidden="true">🌱</p>
             <p class="mg-empty-title">$t:magazine.empty_title</p>
             <p class="mg-empty-desc">$t:magazine.empty_desc</p>
           </div>
         </div>
         <!-- 새 글 — 번호를 붙인 짧은 목록 -->
+        <div class="mg-hero-side">
         <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-latest">
           <div class="mg-latest-head">
-            <span class="mg-latest-label">$t:magazine.latest</span>
+            <span class="mg-latest-label">$t:magazine.latest_emoji</span>
           </div>
           <a data-each="item, i in {{recent_posts?.data ?? []}}" href="/board/{{item.board_slug}}/{{item.id}}" class="mg-latest-item">
             <on type="click">
@@ -201,12 +206,26 @@
             </span>
           </a>
         </div>
+        <!-- 새 글 아래 주제 바로가기 — 글이 적을 때 오른쪽 단이 비어 보이지 않게 하고, 어떤 주제가 있는지 첫 화면에서 보여 준다 -->
+        <div data-if="{{(boards?.data ?? []).length > 0}}" data-ref="home_side_topics" class="mg-side-topics">
+          <span class="mg-latest-label">$t:magazine.topics_emoji</span>
+          <div class="mg-chips">
+            <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-chip">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span>
+              <span>{{board.name}}</span>
+            </a>
+          </div>
+        </div>
+        </div>
       </div>
       <!-- ② 매거진 카드 -->
       <div data-if="{{(_computed.magazineCards ?? []).length > 0}}" data-ref="home_magazine" class="mg-section">
         <div class="mg-section-head">
           <div>
-            <h2 class="mg-section-title">{{cover_posts.data.board?.name ?? ''}}</h2>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}</span><span>{{cover_posts.data.board?.name ?? ''}}</span></h2>
             <p data-if="{{cover_posts.data.board?.description}}" class="mg-section-desc">{{cover_posts.data.board.description}}</p>
           </div>
           <a href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}" class="mg-more">
@@ -242,7 +261,7 @@
       <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section">
         <div class="mg-section-head">
           <div>
-            <h2 class="mg-section-title">{{photo_posts.data.board?.name ?? ''}}</h2>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}</span><span>{{photo_posts.data.board?.name ?? ''}}</span></h2>
             <p data-if="{{photo_posts.data.board?.description}}" class="mg-section-desc">{{photo_posts.data.board.description}}</p>
           </div>
           <a href="/board/{{photo_posts.data.board?.slug ?? 'photo'}}" class="mg-more">
@@ -273,7 +292,7 @@
       <div data-if="{{(left_posts?.data?.data ?? []).length > 0 || (right_posts?.data?.data ?? []).length > 0}}" data-ref="home_columns" class="mg-split">
         <div data-if="{{(left_posts?.data?.data ?? []).length > 0}}" class="mg-section">
           <div class="mg-section-head">
-            <h2 class="mg-section-title">{{left_posts.data.board?.name ?? ''}}</h2>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[left_posts.data.board?.slug ?? 'tech'] ?? '📝'}}</span><span>{{left_posts.data.board?.name ?? ''}}</span></h2>
             <a href="/board/{{left_posts.data.board?.slug ?? 'tech'}}" class="mg-more">
               <on type="click">
                 <navigate/>
@@ -302,7 +321,7 @@
         </div>
         <div data-if="{{(right_posts?.data?.data ?? []).length > 0}}" class="mg-section">
           <div class="mg-section-head">
-            <h2 class="mg-section-title">{{right_posts.data.board?.name ?? ''}}</h2>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[right_posts.data.board?.slug ?? 'daily'] ?? '📝'}}</span><span>{{right_posts.data.board?.name ?? ''}}</span></h2>
             <a href="/board/{{right_posts.data.board?.slug ?? 'daily'}}" class="mg-more">
               <on type="click">
                 <navigate/>
@@ -334,7 +353,7 @@
       <div data-if="{{(home_topics?.data ?? []).length > 0}}" data-ref="home_topics" class="mg-section">
         <div class="mg-section-head">
           <div>
-            <h2 class="mg-section-title">$t:magazine.topics_title</h2>
+            <h2 class="mg-section-title">$t:magazine.topics_title_emoji</h2>
             <p class="mg-section-desc">$t:magazine.topics_desc</p>
           </div>
           <a href="/boards" class="mg-more">
@@ -351,7 +370,7 @@
               <navigate/>
             </on>
             <span class="mg-minw0">
-              <span class="mg-topic-name">{{topic.name}}</span>
+              <span class="mg-topic-name"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[topic.slug] ?? '📝'}}</span><span>{{topic.name}}</span></span>
               <span data-if="{{topic.description}}" class="mg-topic-desc mg-truncate">{{topic.description}}</span>
             </span>
             <span class="mg-topic-count">$t:magazine.posts_count|count={{topic.posts_count ?? 0}}</span>

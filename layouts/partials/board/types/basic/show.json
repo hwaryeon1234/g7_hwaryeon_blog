@@ -99,6 +99,15 @@
                                 {
                                     "type": "basic",
                                     "name": "Span",
+                                    "props": {
+                                        "className": "mg-emoji",
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "{{_global.mgEmoji?.[route.slug] ?? '📝'}}"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
                                     "text": "{{post?.data?.board?.name ?? ''}}"
                                 },
                                 {

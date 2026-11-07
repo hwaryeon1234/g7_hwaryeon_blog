@@ -510,12 +510,6 @@
             ]
         },
         {
-            "comment": "확장 주입 앵커 — 모듈이 layout_extensions 로 가입폼 추가 필드(결제 통화 등)를 주입한다. 미설치 시 빈 슬롯(렌더 영향 없음).",
-            "id": "register_extension_fields",
-            "type": "basic",
-            "name": "Div"
-        },
-        {
             "comment": "약관 동의 — 곁 문구는 전문 보기 버튼을 품어 체크박스를 감쌀 수 없으므로 체크박스 이름은 aria-label 로 준다. 곁 문구를 <label> 로 두면\n         연결 없는 label 이 안의 버튼을 대상으로 삼아 버튼 이름이 「(필수)」 로 읽힌다 — 그래서 <div> 다(7.1.0 실측).",
             "type": "basic",
             "name": "Div",

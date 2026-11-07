@@ -60,9 +60,17 @@
 
 /* ───────────────────────── 바탕 ───────────────────────── */
 
-body {
-  background: var(--mg-paper);
-  color: var(--mg-ink);
+/* 바탕 리셋은 base 레이어에 둔다 — 레이어 밖에 두면 Tailwind 유틸리티(text-white 등)보다 우선해
+   링크로 만든 단추의 글자색이 사라진다(검은 단추에 검은 글씨). */
+@layer base {
+  body {
+    background: var(--mg-paper);
+    color: var(--mg-ink);
+  }
+
+  .mg-root a {
+    color: inherit;
+  }
 }
 
 .mg-root {
@@ -75,10 +83,6 @@ body {
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: anywhere;
-}
-
-.mg-root a {
-  color: inherit;
 }
 
 .mg-wrap {
@@ -2034,4 +2038,360 @@ body {
 /* 두 단 목록 중 한쪽 게시판만 글이 있으면 그쪽이 전체 폭을 쓴다(빈 칸으로 반쪽이 비지 않게) */
 .mg-split > .mg-section:only-child {
   grid-column: 1 / -1;
+}
+
+/* ───────────────────────── 균형 조정 (1.0.1) ─────────────────────────
+ * 실사이트에서 제목들이 사진과 무게를 다퉜다. 머리글에 이미 있는 사이트 이름은 작은 머리말로 낮추고,
+ * 제목 크기를 한 단계씩 내리고, 표지 사진 높이를 옆 «새 글» 목록과 비슷하게 맞춘다. */
+
+.mg-home {
+  padding-top: 28px;
+}
+
+.mg-intro {
+  align-items: baseline;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+}
+
+.mg-intro-title {
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.025em;
+}
+
+.mg-intro-desc {
+  max-width: none;
+  font-size: 14px;
+}
+
+.mg-hero {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.mg-media-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.mg-cover-body {
+  padding-top: 18px;
+}
+
+.mg-cover-title {
+  margin-top: 8px;
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.mg-cover-excerpt {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.mg-latest-item {
+  padding: 16px 0;
+}
+
+.mg-latest-num {
+  font-size: 17px;
+}
+
+.mg-latest-title {
+  font-size: 15px;
+}
+
+.mg-section {
+  margin-top: 64px;
+}
+
+.mg-section-title {
+  font-size: 21px;
+}
+
+.mg-card-title {
+  font-size: 17px;
+}
+
+.mg-page-title {
+  font-size: clamp(28px, 3.6vw, 38px);
+}
+
+.mg-article-title {
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .mg-intro {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mg-intro-desc {
+    display: none;
+  }
+
+  .mg-cover-title {
+    font-size: 22px;
+  }
+}
+
+.mg-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-width: 0;
+}
+
+.mg-side-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 2px solid var(--mg-line-strong);
+}
+
+.mg-side-topics .mg-chips {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  width: auto;
+}
+
+/* 위 균형 조정의 두 단 지정이 앞쪽 반응형 규칙을 덮지 않도록, 좁은 화면 한 단 배치를 다시 둔다 */
+@media (max-width: 1023px) {
+  .mg-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* ───────────────────────── 덜 딱딱하게 (1.1.0) ─────────────────────────
+ * 둥근 모서리, 알약 모양 분류 표시, 따뜻한 인사 띠, 이모지. 굵은 검정 구분선은 부드러운 선으로 바꾼다. */
+
+:root {
+  --mg-radius: 14px;
+  --mg-radius-lg: 20px;
+  --mg-warm: #fdf1ea;
+}
+
+.dark {
+  --mg-warm: #2a1f1a;
+}
+
+.mg-emoji {
+  display: inline-block;
+  margin-right: 0.35em;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* 인사 띠 — 사이트 이름과 소개를 따뜻한 바탕의 둥근 띠에 담는다 */
+.mg-intro {
+  align-items: center;
+  padding: 22px 28px;
+  margin-bottom: 32px;
+  border: 0;
+  border-radius: var(--mg-radius-lg);
+  background: var(--mg-warm);
+}
+
+.mg-hello {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mg-accent);
+}
+
+.mg-intro-title {
+  font-size: clamp(22px, 2.2vw, 26px);
+}
+
+.mg-intro-desc {
+  color: var(--mg-ink-2);
+}
+
+/* 분류 표시 — 글자만 있던 것을 옅은 알약으로 */
+.mg-kicker {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mg-accent-soft);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.mg-kicker .mg-emoji {
+  margin-right: 0;
+}
+
+.mg-photo-caption small {
+  letter-spacing: 0.02em;
+}
+
+/* 섹션 머리 — 굵은 검정 선 대신 가는 선 */
+.mg-section-head,
+.mg-latest-head,
+.mg-side-topics {
+  border-top: 0;
+}
+
+.mg-section-head {
+  padding-top: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--mg-line);
+}
+
+.mg-latest-head {
+  border-bottom: 1px solid var(--mg-line);
+}
+
+.mg-side-topics {
+  padding-top: 0;
+}
+
+.mg-section-title {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 새 글 번호 — 동그란 배지 */
+.mg-latest-item {
+  grid-template-columns: 30px minmax(0, 1fr);
+}
+
+.mg-latest-num {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mg-accent-soft);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* 순위 숫자 — 1~3위는 둥근 배지 */
+.mg-rank-item.is-top .mg-rank-num {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mg-accent-soft);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.mg-rank,
+.mg-postlist {
+  border-top-width: 1px;
+  border-top-color: var(--mg-line);
+}
+
+/* 목록 줄 — 마우스를 올리면 옅게 물든다 */
+.mg-postrow,
+.mg-rank-item {
+  border-radius: var(--mg-radius);
+  transition: background-color 0.15s ease;
+}
+
+.mg-postrow:hover,
+.mg-rank-item:hover {
+  background: var(--mg-sunken);
+}
+
+@media (min-width: 768px) {
+  .mg-postrow,
+  .mg-rank-item {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* 사진·카드 모서리 */
+.mg-media,
+.mg-photo,
+.mg-row-thumb {
+  border-radius: var(--mg-radius);
+}
+
+.mg-card .mg-media {
+  box-shadow: 0 1px 0 rgba(17, 15, 14, 0.04);
+}
+
+/* 주제 줄 이름 */
+.mg-topic-name {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mg-topic {
+  border-radius: var(--mg-radius);
+  padding-left: 12px !important;
+  padding-right: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.mg-topic:hover {
+  background: var(--mg-sunken);
+}
+
+.mg-topics {
+  border-top: 0;
+}
+
+/* 페이지 제목 */
+.mg-page-title {
+  display: flex;
+  align-items: center;
+}
+
+.mg-page-title .mg-emoji {
+  font-size: 0.85em;
+}
+
+/* 빈 화면 */
+.mg-empty-emoji {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.mg-empty {
+  border-radius: var(--mg-radius-lg);
+  background: var(--mg-warm);
+}
+
+/* 바닥글 인사 */
+.mg-footer-hello {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--mg-accent);
+}
+
+/* 서랍 이모지 */
+.mg-drawer-link .mg-emoji {
+  width: 1.4em;
+}
+
+@media (max-width: 767px) {
+  .mg-intro {
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mg-intro-desc {
+    display: block;
+    font-size: 13px;
+  }
 }

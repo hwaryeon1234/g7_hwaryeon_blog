@@ -75,7 +75,7 @@
                         "props": {
                             "className": "mg-page-title"
                         },
-                        "text": "$t:magazine.boards_title"
+                        "text": "$t:magazine.boards_title_emoji"
                     },
                     {
                         "type": "basic",

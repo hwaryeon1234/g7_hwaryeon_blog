@@ -41,5 +41,12 @@
   "footer_terms": "이용약관",
   "back_home": "처음으로 가기",
   "go_back": "이전 화면으로",
-  "write": "글쓰기"
+  "write": "글쓰기",
+  "hello": "👋 반가워요, 오늘도 들러 주셔서 고마워요",
+  "latest_emoji": "✍️ 새 글",
+  "topics_emoji": "🗂️ 주제",
+  "topics_title_emoji": "🗂️ 주제별로 둘러보기",
+  "popular_title_emoji": "🔥 많이 읽은 글",
+  "boards_title_emoji": "🗂️ 모든 주제",
+  "footer_hello": "오늘도 좋은 하루 보내세요 ☕"
 }

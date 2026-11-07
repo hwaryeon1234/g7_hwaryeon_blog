@@ -98,8 +98,6 @@
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">$t:auth.language</label>
       <select name="language" aria-label="$t:auth.language" value="{{_local?.registerForm?.language ?? $locale ?? 'ko'}}" options="{{($locales ?? []).map(l => ({ value: l, label: _global.appConfig?.localeNames?.[l] ?? l }))}}" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500" disabled="{{_local?.isRegistering}}"/>
     </div>
-    <!-- 확장 주입 앵커 — 모듈이 layout_extensions 로 가입폼 추가 필드(결제 통화 등)를 주입한다. 미설치 시 빈 슬롯(렌더 영향 없음). -->
-    <div data-ref="register_extension_fields"/>
     <!-- 약관 동의 — 곁 문구는 전문 보기 버튼을 품어 체크박스를 감쌀 수 없으므로 체크박스 이름은 aria-label 로 준다. 곁 문구를 <label> 로 두면
          연결 없는 label 이 안의 버튼을 대상으로 삼아 버튼 이름이 「(필수)」 로 읽힌다 — 그래서 <div> 다(7.1.0 실측). -->
     <div class="space-y-2 pt-2">

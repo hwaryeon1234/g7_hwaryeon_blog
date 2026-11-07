@@ -18,10 +18,12 @@
     </div>
     <!-- 글 없음 (검색·분류 아님) -->
     <div data-if="{{posts?.data?.board?.slug &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; (!query.page || Number(query.page) <= 1) &amp;&amp; posts?.data?.pagination?.total === 0}}" class="mg-empty">
+      <p class="mg-empty-emoji" aria-hidden="true">🌱</p>
       <p class="mg-empty-title">$t:magazine.board_empty_title</p>
     </div>
     <!-- 검색·분류 결과 없음 -->
     <div data-if="{{posts?.data?.board?.slug &amp;&amp; (query.search || query.category) &amp;&amp; posts?.data?.pagination?.total === 0}}" class="mg-empty">
+      <p class="mg-empty-emoji" aria-hidden="true">🔍</p>
       <p class="mg-empty-title">$t:magazine.board_search_empty_title</p>
       <p class="mg-empty-desc">$t:magazine.board_search_empty_desc</p>
       <div class="mg-btn-row">

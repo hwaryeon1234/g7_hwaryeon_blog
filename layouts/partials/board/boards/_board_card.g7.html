@@ -5,7 +5,7 @@
       <navigate/>
     </on>
     <span class="mg-minw0">
-      <span class="mg-topic-name">{{board.name}}</span>
+      <span class="mg-topic-name"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span><span>{{board.name}}</span></span>
       <span data-if="{{board.description}}" class="mg-topic-desc mg-clamp-2">{{board.description}}</span>
     </span>
     <span class="mg-topic-count">$t:magazine.posts_count|count={{board.posts_count ?? 0}}</span>

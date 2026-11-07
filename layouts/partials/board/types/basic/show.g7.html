@@ -18,6 +18,7 @@
     <div class="mg-article-card">
       <div class="mg-article-head">
         <span class="mg-kicker">
+          <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span>
           <span>{{post?.data?.board?.name ?? ''}}</span>
           <span data-if="{{post?.data?.category}}" class="mg-kicker-sep"/>
           <span data-if="{{post?.data?.category}}">{{post?.data?.category}}</span>

@@ -42,7 +42,22 @@
                                     "props": {
                                         "className": "mg-page-title"
                                     },
-                                    "text": "{{posts?.data?.board?.name ?? ''}}"
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-emoji",
+                                                "aria-hidden": "true"
+                                            },
+                                            "text": "{{_global.mgEmoji?.[route.slug] ?? '📝'}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "{{posts?.data?.board?.name ?? ''}}"
+                                        }
+                                    ]
                                 },
                                 {
                                     "type": "basic",
