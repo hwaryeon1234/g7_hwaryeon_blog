@@ -218,13 +218,14 @@
                     "handler": "conditions",
                     "conditions": [
                         {
-                            "if": "{{_global.mobileMenuOpen || _global.mgAccountOpen}}",
+                            "if": "{{_global.mobileMenuOpen || _global.mgAccountOpen || _global.mgLangOpen}}",
                             "then": {
                                 "handler": "setState",
                                 "params": {
                                     "target": "global",
                                     "mobileMenuOpen": false,
-                                    "mgAccountOpen": false
+                                    "mgAccountOpen": false,
+                                    "mgLangOpen": false
                                 }
                             }
                         }
@@ -385,6 +386,100 @@
                                                         "name": "search",
                                                         "size": "md"
                                                     }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "comment": "언어 — 두 가지 이상일 때만. 지구본 + 지금 언어 코드(KO·EN·JA)를 누르면 작은 목록이 열린다. 휴대폰은 서랍에서 고른다.",
+                                            "id": "header_language",
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "if": "{{$locales.length > 1}}",
+                                            "props": {
+                                                "className": "mg-only-desktop mg-account"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Button",
+                                                    "actions": [
+                                                        {
+                                                            "type": "click",
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mgLangOpen": "{{!_global.mgLangOpen}}",
+                                                                "mgAccountOpen": false
+                                                            }
+                                                        }
+                                                    ],
+                                                    "props": {
+                                                        "type": "button",
+                                                        "className": "mg-lang-btn",
+                                                        "aria-label": "$t:magazine.language",
+                                                        "aria-expanded": "{{!!_global.mgLangOpen}}"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Icon",
+                                                            "props": {
+                                                                "name": "globe",
+                                                                "size": "sm"
+                                                            }
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "{{($locale ?? '').toUpperCase()}}"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "if": "{{_global.mgLangOpen}}",
+                                                    "props": {
+                                                        "className": "mg-popover mg-popover-sm",
+                                                        "role": "listbox",
+                                                        "aria-label": "$t:magazine.language"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Button",
+                                                            "iteration": {
+                                                                "source": "{{$locales}}",
+                                                                "item_var": "loc"
+                                                            },
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "sequence",
+                                                                    "actions": [
+                                                                        {
+                                                                            "handler": "setState",
+                                                                            "params": {
+                                                                                "target": "global",
+                                                                                "mgLangOpen": false
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "handler": "setLocale",
+                                                                            "target": "{{loc}}"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "type": "button",
+                                                                "className": "mg-popover-item mg-plain-btn {{loc === $locale ? 'is-active' : ''}}",
+                                                                "role": "option",
+                                                                "aria-selected": "{{loc === $locale}}"
+                                                            },
+                                                            "text": "{{_global.appConfig?.localeNames?.[loc] ?? loc}}"
+                                                        }
+                                                    ]
                                                 }
                                             ]
                                         },
@@ -689,7 +784,8 @@
                                                             "handler": "setState",
                                                             "params": {
                                                                 "target": "global",
-                                                                "mgAccountOpen": "{{!_global.mgAccountOpen}}"
+                                                                "mgAccountOpen": "{{!_global.mgAccountOpen}}",
+                                                                "mgLangOpen": false
                                                             }
                                                         }
                                                     ],
@@ -863,17 +959,18 @@
                     ]
                 },
                 {
-                    "comment": "계정 메뉴 바깥을 누르면 닫는다",
+                    "comment": "계정·언어 메뉴 바깥을 누르면 닫는다",
                     "type": "basic",
                     "name": "Div",
-                    "if": "{{_global.mgAccountOpen}}",
+                    "if": "{{_global.mgAccountOpen || _global.mgLangOpen}}",
                     "actions": [
                         {
                             "type": "click",
                             "handler": "setState",
                             "params": {
                                 "target": "global",
-                                "mgAccountOpen": false
+                                "mgAccountOpen": false,
+                                "mgLangOpen": false
                             }
                         }
                     ],
