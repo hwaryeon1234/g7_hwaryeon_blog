@@ -31,32 +31,71 @@
 
 ## 설치
 
-1. 이 저장소를 그누보드7의 `templates/hwaryeon-magazine` 폴더로 내려받습니다.
+운영 서버: aaPanel, 사이트 폴더 `/www/wwwroot/blog.hwaryeon.net`, 웹서버 계정 `www`.
+아래 명령은 서버 SSH(또는 aaPanel 터미널)에서 실행합니다.
 
-   ```bash
-   cd /path/to/g7/templates
-   git clone https://github.com/hwaryeon1234/g7_hwaryeon_blog.git hwaryeon-magazine
-   ```
+### 1. 템플릿 받기
 
-2. 설치하고 사용자 템플릿으로 켭니다.
+이 저장소는 **비공개**라 `git clone` 이 GitHub 아이디와 비밀번호를 묻습니다. 비밀번호 자리에는 GitHub 비밀번호가 아니라 **토큰**을 넣습니다.
 
-   ```bash
-   php artisan template:install hwaryeon-magazine
-   ```
+- GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens 에서 만듭니다.
+- Repository access 는 이 저장소만, 권한은 Contents: Read-only 면 됩니다.
 
-   ```bash
-   php artisan template:activate hwaryeon-magazine
-   ```
+```bash
+cd /www/wwwroot/blog.hwaryeon.net/templates
+```
 
-   관리자 화면 → 템플릿 관리에서 설치·활성화해도 됩니다.
+```bash
+git clone https://github.com/hwaryeon1234/g7_hwaryeon_blog.git hwaryeon-magazine
+```
 
-3. 화면이 바로 바뀌지 않으면 캐시를 비웁니다.
+git 을 쓰기 어려우면 GitHub 저장소 화면의 **Code → Download ZIP** 으로 받아 aaPanel 파일 관리자에서
+`templates/` 안에 올리고 압축을 푼 뒤, 폴더 이름을 `hwaryeon-magazine` 으로 바꿉니다.
 
-   ```bash
-   php artisan cache:clear
-   ```
+### 2. 파일 소유자를 웹서버 계정으로
 
-빌드된 파일(`dist/`)이 저장소에 들어 있어서 따로 빌드하지 않아도 됩니다.
+root 소유로 두면 웹 요청이 파일을 못 읽어 화면이 깨질 수 있습니다.
+
+```bash
+chown -R www:www /www/wwwroot/blog.hwaryeon.net/templates/hwaryeon-magazine
+```
+
+### 3. 설치하고 켜기
+
+```bash
+cd /www/wwwroot/blog.hwaryeon.net
+```
+
+```bash
+sudo -u www php artisan template:install hwaryeon-magazine
+```
+
+```bash
+sudo -u www php artisan template:activate hwaryeon-magazine
+```
+
+```bash
+sudo -u www php artisan cache:clear
+```
+
+`php` 를 찾지 못하면 aaPanel 의 PHP 경로를 직접 씁니다(PHP 8.3 이면 `/www/server/php/83/bin/php`).
+관리자 화면 → 템플릿 관리에서 설치·활성화해도 됩니다.
+
+빌드된 파일(`dist/`)이 저장소에 들어 있어서 서버에서 따로 빌드하지 않아도 됩니다.
+
+### 업데이트
+
+```bash
+cd /www/wwwroot/blog.hwaryeon.net/templates/hwaryeon-magazine && sudo -u www git pull
+```
+
+```bash
+cd /www/wwwroot/blog.hwaryeon.net && sudo -u www php artisan template:refresh-layout hwaryeon-magazine && sudo -u www php artisan cache:clear
+```
+
+### 되돌리기
+
+관리자 화면 → 템플릿 관리에서 예전 템플릿(`hwaryeon-journal`)을 다시 켜면 바로 돌아갑니다.
 
 ## 홈에 보일 게시판 바꾸기
 
@@ -94,14 +133,14 @@ npm ci
 npm run build
 ```
 
-레이아웃(`.g7.html`)을 고친 뒤에는 그누보드7 폴더에서 검사하고 짝 `.json` 을 갱신한 다음 레이아웃을 다시 읽힙니다.
+레이아웃(`.g7.html`)을 고친 뒤에는 그누보드7 폴더(`/www/wwwroot/blog.hwaryeon.net`)에서 검사하고 짝 `.json` 을 갱신한 다음 레이아웃을 다시 읽힙니다.
 
 ```bash
-php artisan layout:decompile templates/hwaryeon-magazine/layouts/home.g7.html --sync
+sudo -u www php artisan layout:decompile templates/hwaryeon-magazine/layouts/home.g7.html --sync
 ```
 
 ```bash
-php artisan template:refresh-layout hwaryeon-magazine
+sudo -u www php artisan template:refresh-layout hwaryeon-magazine
 ```
 
 ## 라이선스
