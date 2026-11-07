@@ -30,7 +30,8 @@
             "name": "Avatar",
             "props": {
                 "author": "{{comment?.author}}",
-                "size": "sm"
+                "size": "sm",
+                "decorative": true
             }
         },
         {

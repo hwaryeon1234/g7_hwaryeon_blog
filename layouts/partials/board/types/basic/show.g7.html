@@ -32,7 +32,7 @@
         <extension-point name="board_post_header_badges" class="contents" data-extension-point="board_post_header_badges" post="{{post?.data}}" postId="{{post?.data?.id}}" boardSlug="{{route?.slug}}" context="board_show"/>
         <div class="mg-byline">
           <div class="mg-byline-author">
-            <avatar data-type="composite" author="{{post?.data?.author}}" size="sm"/>
+            <avatar data-type="composite" author="{{post?.data?.author}}" size="sm" :decorative="true"/>
             <user-info data-type="composite" author="{{post?.data?.author}}"/>
           </div>
           <div class="mg-meta">

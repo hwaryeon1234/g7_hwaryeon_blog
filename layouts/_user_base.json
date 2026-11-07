@@ -802,7 +802,8 @@
                                                             "props": {
                                                                 "avatar": "{{_global.currentUser?.avatar}}",
                                                                 "name": "{{_global.currentUser?.name ?? '?'}}",
-                                                                "size": "sm"
+                                                                "size": "sm",
+                                                                "decorative": true
                                                             }
                                                         }
                                                     ]
@@ -1353,7 +1354,8 @@
                                                     "props": {
                                                         "avatar": "{{_global.currentUser?.avatar}}",
                                                         "name": "{{_global.currentUser?.name ?? '?'}}",
-                                                        "size": "md"
+                                                        "size": "md",
+                                                        "decorative": true
                                                     }
                                                 },
                                                 {

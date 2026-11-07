@@ -267,7 +267,7 @@
               <on type="click">
                 <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}" :mgLangOpen="false"/>
               </on>
-              <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm"/>
+              <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm" :decorative="true"/>
             </button>
             <div data-if="{{_global.mgAccountOpen}}" class="mg-popover">
               <div class="mg-popover-head">
@@ -387,7 +387,7 @@
         <span class="mg-drawer-label">$t:magazine.account</span>
         <div data-if="{{_global.currentUser?.uuid}}">
           <div class="mg-drawer-user">
-            <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="md"/>
+            <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="md" :decorative="true"/>
             <div class="mg-minw0">
               <div class="mg-drawer-user-name mg-truncate">{{_global.currentUser?.name}}</div>
               <div class="mg-drawer-user-mail mg-truncate">{{_global.currentUser?.email}}</div>

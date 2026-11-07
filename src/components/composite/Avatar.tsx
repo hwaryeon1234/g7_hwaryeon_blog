@@ -81,6 +81,11 @@ export interface AvatarProps {
   isWithdrawn?: boolean;
   /** 비회원 여부 (author.is_guest보다 우선) @default false */
   isGuest?: boolean;
+  /**
+   * 장식용 표시 — 바로 옆에 이름이 글자로 함께 나올 때 켠다. 이미지 대체 글(alt)을 비우고 화면 읽기에서 숨겨
+   * 이름이 두 번(「화련 화련」) 읽히지 않게 한다. @default false
+   */
+  decorative?: boolean;
     /**
    * DOM id 속성 (레이아웃 편집기 코어 일괄 ID)
    */
@@ -140,6 +145,7 @@ export const Avatar: React.FC<AvatarProps> = ({
   text,
   isWithdrawn = false,
   isGuest = false,
+  decorative = false,
   id,
   editorAttrs,
 }) => {
@@ -190,11 +196,11 @@ export const Avatar: React.FC<AvatarProps> = ({
   };
 
   return (
-    <Div className={containerClasses} id={id} {...editorAttrs}>
+    <Div className={containerClasses} id={id} aria-hidden={decorative ? true : undefined} {...editorAttrs}>
       {actualAvatar && !actualIsGuest && !actualIsWithdrawn ? (
         <Img
           src={actualAvatar}
-          alt={actualName}
+          alt={decorative ? '' : actualName}
           className="w-full h-full object-cover"
         />
       ) : (
