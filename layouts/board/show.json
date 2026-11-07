@@ -101,7 +101,7 @@
                 "type": "layout",
                 "name": "Container",
                 "props": {
-                    "className": "mg-article"
+                    "className": "mg-article mg-tint-{{route.slug}}"
                 },
                 "children": [
                     {

@@ -1,11 +1,12 @@
 <!-- 주제 한 줄 — 이름·설명·글 수. 줄 전체가 그 게시판으로 가는 링크다. -->
 <partial description="게시판 카드 (전체 게시판 목록용) — 화련 매거진 주제 줄">
-  <a href="/board/{{board.slug}}" class="mg-topic">
+  <a href="/board/{{board.slug}}" class="mg-topic mg-tint-{{board.slug}}">
     <on type="click">
       <navigate/>
     </on>
-    <span class="mg-minw0">
-      <span class="mg-topic-name"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span><span>{{board.name}}</span></span>
+    <span class="mg-topic-icon" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span>
+    <span class="mg-minw0 mg-grow">
+      <span class="mg-topic-name"><span>{{board.name}}</span></span>
       <span data-if="{{board.description}}" class="mg-topic-desc mg-clamp-2">{{board.description}}</span>
     </span>
     <span class="mg-topic-count">$t:magazine.posts_count|count={{board.posts_count ?? 0}}</span>

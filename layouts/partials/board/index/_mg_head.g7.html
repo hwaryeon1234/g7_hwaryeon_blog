@@ -2,12 +2,15 @@
      분류·검색·삭제글 보기는 모두 URL 질의에 담아 뒤로가기와 링크 공유가 그대로 동작한다. 조건이 바뀌면 1페이지로 돌아간다. -->
 <partial description="화련 매거진 게시판 머리(제목·설명·관리 단추·분류 칩·검색)">
   <div>
-    <div class="mg-page-head">
+    <div class="mg-page-head mg-band">
       <div class="mg-page-head-row">
-        <div class="mg-minw0">
-          <span class="mg-kicker">$t:magazine.topics</span>
-          <h1 class="mg-page-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span><span>{{posts?.data?.board?.name ?? ''}}</span></h1>
-          <p data-if="{{posts?.data?.board?.description}}" class="mg-page-desc">{{posts?.data?.board?.description}}</p>
+        <div class="mg-band-main">
+          <span class="mg-band-icon" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span>
+          <div class="mg-minw0">
+            <span class="mg-kicker">$t:magazine.topics</span>
+            <h1 class="mg-page-title"><span>{{posts?.data?.board?.name ?? ''}}</span></h1>
+            <p data-if="{{posts?.data?.board?.description}}" class="mg-page-desc">{{posts?.data?.board?.description}}</p>
+          </div>
         </div>
         <div class="mg-page-tools">
           <!-- 관리자 진입 링크(권한이 있을 때) -->

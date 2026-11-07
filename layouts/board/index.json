@@ -109,7 +109,7 @@
                 "name": "Container",
                 "if": "{{posts?.data?.board}}",
                 "props": {
-                    "className": "py-8"
+                    "className": "mg-tint-{{route.slug}}"
                 },
                 "children": [
                     {

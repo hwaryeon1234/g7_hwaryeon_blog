@@ -136,11 +136,12 @@
       <div data-ref="home_hero" class="mg-hero">
         <div class="mg-minw0">
           <!-- 표지 이야기 — 매거진이 비어 있으면 아무 게시판의 새 글을 글자 표지로 대신 세운다 -->
-          <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover mg-hover">
+          <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover mg-hover mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
             <on type="click">
               <navigate/>
             </on>
             <div class="mg-media mg-media-wide">
+              <span class="mg-sticker">$t:magazine.cover_story</span>
               <img data-if="{{_computed.cover.thumbnail}}" src="{{_computed.cover.thumbnail}}" alt="" loading="eager"/>
               <div data-if="{{!_computed.cover.thumbnail}}" class="mg-noimg">
                 <span class="mg-noimg-label">{{cover_posts.data.board?.name ?? ''}}</span>
@@ -210,7 +211,7 @@
         <div data-if="{{(boards?.data ?? []).length > 0}}" data-ref="home_side_topics" class="mg-side-topics">
           <span class="mg-latest-label">$t:magazine.topics_emoji</span>
           <div class="mg-chips">
-            <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-chip">
+            <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-chip mg-chip-tint mg-tint-{{board.slug}}">
               <on type="click">
                 <navigate/>
               </on>
@@ -222,7 +223,7 @@
         </div>
       </div>
       <!-- ② 매거진 카드 -->
-      <div data-if="{{(_computed.magazineCards ?? []).length > 0}}" data-ref="home_magazine" class="mg-section">
+      <div data-if="{{(_computed.magazineCards ?? []).length > 0}}" data-ref="home_magazine" class="mg-section mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
         <div class="mg-section-head">
           <div>
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}</span><span>{{cover_posts.data.board?.name ?? ''}}</span></h2>
@@ -258,7 +259,7 @@
         </div>
       </div>
       <!-- ③ 포토로그 -->
-      <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section">
+      <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}">
         <div class="mg-section-head">
           <div>
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}</span><span>{{photo_posts.data.board?.name ?? ''}}</span></h2>
@@ -290,7 +291,7 @@
       </div>
       <!-- ④ 두 단 목록 -->
       <div data-if="{{(left_posts?.data?.data ?? []).length > 0 || (right_posts?.data?.data ?? []).length > 0}}" data-ref="home_columns" class="mg-split">
-        <div data-if="{{(left_posts?.data?.data ?? []).length > 0}}" class="mg-section">
+        <div data-if="{{(left_posts?.data?.data ?? []).length > 0}}" class="mg-section mg-tint-{{left_posts.data.board?.slug ?? 'tech'}}">
           <div class="mg-section-head">
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[left_posts.data.board?.slug ?? 'tech'] ?? '📝'}}</span><span>{{left_posts.data.board?.name ?? ''}}</span></h2>
             <a href="/board/{{left_posts.data.board?.slug ?? 'tech'}}" class="mg-more">
@@ -319,7 +320,7 @@
             </a>
           </div>
         </div>
-        <div data-if="{{(right_posts?.data?.data ?? []).length > 0}}" class="mg-section">
+        <div data-if="{{(right_posts?.data?.data ?? []).length > 0}}" class="mg-section mg-tint-{{right_posts.data.board?.slug ?? 'daily'}}">
           <div class="mg-section-head">
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[right_posts.data.board?.slug ?? 'daily'] ?? '📝'}}</span><span>{{right_posts.data.board?.name ?? ''}}</span></h2>
             <a href="/board/{{right_posts.data.board?.slug ?? 'daily'}}" class="mg-more">
@@ -365,12 +366,13 @@
           </a>
         </div>
         <div class="mg-topics">
-          <a data-each="topic in {{home_topics?.data ?? []}}" href="/board/{{topic.slug}}" class="mg-topic">
+          <a data-each="topic in {{home_topics?.data ?? []}}" href="/board/{{topic.slug}}" class="mg-topic mg-tint-{{topic.slug}}">
             <on type="click">
               <navigate/>
             </on>
-            <span class="mg-minw0">
-              <span class="mg-topic-name"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[topic.slug] ?? '📝'}}</span><span>{{topic.name}}</span></span>
+            <span class="mg-topic-icon" aria-hidden="true">{{_global.mgEmoji?.[topic.slug] ?? '📝'}}</span>
+            <span class="mg-minw0 mg-grow">
+              <span class="mg-topic-name"><span>{{topic.name}}</span></span>
               <span data-if="{{topic.description}}" class="mg-topic-desc mg-truncate">{{topic.description}}</span>
             </span>
             <span class="mg-topic-count">$t:magazine.posts_count|count={{topic.posts_count ?? 0}}</span>

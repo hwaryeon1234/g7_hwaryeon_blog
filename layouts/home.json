@@ -271,7 +271,7 @@
                                         ],
                                         "props": {
                                             "href": "/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}",
-                                            "className": "mg-cover mg-hover"
+                                            "className": "mg-cover mg-hover mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}"
                                         },
                                         "children": [
                                             {
@@ -281,6 +281,14 @@
                                                     "className": "mg-media mg-media-wide"
                                                 },
                                                 "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-sticker"
+                                                        },
+                                                        "text": "$t:magazine.cover_story"
+                                                    },
                                                     {
                                                         "type": "basic",
                                                         "name": "Img",
@@ -668,7 +676,7 @@
                                                         ],
                                                         "props": {
                                                             "href": "/board/{{board.slug}}",
-                                                            "className": "mg-chip"
+                                                            "className": "mg-chip mg-chip-tint mg-tint-{{board.slug}}"
                                                         },
                                                         "children": [
                                                             {
@@ -702,7 +710,7 @@
                         "name": "Div",
                         "if": "{{(_computed.magazineCards ?? []).length > 0}}",
                         "props": {
-                            "className": "mg-section"
+                            "className": "mg-section mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}"
                         },
                         "children": [
                             {
@@ -895,7 +903,7 @@
                         "name": "Div",
                         "if": "{{(photo_posts?.data?.data ?? []).length > 0}}",
                         "props": {
-                            "className": "mg-section"
+                            "className": "mg-section mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}"
                         },
                         "children": [
                             {
@@ -1068,7 +1076,7 @@
                                 "name": "Div",
                                 "if": "{{(left_posts?.data?.data ?? []).length > 0}}",
                                 "props": {
-                                    "className": "mg-section"
+                                    "className": "mg-section mg-tint-{{left_posts.data.board?.slug ?? 'tech'}}"
                                 },
                                 "children": [
                                     {
@@ -1226,7 +1234,7 @@
                                 "name": "Div",
                                 "if": "{{(right_posts?.data?.data ?? []).length > 0}}",
                                 "props": {
-                                    "className": "mg-section"
+                                    "className": "mg-section mg-tint-{{right_posts.data.board?.slug ?? 'daily'}}"
                                 },
                                 "children": [
                                     {
@@ -1472,14 +1480,23 @@
                                         ],
                                         "props": {
                                             "href": "/board/{{topic.slug}}",
-                                            "className": "mg-topic"
+                                            "className": "mg-topic mg-tint-{{topic.slug}}"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
                                                 "name": "Span",
                                                 "props": {
-                                                    "className": "mg-minw0"
+                                                    "className": "mg-topic-icon",
+                                                    "aria-hidden": "true"
+                                                },
+                                                "text": "{{_global.mgEmoji?.[topic.slug] ?? '📝'}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-minw0 mg-grow"
                                                 },
                                                 "children": [
                                                     {
@@ -1489,15 +1506,6 @@
                                                             "className": "mg-topic-name"
                                                         },
                                                         "children": [
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "props": {
-                                                                    "className": "mg-emoji",
-                                                                    "aria-hidden": "true"
-                                                                },
-                                                                "text": "{{_global.mgEmoji?.[topic.slug] ?? '📝'}}"
-                                                            },
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Span",

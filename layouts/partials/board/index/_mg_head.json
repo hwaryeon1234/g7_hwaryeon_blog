@@ -11,7 +11,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "mg-page-head"
+                "className": "mg-page-head mg-band"
             },
             "children": [
                 {
@@ -25,48 +25,57 @@
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-minw0"
+                                "className": "mg-band-main"
                             },
                             "children": [
                                 {
                                     "type": "basic",
                                     "name": "Span",
                                     "props": {
-                                        "className": "mg-kicker"
+                                        "className": "mg-band-icon",
+                                        "aria-hidden": "true"
                                     },
-                                    "text": "$t:magazine.topics"
+                                    "text": "{{_global.mgEmoji?.[route.slug] ?? '📝'}}"
                                 },
                                 {
                                     "type": "basic",
-                                    "name": "H1",
+                                    "name": "Div",
                                     "props": {
-                                        "className": "mg-page-title"
+                                        "className": "mg-minw0"
                                     },
                                     "children": [
                                         {
                                             "type": "basic",
                                             "name": "Span",
                                             "props": {
-                                                "className": "mg-emoji",
-                                                "aria-hidden": "true"
+                                                "className": "mg-kicker"
                                             },
-                                            "text": "{{_global.mgEmoji?.[route.slug] ?? '📝'}}"
+                                            "text": "$t:magazine.topics"
                                         },
                                         {
                                             "type": "basic",
-                                            "name": "Span",
-                                            "text": "{{posts?.data?.board?.name ?? ''}}"
+                                            "name": "H1",
+                                            "props": {
+                                                "className": "mg-page-title"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{posts?.data?.board?.name ?? ''}}"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "P",
+                                            "if": "{{posts?.data?.board?.description}}",
+                                            "props": {
+                                                "className": "mg-page-desc"
+                                            },
+                                            "text": "{{posts?.data?.board?.description}}"
                                         }
                                     ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "P",
-                                    "if": "{{posts?.data?.board?.description}}",
-                                    "props": {
-                                        "className": "mg-page-desc"
-                                    },
-                                    "text": "{{posts?.data?.board?.description}}"
                                 }
                             ]
                         },

@@ -14,14 +14,23 @@
     ],
     "props": {
         "href": "/board/{{board.slug}}",
-        "className": "mg-topic"
+        "className": "mg-topic mg-tint-{{board.slug}}"
     },
     "children": [
         {
             "type": "basic",
             "name": "Span",
             "props": {
-                "className": "mg-minw0"
+                "className": "mg-topic-icon",
+                "aria-hidden": "true"
+            },
+            "text": "{{_global.mgEmoji?.[board.slug] ?? '📝'}}"
+        },
+        {
+            "type": "basic",
+            "name": "Span",
+            "props": {
+                "className": "mg-minw0 mg-grow"
             },
             "children": [
                 {
@@ -31,15 +40,6 @@
                         "className": "mg-topic-name"
                     },
                     "children": [
-                        {
-                            "type": "basic",
-                            "name": "Span",
-                            "props": {
-                                "className": "mg-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "{{_global.mgEmoji?.[board.slug] ?? '📝'}}"
-                        },
                         {
                             "type": "basic",
                             "name": "Span",
