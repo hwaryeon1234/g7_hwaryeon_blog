@@ -1,0 +1,1545 @@
+{
+    "comment": "첫 화면 — 사진이 먼저 보이는 매거진 표지.\n     ① 표지 이야기(매거진 최신 글) + 새 글 목록 ② 매거진 카드 3편 ③ 포토로그 사진 모음 ④ 테크노트·일상기록 두 단 목록 ⑤ 주제 목록.\n\n     어떤 게시판을 어느 자리에 둘지는 아래 데이터소스 주소의 슬러그로 정한다(magazine·photo·tech·daily).\n     게시판 이름·설명은 응답의 board 정보에서 읽으므로 관리자 화면에서 이름을 바꾸면 따라 바뀐다.\n     슬러그가 없는 게시판이면 404 를 삼키고 그 섹션만 숨는다 — 다른 블로그에 옮겨 쓸 때는 슬러그만 바꾸면 된다.\n     표지(computed cover)는 매거진에서 사진이 있는 가장 새 글이고, 매거진 카드(computed magazineCards)는 표지를 뺀 나머지 3편이다.\n     최근 글 API 에는 대표 사진이 없어서, 사진이 필요한 자리는 게시판별 글 목록 API(대표 사진 포함)를 쓴다.",
+    "version": "1.0.0",
+    "layout_name": "home",
+    "extends": "_user_base",
+    "meta": {
+        "seo": {
+            "enabled": true,
+            "priority": 1,
+            "changefreq": "daily",
+            "data_sources": [
+                "recent_posts",
+                "cover_posts"
+            ],
+            "og": {
+                "type": "website"
+            },
+            "structured_data": {
+                "@type": "WebSite",
+                "name": "{{_global.site_name ?? ''}}",
+                "url": "{{_global.site_url ?? ''}}"
+            }
+        }
+    },
+    "data_sources": [
+        {
+            "id": "recent_posts",
+            "label_key": "$t:editor.data_source.recent_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/posts/recent?limit=5",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "fallback": {
+                "data": []
+            },
+            "errorHandling": {
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "새 글 5편 — 게시판을 가리지 않고 올라온 순서. 표지 옆 목록에 쓴다."
+        },
+        {
+            "id": "cover_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/magazine/posts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "params": {
+                "per_page": 6
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                },
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 중 3편이 카드가 된다."
+        },
+        {
+            "id": "photo_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/photo/posts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "params": {
+                "per_page": 5
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                },
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "포토로그 — 사진 5장(큰 칸 1 + 작은 칸 4)."
+        },
+        {
+            "id": "left_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/tech/posts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "params": {
+                "per_page": 4
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                },
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "두 단 목록 왼쪽 — 테크노트 4편"
+        },
+        {
+            "id": "right_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/daily/posts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "params": {
+                "per_page": 4
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                },
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "두 단 목록 오른쪽 — 일상기록 4편"
+        },
+        {
+            "id": "home_topics",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/popular-boards?limit=20",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "fallback": {
+                "data": []
+            },
+            "errorHandling": {
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "주제 목록 — 글 수가 함께 오는 게시판 순위 API 를 넉넉히(20) 받아 쓴다."
+        }
+    ],
+    "computed": {
+        "cover": "{{(cover_posts?.data?.data ?? []).find(p => p.thumbnail) ?? (cover_posts?.data?.data ?? [])[0] ?? null}}",
+        "magazineCards": "{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3)}}"
+    },
+    "permissions": [],
+    "slots": {
+        "content": [
+            {
+                "id": "home_root",
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mg-home"
+                },
+                "children": [
+                    {
+                        "comment": "머리말 — 사이트 이름과 한 줄 소개",
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "mg-intro"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-minw0"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "mg-hello"
+                                        },
+                                        "text": "$t:magazine.hello"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "H1",
+                                        "props": {
+                                            "className": "mg-intro-title"
+                                        },
+                                        "text": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "P",
+                                "props": {
+                                    "className": "mg-intro-desc"
+                                },
+                                "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "① 표지 + 새 글",
+                        "id": "home_hero",
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "mg-hero"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-minw0"
+                                },
+                                "children": [
+                                    {
+                                        "comment": "표지 이야기 — 매거진이 비어 있으면 아무 게시판의 새 글을 글자 표지로 대신 세운다",
+                                        "id": "home_cover",
+                                        "type": "basic",
+                                        "name": "A",
+                                        "if": "{{_computed.cover}}",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}",
+                                            "className": "mg-cover mg-hover mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-media mg-media-wide"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-sticker"
+                                                        },
+                                                        "text": "$t:magazine.cover_story"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "if": "{{_computed.cover.thumbnail}}",
+                                                        "props": {
+                                                            "src": "{{_computed.cover.thumbnail}}",
+                                                            "alt": "",
+                                                            "loading": "eager"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "if": "{{!_computed.cover.thumbnail}}",
+                                                        "props": {
+                                                            "className": "mg-noimg"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-noimg-label"
+                                                                },
+                                                                "text": "{{cover_posts.data.board?.name ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-noimg-title"
+                                                                },
+                                                                "text": "{{_computed.cover.title}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-cover-body"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-kicker"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{cover_posts.data.board?.name ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{_computed.cover.category}}",
+                                                                "props": {
+                                                                    "className": "mg-kicker-sep"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{_computed.cover.category}}",
+                                                                "text": "{{_computed.cover.category}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H2",
+                                                        "props": {
+                                                            "className": "mg-cover-title"
+                                                        },
+                                                        "text": "{{_computed.cover.title}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "if": "{{_computed.cover.content_preview}}",
+                                                        "props": {
+                                                            "className": "mg-cover-excerpt mg-clamp-2"
+                                                        },
+                                                        "text": "{{_computed.cover.content_preview}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "mg-meta"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{_computed.cover.author?.name ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-dot"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{(_computed.cover.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "if": "{{(cover_posts?.data?.data ?? []).length === 0 && (recent_posts?.data ?? []).length > 0}}",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{recent_posts.data[0].board_slug}}/{{recent_posts.data[0].id}}",
+                                            "className": "mg-cover mg-hover"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-media mg-media-wide"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "mg-noimg"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-noimg-label"
+                                                                },
+                                                                "text": "{{recent_posts.data[0].board_name}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-noimg-title"
+                                                                },
+                                                                "text": "{{recent_posts.data[0].title}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-cover-body"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-kicker"
+                                                        },
+                                                        "text": "{{recent_posts.data[0].board_name}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H2",
+                                                        "props": {
+                                                            "className": "mg-cover-title"
+                                                        },
+                                                        "text": "{{recent_posts.data[0].title}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "mg-meta"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{(recent_posts.data[0].created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "comment": "아직 글이 하나도 없을 때",
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(cover_posts?.data?.data ?? []).length === 0 && (recent_posts?.data ?? []).length === 0}}",
+                                        "props": {
+                                            "className": "mg-empty"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mg-empty-emoji",
+                                                    "aria-hidden": "true"
+                                                },
+                                                "text": "🌱"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mg-empty-title"
+                                                },
+                                                "text": "$t:magazine.empty_title"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mg-empty-desc"
+                                                },
+                                                "text": "$t:magazine.empty_desc"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "comment": "새 글 — 번호를 붙인 짧은 목록",
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-hero-side"
+                                },
+                                "children": [
+                                    {
+                                        "id": "home_latest",
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(recent_posts?.data ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "mg-latest"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-latest-head"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-latest-label"
+                                                        },
+                                                        "text": "$t:magazine.latest_emoji"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "iteration": {
+                                                    "source": "{{recent_posts?.data ?? []}}",
+                                                    "item_var": "item",
+                                                    "index_var": "i"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{item.board_slug}}/{{item.id}}",
+                                                    "className": "mg-latest-item"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-latest-num"
+                                                        },
+                                                        "text": "{{String(i + 1).padStart(2, '0')}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-latest-title mg-clamp-2"
+                                                        },
+                                                        "text": "{{item.title}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-meta"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{item.board_name}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-dot"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{item.created_at_formatted}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "comment": "새 글 아래 주제 바로가기 — 글이 적을 때 오른쪽 단이 비어 보이지 않게 하고, 어떤 주제가 있는지 첫 화면에서 보여 준다",
+                                        "id": "home_side_topics",
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(boards?.data ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "mg-side-topics"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-latest-label"
+                                                },
+                                                "text": "$t:magazine.topics_emoji"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-chips"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "A",
+                                                        "iteration": {
+                                                            "source": "{{boards?.data ?? []}}",
+                                                            "item_var": "board"
+                                                        },
+                                                        "actions": [
+                                                            {
+                                                                "type": "click",
+                                                                "handler": "navigate"
+                                                            }
+                                                        ],
+                                                        "props": {
+                                                            "href": "/board/{{board.slug}}",
+                                                            "className": "mg-chip mg-chip-tint mg-tint-{{board.slug}}"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-emoji",
+                                                                    "aria-hidden": "true"
+                                                                },
+                                                                "text": "{{_global.mgEmoji?.[board.slug] ?? '📝'}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{board.name}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "② 매거진 카드",
+                        "id": "home_magazine",
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(_computed.magazineCards ?? []).length > 0}}",
+                        "props": {
+                            "className": "mg-section mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-section-head"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-section-title"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{cover_posts.data.board?.name ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{cover_posts.data.board?.description}}",
+                                                "props": {
+                                                    "className": "mg-section-desc"
+                                                },
+                                                "text": "{{cover_posts.data.board.description}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{cover_posts.data.board?.slug ?? 'magazine'}}",
+                                            "className": "mg-more"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "text": "$t:magazine.view_all"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Icon",
+                                                "props": {
+                                                    "name": "arrow-right"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-grid mg-grid-compact"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "iteration": {
+                                            "source": "{{_computed.magazineCards ?? []}}",
+                                            "item_var": "post"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}",
+                                            "className": "mg-card mg-hover"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-media"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Img",
+                                                        "if": "{{post.thumbnail}}",
+                                                        "props": {
+                                                            "src": "{{post.thumbnail}}",
+                                                            "alt": "",
+                                                            "loading": "lazy"
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "if": "{{!post.thumbnail}}",
+                                                        "props": {
+                                                            "className": "mg-noimg"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-noimg-title"
+                                                                },
+                                                                "text": "{{post.category || cover_posts.data.board?.name}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-card-body"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{post.category}}",
+                                                        "props": {
+                                                            "className": "mg-kicker"
+                                                        },
+                                                        "text": "{{post.category}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H3",
+                                                        "props": {
+                                                            "className": "mg-card-title mg-clamp-2"
+                                                        },
+                                                        "text": "{{post.title}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "mg-meta"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "③ 포토로그",
+                        "id": "home_photos",
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(photo_posts?.data?.data ?? []).length > 0}}",
+                        "props": {
+                            "className": "mg-section mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-section-head"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-section-title"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{photo_posts.data.board?.name ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "if": "{{photo_posts.data.board?.description}}",
+                                                "props": {
+                                                    "className": "mg-section-desc"
+                                                },
+                                                "text": "{{photo_posts.data.board.description}}"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{photo_posts.data.board?.slug ?? 'photo'}}",
+                                            "className": "mg-more"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "text": "$t:magazine.view_all"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Icon",
+                                                "props": {
+                                                    "name": "arrow-right"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-photos"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "iteration": {
+                                            "source": "{{photo_posts?.data?.data ?? []}}",
+                                            "item_var": "post"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{photo_posts.data.board?.slug ?? 'photo'}}/{{post.id}}",
+                                            "className": "mg-photo",
+                                            "aria-label": "{{post.title}}"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Img",
+                                                "if": "{{post.thumbnail}}",
+                                                "props": {
+                                                    "src": "{{post.thumbnail}}",
+                                                    "alt": "",
+                                                    "loading": "lazy"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{!post.thumbnail}}",
+                                                "props": {
+                                                    "className": "mg-noimg"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-noimg-title"
+                                                        },
+                                                        "text": "{{post.title}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-photo-caption"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Small",
+                                                        "if": "{{post.category}}",
+                                                        "text": "{{post.category}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{post.title}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "④ 두 단 목록",
+                        "id": "home_columns",
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(left_posts?.data?.data ?? []).length > 0 || (right_posts?.data?.data ?? []).length > 0}}",
+                        "props": {
+                            "className": "mg-split"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{(left_posts?.data?.data ?? []).length > 0}}",
+                                "props": {
+                                    "className": "mg-section mg-tint-{{left_posts.data.board?.slug ?? 'tech'}}"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-section-head"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-section-title"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "{{_global.mgEmoji?.[left_posts.data.board?.slug ?? 'tech'] ?? '📝'}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{left_posts.data.board?.name ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{left_posts.data.board?.slug ?? 'tech'}}",
+                                                    "className": "mg-more"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:magazine.view_all"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Icon",
+                                                        "props": {
+                                                            "name": "arrow-right"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-list"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "iteration": {
+                                                    "source": "{{left_posts?.data?.data ?? []}}",
+                                                    "item_var": "post"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{left_posts.data.board?.slug ?? 'tech'}}/{{post.id}}",
+                                                    "className": "mg-row"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-row-body"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{post.category}}",
+                                                                "props": {
+                                                                    "className": "mg-kicker"
+                                                                },
+                                                                "text": "{{post.category}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-row-title mg-clamp-2"
+                                                                },
+                                                                "text": "{{post.title}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-meta"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{post.thumbnail}}",
+                                                        "props": {
+                                                            "className": "mg-row-thumb"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Img",
+                                                                "props": {
+                                                                    "src": "{{post.thumbnail}}",
+                                                                    "alt": "",
+                                                                    "loading": "lazy"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{(right_posts?.data?.data ?? []).length > 0}}",
+                                "props": {
+                                    "className": "mg-section mg-tint-{{right_posts.data.board?.slug ?? 'daily'}}"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-section-head"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-section-title"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "{{_global.mgEmoji?.[right_posts.data.board?.slug ?? 'daily'] ?? '📝'}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{right_posts.data.board?.name ?? ''}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{right_posts.data.board?.slug ?? 'daily'}}",
+                                                    "className": "mg-more"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:magazine.view_all"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Icon",
+                                                        "props": {
+                                                            "name": "arrow-right"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-list"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "iteration": {
+                                                    "source": "{{right_posts?.data?.data ?? []}}",
+                                                    "item_var": "post"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{right_posts.data.board?.slug ?? 'daily'}}/{{post.id}}",
+                                                    "className": "mg-row"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-row-body"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{post.category}}",
+                                                                "props": {
+                                                                    "className": "mg-kicker"
+                                                                },
+                                                                "text": "{{post.category}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-row-title mg-clamp-2"
+                                                                },
+                                                                "text": "{{post.title}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-meta"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "text": "{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{post.thumbnail}}",
+                                                        "props": {
+                                                            "className": "mg-row-thumb"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Img",
+                                                                "props": {
+                                                                    "src": "{{post.thumbnail}}",
+                                                                    "alt": "",
+                                                                    "loading": "lazy"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "comment": "⑤ 주제 목록",
+                        "id": "home_topics",
+                        "type": "basic",
+                        "name": "Div",
+                        "if": "{{(home_topics?.data ?? []).length > 0}}",
+                        "props": {
+                            "className": "mg-section"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-section-head"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-section-title"
+                                                },
+                                                "text": "$t:magazine.topics_title_emoji"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mg-section-desc"
+                                                },
+                                                "text": "$t:magazine.topics_desc"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/boards",
+                                            "className": "mg-more"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "text": "$t:magazine.view_all"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Icon",
+                                                "props": {
+                                                    "name": "arrow-right"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-topics"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "iteration": {
+                                            "source": "{{home_topics?.data ?? []}}",
+                                            "item_var": "topic"
+                                        },
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/board/{{topic.slug}}",
+                                            "className": "mg-topic mg-tint-{{topic.slug}}"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-topic-icon",
+                                                    "aria-hidden": "true"
+                                                },
+                                                "text": "{{_global.mgEmoji?.[topic.slug] ?? '📝'}}"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-minw0 mg-grow"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-topic-name"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{topic.name}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{topic.description}}",
+                                                        "props": {
+                                                            "className": "mg-topic-desc mg-truncate"
+                                                        },
+                                                        "text": "{{topic.description}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Span",
+                                                "props": {
+                                                    "className": "mg-topic-count"
+                                                },
+                                                "text": "$t:magazine.posts_count|count={{topic.posts_count ?? 0}}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

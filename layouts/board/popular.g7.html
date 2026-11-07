@@ -1,0 +1,65 @@
+<!-- 인기글 — 게시판을 가리지 않고 조회·반응이 많은 글을 모은다. 기간 버튼은 상태가 아니라 URL 질의(period)를 바꾸는 이동이라, 고른 기간이 주소에 남고 뒤로가기로 되돌아간다. -->
+<layout name="board/popular" version="1.0.0" extends="_user_base">
+  <meta>
+    <seo :enabled="true" page_type="boards" :priority="0.6" changefreq="daily">
+      <data-sources>
+        <item>popularPosts</item>
+      </data-sources>
+      <extensions>
+        <item type="module" id="sirsoft-board"/>
+      </extensions>
+      <vars site_name="$core_settings:general.site_name"/>
+      <og type="website" title="$t:user.board.popular_title"/>
+    </seo>
+  </meta>
+  <!-- 인기글 상위 20건 — 기간은 URL 질의에서 오고 기본은 최근 일주일이다. 누구나 보는 화면이라 로그인을 요구하지 않는다. -->
+  <data-source id="popularPosts" label_key="$t:editor.data_source.popularPosts" type="api" endpoint="/api/modules/sirsoft-board/boards/popular" method="GET" :auto_fetch="true" auth_mode="optional" :refetchOnMount="true">
+    <params period="{{query.period ?? 'week'}}" :limit="20"/>
+    <error-handling>
+      <on-code code="403">
+        <show-error-page target="content"/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <permissions/>
+  <slot name="content">
+    <div class="mg-page-head">
+      <span class="mg-kicker">$t:magazine.footer_blog</span>
+      <h1 class="mg-page-title">$t:magazine.popular_title_emoji</h1>
+      <p class="mg-page-desc">$t:magazine.popular_desc</p>
+    </div>
+    <!-- 기간 — 오늘·이번 주(기본)·이번 달·올해 -->
+    <div class="mg-filter">
+      <div class="mg-chips">
+          <a href="/boards/popular?period=today" class="mg-chip {{(query.period ?? 'week') === 'today' ? 'is-active' : ''}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:board.popular.today
+          </a>
+          <a href="/boards/popular?period=week" class="mg-chip {{(query.period ?? 'week') === 'week' ? 'is-active' : ''}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:board.popular.this_week
+          </a>
+          <a href="/boards/popular?period=month" class="mg-chip {{(query.period ?? 'week') === 'month' ? 'is-active' : ''}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:board.popular.this_month
+          </a>
+          <a href="/boards/popular?period=year" class="mg-chip {{(query.period ?? 'week') === 'year' ? 'is-active' : ''}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:board.popular.year
+          </a>
+      </div>
+    </div>
+    <div class="mg-rank">
+      <blur-until-loaded sources="popularPosts"/>
+      <include src="partials/board/popular/_popular_list.g7.html"/>
+    </div>
+  </slot>
+</layout>

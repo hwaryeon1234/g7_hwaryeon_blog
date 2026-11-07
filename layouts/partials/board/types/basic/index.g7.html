@@ -1,0 +1,46 @@
+<!-- 일반형 게시판 목록 — 매거진의 목차처럼 날짜·제목·요약·작은 사진을 한 줄에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.
+     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다. -->
+<partial description="게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록">
+  <div>
+    <include src="partials/board/index/_mg_head.g7.html"/>
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-postlist">
+      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-postrow {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+        <!-- 행 전체가 링크 — 목록 상태(분류·검색·쪽)를 상세 주소에 붙여 돌아올 때 그대로 복원한다 -->
+        <a href="/board/{{route?.slug}}/{{post?.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
+          <on type="click">
+            <navigate :mergeQuery="true">
+              <query/>
+            </navigate>
+          </on>
+        </a>
+        <span class="mg-postrow-date">
+          <span data-if="{{post?.row_type === 'notice'}}" class="mg-tag">$t:magazine.notice</span>
+          <span data-if="{{post?.row_type !== 'notice'}}">{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+        </span>
+        <div class="mg-row-body">
+          <span data-if="{{post?.category || post?.row_type === 'reply' || post?.is_secret}}" class="mg-kicker">
+            <span data-if="{{post?.row_type === 'reply'}}">$t:magazine.reply</span>
+            <span data-if="{{post?.category}}">{{post?.category}}</span>
+            <icon data-if="{{post?.is_secret}}" name="lock" size="xs"/>
+          </span>
+          <h2 class="mg-row-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>
+          <p data-if="{{post?.content_preview &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-row-excerpt mg-clamp-2">{{post?.content_preview}}</p>
+          <div class="mg-meta">
+            <span>{{post?.author?.name ?? ''}}</span>
+            <span data-if="{{posts?.data?.board?.settings?.show_view_count !== false}}" class="mg-dot"/>
+            <span data-if="{{posts?.data?.board?.settings?.show_view_count !== false}}">$t:magazine.views|count={{post?.view_count ?? 0}}</span>
+            <span data-if="{{post?.comment_count > 0}}" class="mg-dot"/>
+            <span data-if="{{post?.comment_count > 0}}">$t:magazine.comments|count={{post?.comment_count}}</span>
+            <span data-if="{{post?.deleted_at}}" class="mg-tag mg-tag-muted">$t:board.post.deleted_badge</span>
+            <!-- 확장 자리 — 확장이 글마다 배지를 붙인다 -->
+            <extension-point name="board_post_row_badges" class="contents" data-extension-point="board_post_row_badges" post="{{post}}" postId="{{post?.id}}" boardSlug="{{route?.slug}}" context="board_list"/>
+          </div>
+        </div>
+        <span data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-row-thumb">
+          <img src="{{post?.thumbnail}}" alt="" loading="lazy"/>
+        </span>
+      </div>
+    </div>
+    <include src="partials/board/index/_mg_pager.g7.html"/>
+  </div>
+</partial>

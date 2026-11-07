@@ -1,0 +1,27 @@
+<!-- 갤러리형 게시판 목록 — 사진만 정사각 격자로 늘어놓고, 제목은 사진 아래쪽에 얹는다. -->
+<partial description="게시판 갤러리형(gallery) 인덱스 — 화련 매거진 사진 격자">
+  <div>
+    <include src="partials/board/index/_mg_head.g7.html"/>
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-gallery">
+      <a data-each="post in {{posts?.data?.data ?? []}}" href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-photo {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+        <on type="click">
+          <navigate :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <img data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" src="{{post?.thumbnail}}" alt="" loading="lazy"/>
+        <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-noimg">
+          <span class="mg-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
+        </div>
+        <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-media-lock">
+          <icon name="lock"/>
+        </div>
+        <span class="mg-photo-caption">
+          <small data-if="{{post?.category}}">{{post?.category}}</small>
+          <span>{{post?.title ?? ''}}</span>
+        </span>
+      </a>
+    </div>
+    <include src="partials/board/index/_mg_pager.g7.html"/>
+  </div>
+</partial>

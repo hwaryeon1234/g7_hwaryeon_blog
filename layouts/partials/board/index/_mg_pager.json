@@ -1,0 +1,54 @@
+{
+    "comment": "게시판 목록 아래 — 빈 화면 안내, 쪽 번호, 아래쪽 글쓰기 단추. 세 목록 유형이 함께 쓴다.",
+    "meta": {
+        "is_partial": true,
+        "description": "화련 매거진 게시판 목록 아래(빈 화면·쪽 번호·글쓰기)"
+    },
+    "type": "basic",
+    "name": "Div",
+    "children": [
+        {
+            "comment": "빈 화면 안내 (빈 페이지 / 글 없음 / 검색 결과 없음)",
+            "partial": "partials/board/index/_empty_states.json"
+        },
+        {
+            "type": "basic",
+            "name": "Div",
+            "if": "{{(posts?.data?.pagination?.last_page ?? 1) > 1 || posts?.data?.pagination?.has_more_pages}}",
+            "props": {
+                "className": "mg-pager"
+            },
+            "children": [
+                {
+                    "type": "composite",
+                    "name": "Pagination",
+                    "actions": [
+                        {
+                            "event": "onPageChange",
+                            "handler": "navigate",
+                            "params": {
+                                "path": "/board/{{route?.slug}}",
+                                "mergeQuery": true,
+                                "query": {
+                                    "page": "{{$args[0]}}",
+                                    "category": "{{query.category}}",
+                                    "filters[0][field]": "{{query['filters[0][field]']}}",
+                                    "filters[0][value]": "{{query['filters[0][value]']}}",
+                                    "filters[0][operator]": "{{query['filters[0][operator]']}}"
+                                }
+                            }
+                        }
+                    ],
+                    "props": {
+                        "pageHref": "/board/{{route?.slug}}?page={page}",
+                        "pageHrefMergeQuery": true,
+                        "currentPage": "{{posts?.data?.pagination?.current_page ?? 1}}",
+                        "totalPages": "{{posts?.data?.pagination?.last_page ?? null}}",
+                        "hasMorePages": "{{posts?.data?.pagination?.has_more_pages ?? false}}",
+                        "className": "justify-center"
+                    }
+                }
+            ]
+        }
+    ]
+}

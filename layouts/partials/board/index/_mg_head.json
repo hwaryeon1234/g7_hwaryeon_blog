@@ -1,0 +1,274 @@
+{
+    "comment": "게시판 머리 — 세 목록 유형(일반·카드·갤러리)이 함께 쓴다. 큰 게시판 이름과 설명, 관리·글쓰기 단추, 분류 칩과 검색.\n     분류·검색·삭제글 보기는 모두 URL 질의에 담아 뒤로가기와 링크 공유가 그대로 동작한다. 조건이 바뀌면 1페이지로 돌아간다.",
+    "meta": {
+        "is_partial": true,
+        "description": "화련 매거진 게시판 머리(제목·설명·관리 단추·분류 칩·검색)"
+    },
+    "type": "basic",
+    "name": "Div",
+    "children": [
+        {
+            "type": "basic",
+            "name": "Div",
+            "props": {
+                "className": "mg-page-head mg-band"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-page-head-row"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-band-main"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-band-icon",
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "{{_global.mgEmoji?.[route.slug] ?? '📝'}}"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-minw0"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-kicker"
+                                            },
+                                            "text": "$t:magazine.topics"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "H1",
+                                            "props": {
+                                                "className": "mg-page-title"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{posts?.data?.board?.name ?? ''}}"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "P",
+                                            "if": "{{posts?.data?.board?.description}}",
+                                            "props": {
+                                                "className": "mg-page-desc"
+                                            },
+                                            "text": "{{posts?.data?.board?.description}}"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-page-tools"
+                            },
+                            "children": [
+                                {
+                                    "comment": "관리자 진입 링크(권한이 있을 때)",
+                                    "partial": "partials/board/index/_admin_links.json"
+                                },
+                                {
+                                    "comment": "글쓰기",
+                                    "partial": "partials/board/index/_write_button.json"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "basic",
+            "name": "Div",
+            "props": {
+                "className": "mg-filter"
+            },
+            "children": [
+                {
+                    "comment": "분류 칩 — 분류가 있는 게시판에서만",
+                    "type": "basic",
+                    "name": "Div",
+                    "if": "{{(posts?.data?.board?.categories ?? []).length > 0}}",
+                    "props": {
+                        "className": "mg-chips",
+                        "role": "list"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "mergeQuery": true,
+                                        "query": {
+                                            "category": "",
+                                            "page": 1
+                                        }
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "href": "/board/{{route.slug}}?category=&page=1",
+                                "mergeQuery": true,
+                                "className": "mg-chip {{!query.category ? 'is-active' : ''}}",
+                                "aria-current": "{{!query.category ? 'true' : 'false'}}"
+                            },
+                            "text": "$t:magazine.all"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "iteration": {
+                                "source": "{{posts?.data?.board?.categories ?? []}}",
+                                "item_var": "cat"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "mergeQuery": true,
+                                        "query": {
+                                            "category": "{{cat}}",
+                                            "page": 1
+                                        }
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "href": "/board/{{route.slug}}?category={{encodeURIComponent(cat)}}&page=1",
+                                "mergeQuery": true,
+                                "className": "mg-chip {{query.category === cat ? 'is-active' : ''}}",
+                                "aria-current": "{{query.category === cat ? 'true' : 'false'}}"
+                            },
+                            "text": "{{cat}}"
+                        }
+                    ]
+                },
+                {
+                    "comment": "삭제된 글 함께 보기 — 게시판 관리 권한이 있을 때만",
+                    "type": "basic",
+                    "name": "A",
+                    "if": "{{posts?.data?.abilities?.can_view_deleted}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "navigate",
+                            "params": {
+                                "mergeQuery": true,
+                                "query": {
+                                    "del": "{{query.del === '1' ? '' : '1'}}",
+                                    "page": 1
+                                }
+                            }
+                        }
+                    ],
+                    "props": {
+                        "href": "/board/{{route.slug}}?del={{query.del === '1' ? '' : '1'}}&page=1",
+                        "mergeQuery": true,
+                        "className": "mg-chip {{query.del === '1' ? 'is-active' : ''}}"
+                    },
+                    "text": "$t:board.filter.include_deleted"
+                },
+                {
+                    "comment": "검색 — 대상은 담아 두었다가 제출할 때 URL 의 search_field 로 옮긴다",
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-filter-search"
+                    },
+                    "children": [
+                        {
+                            "id": "board_search_field_select",
+                            "type": "basic",
+                            "name": "Select",
+                            "actions": [
+                                {
+                                    "type": "change",
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "boardSearchField": "{{$event.target.value}}"
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "aria-label": "$t:common.search_field",
+                                "value": "{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}",
+                                "options": [
+                                    {
+                                        "value": "title_content",
+                                        "label": "$t:board.search_fields.title_content"
+                                    },
+                                    {
+                                        "value": "title",
+                                        "label": "$t:board.search_fields.title"
+                                    },
+                                    {
+                                        "value": "content",
+                                        "label": "$t:board.search_fields.content"
+                                    },
+                                    {
+                                        "value": "author",
+                                        "label": "$t:board.search_fields.author"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "type": "composite",
+                            "name": "SearchBar",
+                            "actions": [
+                                {
+                                    "type": "submit",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/board/{{route.slug}}",
+                                        "mergeQuery": true,
+                                        "query": {
+                                            "search": "{{$event.target.search.value}}",
+                                            "search_field": "{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}",
+                                            "page": 1
+                                        }
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "name": "search",
+                                "placeholder": "$t:board.search_placeholder",
+                                "value": "{{query.search || ''}}",
+                                "showButton": false
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

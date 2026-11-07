@@ -1,0 +1,148 @@
+{
+    "comment": "로그인 화면 — 이미 로그인한 사람은 조각(_redirect_if_logged_in)이 즉시 되돌려 보내므로 폼이 보이지 않는다. 결제로 가던 길에 들어온 경우(redirect 에 checkout 포함)에만 비회원 결제 계속 버튼을 함께 보여 준다.",
+    "version": "1.0.0",
+    "layout_name": "auth/login",
+    "extends": "_user_base",
+    "meta": {
+        "title": "$t:auth.login",
+        "guest_only": true
+    },
+    "init_actions": [
+        {
+            "comment": "2단계 인증·비밀번호 변경(#736) 단계 상태는 전역이라 화면을 떠나도 남는다 — 진입할 때마다 1단계로 되돌린다.",
+            "handler": "setState",
+            "params": {
+                "target": "global",
+                "twoFactor": null,
+                "passwordChange": null
+            }
+        },
+        {
+            "handler": "toast",
+            "if": "{{query?.reason === 'session_expired'}}",
+            "params": {
+                "type": "warning",
+                "message": "$t:auth.session_expired_toast"
+            }
+        }
+    ],
+    "slots": {
+        "content": [
+            {
+                "type": "layout",
+                "name": "Flex",
+                "blur_until_loaded": "{{_global?.currentUser?.uuid}}",
+                "lifecycle": {
+                    "onUnmount": [
+                        {
+                            "comment": "화면을 떠날 때도 단계 상태(인증 요청 번호·비밀번호 변경 요청 번호)를 비운다 — 진입 때 되돌리는 것만으로는 다른 화면에 머무는 동안\n             전역에 남는다. 쓰임새(이 화면의 2·3단계 요청)가 끝난 값이다(7.1.1).",
+                            "handler": "setState",
+                            "params": {
+                                "target": "global",
+                                "twoFactor": null,
+                                "passwordChange": null
+                            }
+                        }
+                    ]
+                },
+                "props": {
+                    "justify": "center",
+                    "align": "start",
+                    "className": "min-h-[60vh] py-12"
+                },
+                "children": [
+                    {
+                        "partial": "partials/auth/_redirect_if_logged_in.json"
+                    },
+                    {
+                        "comment": "로그인 폼",
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "mg-auth"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-auth-head"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Span",
+                                        "props": {
+                                            "className": "mg-auth-emoji",
+                                            "aria-hidden": "true"
+                                        },
+                                        "text": "👋"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "H1",
+                                        "props": {
+                                            "className": "mg-auth-title"
+                                        },
+                                        "text": "$t:magazine.login_title"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "P",
+                                        "props": {
+                                            "className": "mg-auth-desc"
+                                        },
+                                        "text": "$t:magazine.login_desc"
+                                    }
+                                ]
+                            },
+                            {
+                                "partial": "partials/auth/_login_form.json"
+                            },
+                            {
+                                "comment": "하단 링크 영역",
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mt-4 flex items-center justify-between text-sm"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/forgot-password",
+                                            "className": "inline-flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:underline cursor-pointer"
+                                        },
+                                        "text": "$t:auth.forgot_password_link"
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "A",
+                                        "actions": [
+                                            {
+                                                "type": "click",
+                                                "handler": "navigate"
+                                            }
+                                        ],
+                                        "props": {
+                                            "href": "/register",
+                                            "className": "inline-flex items-center justify-center text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                                        },
+                                        "text": "$t:auth.register_link"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

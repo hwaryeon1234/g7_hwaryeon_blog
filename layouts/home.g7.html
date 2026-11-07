@@ -1,0 +1,384 @@
+<!-- 첫 화면 — 사진이 먼저 보이는 매거진 표지.
+     ① 표지 이야기(매거진 최신 글) + 새 글 목록 ② 매거진 카드 3편 ③ 포토로그 사진 모음 ④ 테크노트·일상기록 두 단 목록 ⑤ 주제 목록.
+
+     어떤 게시판을 어느 자리에 둘지는 아래 데이터소스 주소의 슬러그로 정한다(magazine·photo·tech·daily).
+     게시판 이름·설명은 응답의 board 정보에서 읽으므로 관리자 화면에서 이름을 바꾸면 따라 바뀐다.
+     슬러그가 없는 게시판이면 404 를 삼키고 그 섹션만 숨는다 — 다른 블로그에 옮겨 쓸 때는 슬러그만 바꾸면 된다.
+     표지(computed cover)는 매거진에서 사진이 있는 가장 새 글이고, 매거진 카드(computed magazineCards)는 표지를 뺀 나머지 3편이다.
+     최근 글 API 에는 대표 사진이 없어서, 사진이 필요한 자리는 게시판별 글 목록 API(대표 사진 포함)를 쓴다. -->
+<layout name="home" version="1.0.0" extends="_user_base">
+  <meta>
+    <seo :enabled="true" :priority="1" changefreq="daily">
+      <data-sources>
+        <item>recent_posts</item>
+        <item>cover_posts</item>
+      </data-sources>
+      <og type="website"/>
+      <structured-data @type="WebSite" name="{{_global.site_name ?? ''}}" url="{{_global.site_url ?? ''}}"/>
+    </seo>
+  </meta>
+  <!-- 새 글 5편 — 게시판을 가리지 않고 올라온 순서. 표지 옆 목록에 쓴다. -->
+  <data-source id="recent_posts" label_key="$t:editor.data_source.recent_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/posts/recent?limit=5" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <fallback>
+      <field name="data" :value="[]"/>
+    </fallback>
+    <error-handling>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 중 3편이 카드가 된다. -->
+  <data-source id="cover_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/magazine/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <params :per_page="6"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 포토로그 — 사진 5장(큰 칸 1 + 작은 칸 4). -->
+  <data-source id="photo_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/photo/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <params :per_page="5"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 두 단 목록 왼쪽 — 테크노트 4편 -->
+  <data-source id="left_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/tech/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <params :per_page="4"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 두 단 목록 오른쪽 — 일상기록 4편 -->
+  <data-source id="right_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/daily/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <params :per_page="4"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 주제 목록 — 글 수가 함께 오는 게시판 순위 API 를 넉넉히(20) 받아 쓴다. -->
+  <data-source id="home_topics" type="api" endpoint="/api/modules/sirsoft-board/boards/popular-boards?limit=20" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <fallback>
+      <field name="data" :value="[]"/>
+    </fallback>
+    <error-handling>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <computed name="cover">{{(cover_posts?.data?.data ?? []).find(p => p.thumbnail) ?? (cover_posts?.data?.data ?? [])[0] ?? null}}</computed>
+  <computed name="magazineCards">{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3)}}</computed>
+  <permissions/>
+  <slot name="content">
+    <div data-ref="home_root" class="mg-home">
+      <!-- 머리말 — 사이트 이름과 한 줄 소개 -->
+      <div class="mg-intro">
+        <div class="mg-minw0">
+          <span class="mg-hello">$t:magazine.hello</span>
+          <h1 class="mg-intro-title">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
+        </div>
+        <p class="mg-intro-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
+      </div>
+      <!-- ① 표지 + 새 글 -->
+      <div data-ref="home_hero" class="mg-hero">
+        <div class="mg-minw0">
+          <!-- 표지 이야기 — 매거진이 비어 있으면 아무 게시판의 새 글을 글자 표지로 대신 세운다 -->
+          <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover mg-hover mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            <div class="mg-media mg-media-wide">
+              <span class="mg-sticker">$t:magazine.cover_story</span>
+              <img data-if="{{_computed.cover.thumbnail}}" src="{{_computed.cover.thumbnail}}" alt="" loading="eager"/>
+              <div data-if="{{!_computed.cover.thumbnail}}" class="mg-noimg">
+                <span class="mg-noimg-label">{{cover_posts.data.board?.name ?? ''}}</span>
+                <span class="mg-noimg-title">{{_computed.cover.title}}</span>
+              </div>
+            </div>
+            <div class="mg-cover-body">
+              <span class="mg-kicker">
+                <span>{{cover_posts.data.board?.name ?? ''}}</span>
+                <span data-if="{{_computed.cover.category}}" class="mg-kicker-sep"/>
+                <span data-if="{{_computed.cover.category}}">{{_computed.cover.category}}</span>
+              </span>
+              <h2 class="mg-cover-title">{{_computed.cover.title}}</h2>
+              <p data-if="{{_computed.cover.content_preview}}" class="mg-cover-excerpt mg-clamp-2">{{_computed.cover.content_preview}}</p>
+              <div class="mg-meta">
+                <span>{{_computed.cover.author?.name ?? ''}}</span>
+                <span class="mg-dot"/>
+                <span>{{(_computed.cover.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              </div>
+            </div>
+          </a>
+          <a data-if="{{(cover_posts?.data?.data ?? []).length === 0 &amp;&amp; (recent_posts?.data ?? []).length > 0}}" href="/board/{{recent_posts.data[0].board_slug}}/{{recent_posts.data[0].id}}" class="mg-cover mg-hover">
+            <on type="click">
+              <navigate/>
+            </on>
+            <div class="mg-media mg-media-wide">
+              <div class="mg-noimg">
+                <span class="mg-noimg-label">{{recent_posts.data[0].board_name}}</span>
+                <span class="mg-noimg-title">{{recent_posts.data[0].title}}</span>
+              </div>
+            </div>
+            <div class="mg-cover-body">
+              <span class="mg-kicker">{{recent_posts.data[0].board_name}}</span>
+              <h2 class="mg-cover-title">{{recent_posts.data[0].title}}</h2>
+              <div class="mg-meta">
+                <span>{{(recent_posts.data[0].created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              </div>
+            </div>
+          </a>
+          <!-- 아직 글이 하나도 없을 때 -->
+          <div data-if="{{(cover_posts?.data?.data ?? []).length === 0 &amp;&amp; (recent_posts?.data ?? []).length === 0}}" class="mg-empty">
+            <p class="mg-empty-emoji" aria-hidden="true">🌱</p>
+            <p class="mg-empty-title">$t:magazine.empty_title</p>
+            <p class="mg-empty-desc">$t:magazine.empty_desc</p>
+          </div>
+        </div>
+        <!-- 새 글 — 번호를 붙인 짧은 목록 -->
+        <div class="mg-hero-side">
+        <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-latest">
+          <div class="mg-latest-head">
+            <span class="mg-latest-label">$t:magazine.latest_emoji</span>
+          </div>
+          <a data-each="item, i in {{recent_posts?.data ?? []}}" href="/board/{{item.board_slug}}/{{item.id}}" class="mg-latest-item">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span class="mg-latest-num">{{String(i + 1).padStart(2, '0')}}</span>
+            <span class="mg-latest-title mg-clamp-2">{{item.title}}</span>
+            <span class="mg-meta">
+              <span>{{item.board_name}}</span>
+              <span class="mg-dot"/>
+              <span>{{item.created_at_formatted}}</span>
+            </span>
+          </a>
+        </div>
+        <!-- 새 글 아래 주제 바로가기 — 글이 적을 때 오른쪽 단이 비어 보이지 않게 하고, 어떤 주제가 있는지 첫 화면에서 보여 준다 -->
+        <div data-if="{{(boards?.data ?? []).length > 0}}" data-ref="home_side_topics" class="mg-side-topics">
+          <span class="mg-latest-label">$t:magazine.topics_emoji</span>
+          <div class="mg-chips">
+            <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-chip mg-chip-tint mg-tint-{{board.slug}}">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span>
+              <span>{{board.name}}</span>
+            </a>
+          </div>
+        </div>
+        </div>
+      </div>
+      <!-- ② 매거진 카드 -->
+      <div data-if="{{(_computed.magazineCards ?? []).length > 0}}" data-ref="home_magazine" class="mg-section mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
+        <div class="mg-section-head">
+          <div>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}</span><span>{{cover_posts.data.board?.name ?? ''}}</span></h2>
+            <p data-if="{{cover_posts.data.board?.description}}" class="mg-section-desc">{{cover_posts.data.board.description}}</p>
+          </div>
+          <a href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}" class="mg-more">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span>$t:magazine.view_all</span>
+            <icon name="arrow-right"/>
+          </a>
+        </div>
+        <div class="mg-grid mg-grid-compact">
+          <a data-each="post in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
+            <on type="click">
+              <navigate/>
+            </on>
+            <div class="mg-media">
+              <img data-if="{{post.thumbnail}}" src="{{post.thumbnail}}" alt="" loading="lazy"/>
+              <div data-if="{{!post.thumbnail}}" class="mg-noimg">
+                <span class="mg-noimg-title">{{post.category || cover_posts.data.board?.name}}</span>
+              </div>
+            </div>
+            <div class="mg-card-body">
+              <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
+              <h3 class="mg-card-title mg-clamp-2">{{post.title}}</h3>
+              <div class="mg-meta">
+                <span>{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <!-- ③ 포토로그 -->
+      <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}">
+        <div class="mg-section-head">
+          <div>
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}</span><span>{{photo_posts.data.board?.name ?? ''}}</span></h2>
+            <p data-if="{{photo_posts.data.board?.description}}" class="mg-section-desc">{{photo_posts.data.board.description}}</p>
+          </div>
+          <a href="/board/{{photo_posts.data.board?.slug ?? 'photo'}}" class="mg-more">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span>$t:magazine.view_all</span>
+            <icon name="arrow-right"/>
+          </a>
+        </div>
+        <div class="mg-photos">
+          <a data-each="post in {{photo_posts?.data?.data ?? []}}" href="/board/{{photo_posts.data.board?.slug ?? 'photo'}}/{{post.id}}" class="mg-photo" aria-label="{{post.title}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            <img data-if="{{post.thumbnail}}" src="{{post.thumbnail}}" alt="" loading="lazy"/>
+            <div data-if="{{!post.thumbnail}}" class="mg-noimg">
+              <span class="mg-noimg-title">{{post.title}}</span>
+            </div>
+            <span class="mg-photo-caption">
+              <small data-if="{{post.category}}">{{post.category}}</small>
+              <span>{{post.title}}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <!-- ④ 두 단 목록 -->
+      <div data-if="{{(left_posts?.data?.data ?? []).length > 0 || (right_posts?.data?.data ?? []).length > 0}}" data-ref="home_columns" class="mg-split">
+        <div data-if="{{(left_posts?.data?.data ?? []).length > 0}}" class="mg-section mg-tint-{{left_posts.data.board?.slug ?? 'tech'}}">
+          <div class="mg-section-head">
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[left_posts.data.board?.slug ?? 'tech'] ?? '📝'}}</span><span>{{left_posts.data.board?.name ?? ''}}</span></h2>
+            <a href="/board/{{left_posts.data.board?.slug ?? 'tech'}}" class="mg-more">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span>$t:magazine.view_all</span>
+              <icon name="arrow-right"/>
+            </a>
+          </div>
+          <div class="mg-list">
+            <a data-each="post in {{left_posts?.data?.data ?? []}}" href="/board/{{left_posts.data.board?.slug ?? 'tech'}}/{{post.id}}" class="mg-row">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span class="mg-row-body">
+                <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
+                <span class="mg-row-title mg-clamp-2">{{post.title}}</span>
+                <span class="mg-meta">
+                  <span>{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+                </span>
+              </span>
+              <span data-if="{{post.thumbnail}}" class="mg-row-thumb">
+                <img src="{{post.thumbnail}}" alt="" loading="lazy"/>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div data-if="{{(right_posts?.data?.data ?? []).length > 0}}" class="mg-section mg-tint-{{right_posts.data.board?.slug ?? 'daily'}}">
+          <div class="mg-section-head">
+            <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[right_posts.data.board?.slug ?? 'daily'] ?? '📝'}}</span><span>{{right_posts.data.board?.name ?? ''}}</span></h2>
+            <a href="/board/{{right_posts.data.board?.slug ?? 'daily'}}" class="mg-more">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span>$t:magazine.view_all</span>
+              <icon name="arrow-right"/>
+            </a>
+          </div>
+          <div class="mg-list">
+            <a data-each="post in {{right_posts?.data?.data ?? []}}" href="/board/{{right_posts.data.board?.slug ?? 'daily'}}/{{post.id}}" class="mg-row">
+              <on type="click">
+                <navigate/>
+              </on>
+              <span class="mg-row-body">
+                <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
+                <span class="mg-row-title mg-clamp-2">{{post.title}}</span>
+                <span class="mg-meta">
+                  <span>{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+                </span>
+              </span>
+              <span data-if="{{post.thumbnail}}" class="mg-row-thumb">
+                <img src="{{post.thumbnail}}" alt="" loading="lazy"/>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- ⑤ 주제 목록 -->
+      <div data-if="{{(home_topics?.data ?? []).length > 0}}" data-ref="home_topics" class="mg-section">
+        <div class="mg-section-head">
+          <div>
+            <h2 class="mg-section-title">$t:magazine.topics_title_emoji</h2>
+            <p class="mg-section-desc">$t:magazine.topics_desc</p>
+          </div>
+          <a href="/boards" class="mg-more">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span>$t:magazine.view_all</span>
+            <icon name="arrow-right"/>
+          </a>
+        </div>
+        <div class="mg-topics">
+          <a data-each="topic in {{home_topics?.data ?? []}}" href="/board/{{topic.slug}}" class="mg-topic mg-tint-{{topic.slug}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span class="mg-topic-icon" aria-hidden="true">{{_global.mgEmoji?.[topic.slug] ?? '📝'}}</span>
+            <span class="mg-minw0 mg-grow">
+              <span class="mg-topic-name"><span>{{topic.name}}</span></span>
+              <span data-if="{{topic.description}}" class="mg-topic-desc mg-truncate">{{topic.description}}</span>
+            </span>
+            <span class="mg-topic-count">$t:magazine.posts_count|count={{topic.posts_count ?? 0}}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </slot>
+</layout>

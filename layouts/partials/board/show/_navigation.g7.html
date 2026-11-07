@@ -1,0 +1,38 @@
+<!-- 글 위쪽 막대 — 왼쪽은 게시판 목록으로(목록 상태를 그대로 복원), 오른쪽은 이전·다음 글. -->
+<partial description="게시글 상단 네비게이션. 게시판 목록으로 + 이전글/다음글">
+  <div class="mg-article-nav">
+    <!-- 목록으로 — 상세 주소에 실린 목록 상태(분류·검색·쪽)를 그대로 가지고 돌아간다 -->
+    <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-more">
+      <on type="click">
+        <navigate :mergeQuery="true">
+          <query/>
+        </navigate>
+      </on>
+      <icon name="arrow-left"/>
+      <span>{{post?.data?.board?.name ?? ''}}</span>
+    </a>
+    <div class="mg-article-nav-side">
+      <a href="/board/{{route.slug}}/{{navigation.data.prev.id}}" :mergeQuery="true" data-if="{{navigation?.data?.prev?.id}}" class="mg-more">
+        <on type="click">
+          <!-- 글을 옮기면 앞 글의 반응·스크랩 낙관값이 남지 않도록 지운다 -->
+          <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+          <navigate path="/board/{{route.slug}}/{{navigation.data.prev.id}}" :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <icon name="chevron-left"/>
+        <span>$t:board.prev</span>
+      </a>
+      <a href="/board/{{route.slug}}/{{navigation.data.next.id}}" :mergeQuery="true" data-if="{{navigation?.data?.next?.id}}" class="mg-more">
+        <on type="click">
+          <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+          <navigate path="/board/{{route.slug}}/{{navigation.data.next.id}}" :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <span>$t:board.next</span>
+        <icon name="chevron-right"/>
+      </a>
+    </div>
+  </div>
+</partial>

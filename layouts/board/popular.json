@@ -1,0 +1,188 @@
+{
+    "comment": "인기글 — 게시판을 가리지 않고 조회·반응이 많은 글을 모은다. 기간 버튼은 상태가 아니라 URL 질의(period)를 바꾸는 이동이라, 고른 기간이 주소에 남고 뒤로가기로 되돌아간다.",
+    "version": "1.0.0",
+    "layout_name": "board/popular",
+    "extends": "_user_base",
+    "meta": {
+        "seo": {
+            "enabled": true,
+            "page_type": "boards",
+            "priority": 0.6,
+            "changefreq": "daily",
+            "data_sources": [
+                "popularPosts"
+            ],
+            "extensions": [
+                {
+                    "type": "module",
+                    "id": "sirsoft-board"
+                }
+            ],
+            "vars": {
+                "site_name": "$core_settings:general.site_name"
+            },
+            "og": {
+                "type": "website",
+                "title": "$t:user.board.popular_title"
+            }
+        }
+    },
+    "data_sources": [
+        {
+            "id": "popularPosts",
+            "label_key": "$t:editor.data_source.popularPosts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/popular",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "refetchOnMount": true,
+            "params": {
+                "period": "{{query.period ?? 'week'}}",
+                "limit": 20
+            },
+            "errorHandling": {
+                "403": {
+                    "handler": "showErrorPage",
+                    "params": {
+                        "target": "content"
+                    }
+                }
+            },
+            "comment": "인기글 상위 20건 — 기간은 URL 질의에서 오고 기본은 최근 일주일이다. 누구나 보는 화면이라 로그인을 요구하지 않는다."
+        }
+    ],
+    "permissions": [],
+    "slots": {
+        "content": [
+            {
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mg-page-head"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Span",
+                        "props": {
+                            "className": "mg-kicker"
+                        },
+                        "text": "$t:magazine.footer_blog"
+                    },
+                    {
+                        "type": "basic",
+                        "name": "H1",
+                        "props": {
+                            "className": "mg-page-title"
+                        },
+                        "text": "$t:magazine.popular_title_emoji"
+                    },
+                    {
+                        "type": "basic",
+                        "name": "P",
+                        "props": {
+                            "className": "mg-page-desc"
+                        },
+                        "text": "$t:magazine.popular_desc"
+                    }
+                ]
+            },
+            {
+                "comment": "기간 — 오늘·이번 주(기본)·이번 달·올해",
+                "type": "basic",
+                "name": "Div",
+                "props": {
+                    "className": "mg-filter"
+                },
+                "children": [
+                    {
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "mg-chips"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "A",
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate"
+                                    }
+                                ],
+                                "props": {
+                                    "href": "/boards/popular?period=today",
+                                    "className": "mg-chip {{(query.period ?? 'week') === 'today' ? 'is-active' : ''}}"
+                                },
+                                "text": "$t:board.popular.today"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "A",
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate"
+                                    }
+                                ],
+                                "props": {
+                                    "href": "/boards/popular?period=week",
+                                    "className": "mg-chip {{(query.period ?? 'week') === 'week' ? 'is-active' : ''}}"
+                                },
+                                "text": "$t:board.popular.this_week"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "A",
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate"
+                                    }
+                                ],
+                                "props": {
+                                    "href": "/boards/popular?period=month",
+                                    "className": "mg-chip {{(query.period ?? 'week') === 'month' ? 'is-active' : ''}}"
+                                },
+                                "text": "$t:board.popular.this_month"
+                            },
+                            {
+                                "type": "basic",
+                                "name": "A",
+                                "actions": [
+                                    {
+                                        "type": "click",
+                                        "handler": "navigate"
+                                    }
+                                ],
+                                "props": {
+                                    "href": "/boards/popular?period=year",
+                                    "className": "mg-chip {{(query.period ?? 'week') === 'year' ? 'is-active' : ''}}"
+                                },
+                                "text": "$t:board.popular.year"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "basic",
+                "name": "Div",
+                "blur_until_loaded": {
+                    "enabled": true,
+                    "data_sources": "popularPosts"
+                },
+                "props": {
+                    "className": "mg-rank"
+                },
+                "children": [
+                    {
+                        "partial": "partials/board/popular/_popular_list.json"
+                    }
+                ]
+            }
+        ]
+    }
+}

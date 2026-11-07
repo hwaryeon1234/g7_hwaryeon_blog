@@ -1,0 +1,240 @@
+{
+    "comment": "일반형 게시판 목록 — 매거진의 목차처럼 날짜·제목·요약·작은 사진을 한 줄에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.\n     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다.",
+    "meta": {
+        "is_partial": true,
+        "description": "게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록"
+    },
+    "type": "basic",
+    "name": "Div",
+    "children": [
+        {
+            "partial": "partials/board/index/_mg_head.json"
+        },
+        {
+            "type": "basic",
+            "name": "Div",
+            "if": "{{(posts?.data?.data ?? []).length > 0}}",
+            "props": {
+                "className": "mg-postlist"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "iteration": {
+                        "source": "{{posts?.data?.data ?? []}}",
+                        "item_var": "post"
+                    },
+                    "props": {
+                        "className": "mg-postrow {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
+                    },
+                    "children": [
+                        {
+                            "comment": "행 전체가 링크 — 목록 상태(분류·검색·쪽)를 상세 주소에 붙여 돌아올 때 그대로 복원한다",
+                            "type": "basic",
+                            "name": "A",
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "mergeQuery": true,
+                                        "query": {}
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "href": "/board/{{route?.slug}}/{{post?.id}}",
+                                "mergeQuery": true,
+                                "aria-label": "{{post?.title ?? ''}}",
+                                "className": "mg-card-link"
+                            }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-postrow-date"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "if": "{{post?.row_type === 'notice'}}",
+                                    "props": {
+                                        "className": "mg-tag"
+                                    },
+                                    "text": "$t:magazine.notice"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "if": "{{post?.row_type !== 'notice'}}",
+                                    "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-row-body"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "if": "{{post?.category || post?.row_type === 'reply' || post?.is_secret}}",
+                                    "props": {
+                                        "className": "mg-kicker"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.row_type === 'reply'}}",
+                                            "text": "$t:magazine.reply"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.category}}",
+                                            "text": "{{post?.category}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "if": "{{post?.is_secret}}",
+                                            "props": {
+                                                "name": "lock",
+                                                "size": "xs"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "H2",
+                                    "props": {
+                                        "className": "mg-row-title mg-clamp-2"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "{{post?.title ?? ''}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.is_new}}",
+                                            "props": {
+                                                "className": "mg-new",
+                                                "aria-hidden": "true"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "P",
+                                    "if": "{{post?.content_preview && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
+                                    "props": {
+                                        "className": "mg-row-excerpt mg-clamp-2"
+                                    },
+                                    "text": "{{post?.content_preview}}"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-meta"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "{{post?.author?.name ?? ''}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.settings?.show_view_count !== false}}",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.settings?.show_view_count !== false}}",
+                                            "text": "$t:magazine.views|count={{post?.view_count ?? 0}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.comment_count > 0}}",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.comment_count > 0}}",
+                                            "text": "$t:magazine.comments|count={{post?.comment_count}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.deleted_at}}",
+                                            "props": {
+                                                "className": "mg-tag mg-tag-muted"
+                                            },
+                                            "text": "$t:board.post.deleted_badge"
+                                        },
+                                        {
+                                            "comment": "확장 자리 — 확장이 글마다 배지를 붙인다",
+                                            "type": "extension_point",
+                                            "name": "board_post_row_badges",
+                                            "props": {
+                                                "className": "contents",
+                                                "data-extension-point": "board_post_row_badges",
+                                                "post": "{{post}}",
+                                                "postId": "{{post?.id}}",
+                                                "boardSlug": "{{route?.slug}}",
+                                                "context": "board_list"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "if": "{{post?.thumbnail && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
+                            "props": {
+                                "className": "mg-row-thumb"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Img",
+                                    "props": {
+                                        "src": "{{post?.thumbnail}}",
+                                        "alt": "",
+                                        "loading": "lazy"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "partial": "partials/board/index/_mg_pager.json"
+        }
+    ]
+}

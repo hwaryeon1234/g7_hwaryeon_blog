@@ -1,0 +1,172 @@
+{
+    "comment": "글 위쪽 막대 — 왼쪽은 게시판 목록으로(목록 상태를 그대로 복원), 오른쪽은 이전·다음 글.",
+    "meta": {
+        "is_partial": true,
+        "description": "게시글 상단 네비게이션. 게시판 목록으로 + 이전글/다음글"
+    },
+    "type": "basic",
+    "name": "Div",
+    "props": {
+        "className": "mg-article-nav"
+    },
+    "children": [
+        {
+            "comment": "목록으로 — 상세 주소에 실린 목록 상태(분류·검색·쪽)를 그대로 가지고 돌아간다",
+            "type": "basic",
+            "name": "A",
+            "actions": [
+                {
+                    "type": "click",
+                    "handler": "navigate",
+                    "params": {
+                        "mergeQuery": true,
+                        "query": {}
+                    }
+                }
+            ],
+            "props": {
+                "href": "/board/{{route.slug}}",
+                "mergeQuery": true,
+                "className": "mg-more"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Icon",
+                    "props": {
+                        "name": "arrow-left"
+                    }
+                },
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "text": "{{post?.data?.board?.name ?? ''}}"
+                }
+            ]
+        },
+        {
+            "type": "basic",
+            "name": "Div",
+            "props": {
+                "className": "mg-article-nav-side"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "A",
+                    "if": "{{navigation?.data?.prev?.id}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "sequence",
+                            "actions": [
+                                {
+                                    "comment": "글을 옮기면 앞 글의 반응·스크랩 낙관값이 남지 않도록 지운다",
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "isScraped": null,
+                                        "scrapCount": null,
+                                        "scrapLoading": null,
+                                        "reactingTypeId": null,
+                                        "reactionApplied": null,
+                                        "myReactionTypeId": null,
+                                        "reactionCounts": null,
+                                        "commentReacting": null,
+                                        "commentReactionApplied": null,
+                                        "commentMyReaction": null,
+                                        "commentReactionCounts": null
+                                    }
+                                },
+                                {
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/board/{{route.slug}}/{{navigation.data.prev.id}}",
+                                        "mergeQuery": true,
+                                        "query": {}
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "props": {
+                        "href": "/board/{{route.slug}}/{{navigation.data.prev.id}}",
+                        "mergeQuery": true,
+                        "className": "mg-more"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Icon",
+                            "props": {
+                                "name": "chevron-left"
+                            }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "$t:board.prev"
+                        }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "name": "A",
+                    "if": "{{navigation?.data?.next?.id}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "sequence",
+                            "actions": [
+                                {
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "isScraped": null,
+                                        "scrapCount": null,
+                                        "scrapLoading": null,
+                                        "reactingTypeId": null,
+                                        "reactionApplied": null,
+                                        "myReactionTypeId": null,
+                                        "reactionCounts": null,
+                                        "commentReacting": null,
+                                        "commentReactionApplied": null,
+                                        "commentMyReaction": null,
+                                        "commentReactionCounts": null
+                                    }
+                                },
+                                {
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/board/{{route.slug}}/{{navigation.data.next.id}}",
+                                        "mergeQuery": true,
+                                        "query": {}
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "props": {
+                        "href": "/board/{{route.slug}}/{{navigation.data.next.id}}",
+                        "mergeQuery": true,
+                        "className": "mg-more"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "$t:board.next"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Icon",
+                            "props": {
+                                "name": "chevron-right"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
