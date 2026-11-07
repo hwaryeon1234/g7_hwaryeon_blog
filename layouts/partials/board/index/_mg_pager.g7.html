@@ -1,0 +1,16 @@
+<!-- 게시판 목록 아래 — 빈 화면 안내, 쪽 번호, 아래쪽 글쓰기 단추. 세 목록 유형이 함께 쓴다. -->
+<partial description="화련 매거진 게시판 목록 아래(빈 화면·쪽 번호·글쓰기)">
+  <div>
+    <!-- 빈 화면 안내 (빈 페이지 / 글 없음 / 검색 결과 없음) -->
+    <include src="partials/board/index/_empty_states.g7.html"/>
+    <div data-if="{{(posts?.data?.pagination?.last_page ?? 1) > 1 || posts?.data?.pagination?.has_more_pages}}" class="mg-pager">
+      <pagination pageHref="/board/{{route?.slug}}?page={page}" :pageHrefMergeQuery="true" data-type="composite" currentPage="{{posts?.data?.pagination?.current_page ?? 1}}" totalPages="{{posts?.data?.pagination?.last_page ?? null}}" hasMorePages="{{posts?.data?.pagination?.has_more_pages ?? false}}" class="justify-center">
+        <on event="onPageChange">
+          <navigate path="/board/{{route?.slug}}" :mergeQuery="true">
+            <query page="{{$args[0]}}" category="{{query.category}}" filters[0][field]="{{query['filters[0][field]']}}" filters[0][value]="{{query['filters[0][value]']}}" filters[0][operator]="{{query['filters[0][operator]']}}"/>
+          </navigate>
+        </on>
+      </pagination>
+    </div>
+  </div>
+</partial>

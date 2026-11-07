@@ -1,0 +1,40 @@
+{
+    "meta": {
+        "is_partial": true,
+        "description": "글쓰기 버튼 (쓸 수 있는 사람에게만)"
+    },
+    "comment": "글쓰기 — 이 게시판에 쓸 수 있는 사람에게만 보인다. 개인 블로그라 방문자 대부분은 쓸 수 없으므로, 기본 템플릿처럼\n       비활성 단추를 모두에게 보여 주지 않는다. 쓸 수 있으면 목록 쿼리를 이어 붙여 글쓰기 화면으로 간다.",
+    "type": "basic",
+    "name": "A",
+    "if": "{{posts?.data?.abilities?.can_write === true}}",
+    "actions": [
+        {
+            "type": "click",
+            "handler": "navigate",
+            "params": {
+                "mergeQuery": true,
+                "query": {}
+            }
+        }
+    ],
+    "props": {
+        "href": "/board/{{route.slug}}/write",
+        "mergeQuery": true,
+        "className": "mg-btn mg-btn-primary"
+    },
+    "children": [
+        {
+            "type": "basic",
+            "name": "Icon",
+            "props": {
+                "name": "pencil",
+                "size": "sm"
+            }
+        },
+        {
+            "type": "basic",
+            "name": "Span",
+            "text": "$t:board.write"
+        }
+    ]
+}

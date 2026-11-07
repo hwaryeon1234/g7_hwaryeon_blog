@@ -1,0 +1,118 @@
+{
+    "comment": "인기글 한 줄 — 순위 숫자(1~3위는 포인트 색) · 게시판 · 제목 · 조회/댓글. 줄 전체가 링크다.",
+    "meta": {
+        "is_partial": true,
+        "description": "인기 게시글 아이템 — 화련 매거진 순위 줄"
+    },
+    "type": "basic",
+    "name": "A",
+    "actions": [
+        {
+            "type": "click",
+            "handler": "navigate"
+        }
+    ],
+    "props": {
+        "href": "/board/{{post.board_slug}}/{{post.id}}",
+        "className": "mg-rank-item {{index < 3 ? 'is-top' : ''}}"
+    },
+    "children": [
+        {
+            "type": "basic",
+            "name": "Span",
+            "props": {
+                "className": "mg-rank-num"
+            },
+            "text": "{{String(index + 1).padStart(2, '0')}}"
+        },
+        {
+            "type": "basic",
+            "name": "Span",
+            "props": {
+                "className": "mg-row-body"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "props": {
+                        "className": "mg-kicker"
+                    },
+                    "text": "{{post.board_name}}"
+                },
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "props": {
+                        "className": "mg-row-title mg-clamp-2"
+                    },
+                    "text": "{{post.title}}"
+                },
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "props": {
+                        "className": "mg-meta"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "{{post.author?.name ?? post.author_name ?? ''}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-dot"
+                            }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "{{post.created_at_formatted ?? ''}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-dot"
+                            }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "$t:magazine.views|count={{post.view_count ?? 0}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "if": "{{post.comment_count > 0}}",
+                            "props": {
+                                "className": "mg-dot"
+                            }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "if": "{{post.comment_count > 0}}",
+                            "text": "$t:magazine.comments|count={{post.comment_count}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "extension_point",
+            "name": "board_post_row_badges",
+            "props": {
+                "className": "contents",
+                "data-extension-point": "board_post_row_badges",
+                "post": "{{post}}",
+                "postId": "{{post.id}}",
+                "boardSlug": "{{post.board_slug}}",
+                "context": "popular"
+            }
+        }
+    ]
+}

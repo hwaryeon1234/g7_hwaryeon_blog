@@ -1,0 +1,40 @@
+<!-- 카드형 게시판 목록 — 매거진 지면처럼 큰 사진 + 분류 + 제목 + 요약. 사진이 없는 글은 제목을 얹은 종이 표지를 쓴다. -->
+<partial description="게시판 카드형(card) 인덱스 — 화련 매거진 카드 격자">
+  <div>
+    <include src="partials/board/index/_mg_head.g7.html"/>
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-grid">
+      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-card mg-hover {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+        <a href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
+          <on type="click">
+            <navigate :mergeQuery="true">
+              <query/>
+            </navigate>
+          </on>
+        </a>
+        <div class="mg-media">
+          <img data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" src="{{post?.thumbnail}}" alt="" loading="lazy"/>
+          <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-noimg">
+            <span class="mg-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
+          </div>
+          <span data-if="{{post?.is_notice}}" class="mg-media-badge">$t:magazine.notice</span>
+          <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-media-lock">
+            <icon name="lock"/>
+          </div>
+        </div>
+        <div class="mg-card-body">
+          <span data-if="{{post?.category}}" class="mg-kicker">{{post?.category}}</span>
+          <h2 class="mg-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>
+          <p data-if="{{post?.content_preview &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
+          <div class="mg-meta">
+            <span>{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+            <span data-if="{{post?.comment_count > 0}}" class="mg-dot"/>
+            <span data-if="{{post?.comment_count > 0}}">$t:magazine.comments|count={{post?.comment_count}}</span>
+            <span data-if="{{post?.deleted_at}}" class="mg-tag mg-tag-muted">$t:board.post.deleted_badge</span>
+            <extension-point name="board_post_row_badges" class="contents" data-extension-point="board_post_row_badges" post="{{post}}" postId="{{post?.id}}" boardSlug="{{route?.slug}}" context="board_list"/>
+          </div>
+        </div>
+      </div>
+    </div>
+    <include src="partials/board/index/_mg_pager.g7.html"/>
+  </div>
+</partial>

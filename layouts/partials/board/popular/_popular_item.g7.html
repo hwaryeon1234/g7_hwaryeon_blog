@@ -1,0 +1,23 @@
+<!-- 인기글 한 줄 — 순위 숫자(1~3위는 포인트 색) · 게시판 · 제목 · 조회/댓글. 줄 전체가 링크다. -->
+<partial description="인기 게시글 아이템 — 화련 매거진 순위 줄">
+  <a href="/board/{{post.board_slug}}/{{post.id}}" class="mg-rank-item {{index < 3 ? 'is-top' : ''}}">
+    <on type="click">
+      <navigate/>
+    </on>
+    <span class="mg-rank-num">{{String(index + 1).padStart(2, '0')}}</span>
+    <span class="mg-row-body">
+      <span class="mg-kicker">{{post.board_name}}</span>
+      <span class="mg-row-title mg-clamp-2">{{post.title}}</span>
+      <span class="mg-meta">
+        <span>{{post.author?.name ?? post.author_name ?? ''}}</span>
+        <span class="mg-dot"/>
+        <span>{{post.created_at_formatted ?? ''}}</span>
+        <span class="mg-dot"/>
+        <span>$t:magazine.views|count={{post.view_count ?? 0}}</span>
+        <span data-if="{{post.comment_count > 0}}" class="mg-dot"/>
+        <span data-if="{{post.comment_count > 0}}">$t:magazine.comments|count={{post.comment_count}}</span>
+      </span>
+    </span>
+    <extension-point name="board_post_row_badges" class="contents" data-extension-point="board_post_row_badges" post="{{post}}" postId="{{post.id}}" boardSlug="{{post.board_slug}}" context="popular"/>
+  </a>
+</partial>

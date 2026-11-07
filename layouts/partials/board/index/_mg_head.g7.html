@@ -1,0 +1,72 @@
+<!-- 게시판 머리 — 세 목록 유형(일반·카드·갤러리)이 함께 쓴다. 큰 게시판 이름과 설명, 관리·글쓰기 단추, 분류 칩과 검색.
+     분류·검색·삭제글 보기는 모두 URL 질의에 담아 뒤로가기와 링크 공유가 그대로 동작한다. 조건이 바뀌면 1페이지로 돌아간다. -->
+<partial description="화련 매거진 게시판 머리(제목·설명·관리 단추·분류 칩·검색)">
+  <div>
+    <div class="mg-page-head">
+      <div class="mg-page-head-row">
+        <div class="mg-minw0">
+          <span class="mg-kicker">$t:magazine.topics</span>
+          <h1 class="mg-page-title">{{posts?.data?.board?.name ?? ''}}</h1>
+          <p data-if="{{posts?.data?.board?.description}}" class="mg-page-desc">{{posts?.data?.board?.description}}</p>
+        </div>
+        <div class="mg-page-tools">
+          <!-- 관리자 진입 링크(권한이 있을 때) -->
+          <include src="partials/board/index/_admin_links.g7.html"/>
+          <!-- 글쓰기 -->
+          <include src="partials/board/index/_write_button.g7.html"/>
+        </div>
+      </div>
+    </div>
+    <div class="mg-filter">
+      <!-- 분류 칩 — 분류가 있는 게시판에서만 -->
+      <div data-if="{{(posts?.data?.board?.categories ?? []).length > 0}}" class="mg-chips" role="list">
+        <a href="/board/{{route.slug}}?category=&amp;page=1" :mergeQuery="true" class="mg-chip {{!query.category ? 'is-active' : ''}}" aria-current="{{!query.category ? 'true' : 'false'}}">
+          <on type="click">
+            <navigate :mergeQuery="true">
+              <query category="" :page="1"/>
+            </navigate>
+          </on>
+          $t:magazine.all
+        </a>
+        <a data-each="cat in {{posts?.data?.board?.categories ?? []}}" href="/board/{{route.slug}}?category={{encodeURIComponent(cat)}}&amp;page=1" :mergeQuery="true" class="mg-chip {{query.category === cat ? 'is-active' : ''}}" aria-current="{{query.category === cat ? 'true' : 'false'}}">
+          <on type="click">
+            <navigate :mergeQuery="true">
+              <query category="{{cat}}" :page="1"/>
+            </navigate>
+          </on>
+          {{cat}}
+        </a>
+      </div>
+      <!-- 삭제된 글 함께 보기 — 게시판 관리 권한이 있을 때만 -->
+      <a href="/board/{{route.slug}}?del={{query.del === '1' ? '' : '1'}}&amp;page=1" :mergeQuery="true" data-if="{{posts?.data?.abilities?.can_view_deleted}}" class="mg-chip {{query.del === '1' ? 'is-active' : ''}}">
+        <on type="click">
+          <navigate :mergeQuery="true">
+            <query del="{{query.del === '1' ? '' : '1'}}" :page="1"/>
+          </navigate>
+        </on>
+        $t:board.filter.include_deleted
+      </a>
+      <!-- 검색 — 대상은 담아 두었다가 제출할 때 URL 의 search_field 로 옮긴다 -->
+      <div class="mg-filter-search">
+        <select data-ref="board_search_field_select" aria-label="$t:common.search_field" value="{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}">
+          <options>
+            <option value="title_content">$t:board.search_fields.title_content</option>
+            <option value="title">$t:board.search_fields.title</option>
+            <option value="content">$t:board.search_fields.content</option>
+            <option value="author">$t:board.search_fields.author</option>
+          </options>
+          <on type="change">
+            <set-state target="local" boardSearchField="{{$event.target.value}}"/>
+          </on>
+        </select>
+        <search-bar data-type="composite" name="search" placeholder="$t:board.search_placeholder" value="{{query.search || ''}}" :showButton="false">
+          <on type="submit">
+            <navigate path="/board/{{route.slug}}" :mergeQuery="true">
+              <query search="{{$event.target.search.value}}" search_field="{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}" :page="1"/>
+            </navigate>
+          </on>
+        </search-bar>
+      </div>
+    </div>
+  </div>
+</partial>

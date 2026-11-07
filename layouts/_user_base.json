@@ -1,0 +1,1727 @@
+{
+    "comment": "화련 매거진 공개 화면 전체의 상속원 — 홈·게시판·검색·마이페이지·인증·오류가 모두 이 레이아웃을 extends 하고 자기 본문을 content 슬롯에 넣는다.\n     머리글(로고·주제 메뉴·검색·테마·알림·계정)과 휴대폰 서랍, 바닥글을 여기서 한 번만 그린다. 데스크톱/휴대폰 전환은 magazine.css 의\n     미디어 쿼리가 맡는다(머리글 하나를 폭에 따라 다르게 보여 준다). 쇼핑 기능은 쓰지 않는 블로그 전용이라 장바구니·통화 관련 전역값을 세우지 않는다.",
+    "version": "1.0.0",
+    "layout_name": "_user_base",
+    "meta": {
+        "title": "$t:user.base_layout_title",
+        "description": "$t:user.base_layout_description",
+        "is_base": true,
+        "seo": {
+            "enabled": false,
+            "data_sources": [
+                "boards"
+            ],
+            "vars": {
+                "site_name": "$core_settings:general.site_name"
+            },
+            "og": {
+                "type": "website"
+            }
+        }
+    },
+    "data_sources": [
+        {
+            "id": "boards",
+            "label_key": "$t:editor.data_source.boards",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/board-menu",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+            "fallback": {
+                "data": []
+            },
+            "errorHandling": {
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "머리글 주제 메뉴·서랍·바닥글이 함께 쓰는 게시판 목록. 보는 사람이 열람할 수 있는 게시판만 오므로 로그인했으면 토큰을 함께 보낸다.\n       게시판 모듈이 꺼져 있으면 부르지 않고, 실패해도 빈 배열이라 메뉴만 빈다."
+        },
+        {
+            "id": "current_user",
+            "label_key": "$t:editor.data_source.current_user",
+            "type": "api",
+            "endpoint": "/api/auth/user",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "loading_strategy": "progressive",
+            "initGlobal": "currentUser",
+            "fallback": {
+                "data": []
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "로그인 사용자 — _global.currentUser 로 올라가 머리글·서랍·본문의 로그인 분기가 이 값을 본다. 비회원의 401 은 정상 흐름이라 삼킨다."
+        },
+        {
+            "id": "notification_unread_count",
+            "label_key": "$t:editor.data_source.notification_unread_count",
+            "type": "api",
+            "endpoint": "/api/user/notifications/unread-count",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "loading_strategy": "progressive",
+            "initGlobal": {
+                "key": "notificationCount",
+                "path": "unread_count"
+            },
+            "fallback": {
+                "data": {
+                    "unread_count": 0
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "알림 배지 숫자 — 목록(notifications)과 따로 받아 배지 갱신 때마다 무거운 목록을 다시 부르지 않는다."
+        },
+        {
+            "id": "notifications",
+            "label_key": "$t:editor.data_source.notifications",
+            "type": "api",
+            "endpoint": "/api/user/notifications",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_required": true,
+            "loading_strategy": "progressive",
+            "params": {
+                "per_page": 15,
+                "read": "{{(_global.notificationsUnreadOnly ?? true) ? 'unread' : 'all'}}"
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "알림 목록 — 머리글 알림 창(NotificationCenter)이 쓴다. 미읽음만 보기 토글에 따라 read 필터가 바뀐다."
+        },
+        {
+            "id": "user_notification_ws",
+            "label_key": "$t:editor.data_source.user_notification_ws",
+            "type": "websocket",
+            "channel": "core.user.notifications.{{_global.currentUser?.uuid}}",
+            "event": "notification.received",
+            "channel_type": "private",
+            "target_source": "notification_unread_count",
+            "onReceive": [
+                {
+                    "handler": "refetchDataSource",
+                    "params": {
+                        "dataSourceId": "notification_unread_count"
+                    }
+                },
+                {
+                    "handler": "refetchDataSource",
+                    "params": {
+                        "dataSourceId": "notifications"
+                    }
+                },
+                {
+                    "handler": "toast",
+                    "params": {
+                        "type": "info",
+                        "message": "{{$args[0].subject ?? '$t:mypage.notifications.new_notification_received'}}",
+                        "duration": 5000
+                    }
+                }
+            ],
+            "comment": "알림 실시간 수신 — 서버가 밀어주면 배지와 목록을 다시 받고 토스트를 띄운다. 자기 채널이라 로그인 상태에서만 붙는다."
+        }
+    ],
+    "globalHeaders": [
+        {
+            "comment": "비밀글 열람 확인 토큰 — 비밀번호로 원문을 연 사실을 다음 요청(댓글·답글·신고)으로 넘긴다. 서버가 토큰을 그 글에 결속시키므로 다른 글에는 통하지 않는다.",
+            "pattern": "/api/modules/sirsoft-board/*",
+            "headers": {
+                "X-Board-Secret-View-Token": "{{_global.secretViewToken}}"
+            }
+        }
+    ],
+    "transition_overlay": {
+        "enabled": true,
+        "style": "spinner",
+        "target": "main_content_area",
+        "spinner": {
+            "component": "PageLoading"
+        }
+    },
+    "init_actions": [
+        {
+            "handler": "initTheme"
+        },
+        {
+            "comment": "비밀글 열람 토큰 복원 — 탭 세션(sessionStorage)에 남은 토큰을 _global.secretViewToken 으로 되살린다.",
+            "handler": "initSecretViewToken"
+        }
+    ],
+    "components": [
+        {
+            "id": "global_toast",
+            "type": "composite",
+            "name": "Toast",
+            "props": {
+                "toasts": "{{_global.toasts}}",
+                "position": "bottom-center",
+                "duration": 5000
+            }
+        },
+        {
+            "id": "page_transition_indicator",
+            "type": "composite",
+            "name": "PageTransitionIndicator"
+        },
+        {
+            "id": "user_layout_root",
+            "type": "basic",
+            "name": "Div",
+            "actions": [
+                {
+                    "comment": "Esc 로 서랍·계정 메뉴 닫기 — 열려 있을 때만 전역을 바꾼다.",
+                    "type": "keydown",
+                    "key": "Escape",
+                    "handler": "conditions",
+                    "conditions": [
+                        {
+                            "if": "{{_global.mobileMenuOpen || _global.mgAccountOpen}}",
+                            "then": {
+                                "handler": "setState",
+                                "params": {
+                                    "target": "global",
+                                    "mobileMenuOpen": false,
+                                    "mgAccountOpen": false
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "props": {
+                "className": "mg-root"
+            },
+            "children": [
+                {
+                    "comment": "플러그인이 전역 오버레이를 띄울 수 있는 공용 확장 지점",
+                    "id": "user_global_overlay_slot",
+                    "type": "extension_point",
+                    "name": "user_global_overlay",
+                    "default": []
+                },
+                {
+                    "comment": "================= 머리글 =================",
+                    "id": "site_header",
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-header"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-wrap mg-header-inner"
+                            },
+                            "children": [
+                                {
+                                    "comment": "로고 — 관리자 설정의 로고 그림이 있으면 그것을, 없으면 이름 첫 글자 표식 + 사이트 이름을 쓴다.",
+                                    "id": "header_brand",
+                                    "type": "basic",
+                                    "name": "A",
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "navigate"
+                                        }
+                                    ],
+                                    "props": {
+                                        "href": "/",
+                                        "className": "mg-brand",
+                                        "aria-label": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Img",
+                                            "if": "{{_global.settings?.general?.site_logo_url}}",
+                                            "props": {
+                                                "src": "{{_global.settings?.general?.site_logo_url}}",
+                                                "alt": "{{_global.settings?.general?.site_name ?? ''}}",
+                                                "className": "mg-brand-logo"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{!_global.settings?.general?.site_logo_url}}",
+                                            "props": {
+                                                "className": "mg-brand-mark",
+                                                "aria-hidden": "true"
+                                            },
+                                            "text": "{{(_global.settings?.general?.site_name ?? $t('user.base_layout_title')).slice(0, 1)}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{!_global.settings?.general?.site_logo_url}}",
+                                            "props": {
+                                                "className": "mg-brand-name"
+                                            },
+                                            "text": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "comment": "주제 메뉴 — 게시판 목록 앞 6개. 지금 보고 있는 게시판은 밑줄로 표시한다. 폭이 좁으면 CSS 가 숨기고 서랍으로 옮긴다.",
+                                    "id": "header_nav",
+                                    "type": "basic",
+                                    "name": "Nav",
+                                    "props": {
+                                        "className": "mg-nav",
+                                        "aria-label": "$t:magazine.topics"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "iteration": {
+                                                "source": "{{(boards?.data ?? []).slice(0, 6)}}",
+                                                "item_var": "board"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/board/{{board.slug}}",
+                                                "className": "mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}"
+                                            },
+                                            "text": "{{board.name}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/boards/popular",
+                                                "className": "mg-nav-link"
+                                            },
+                                            "text": "$t:magazine.popular"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": "header_actions",
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-actions"
+                                    },
+                                    "children": [
+                                        {
+                                            "comment": "검색 화면으로",
+                                            "id": "header_search_btn",
+                                            "type": "basic",
+                                            "name": "A",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/search",
+                                                "className": "mg-icon-btn",
+                                                "aria-label": "$t:magazine.search"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "search",
+                                                        "size": "md"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "comment": "밝게·어둡게·자동",
+                                            "id": "header_theme_btn",
+                                            "type": "composite",
+                                            "name": "ThemeToggle",
+                                            "props": {
+                                                "autoText": "$t:common.theme.auto",
+                                                "lightText": "$t:common.theme.light",
+                                                "darkText": "$t:common.theme.dark"
+                                            }
+                                        },
+                                        {
+                                            "comment": "알림 — 로그인했을 때만. 읽음·삭제·더 보기는 기본 템플릿과 같은 API 흐름이다.",
+                                            "id": "header_notification_center",
+                                            "type": "composite",
+                                            "name": "NotificationCenter",
+                                            "if": "{{_global.currentUser?.uuid}}",
+                                            "actions": [
+                                                {
+                                                    "comment": "알림 창을 닫을 때 그 사이 본 알림을 한꺼번에 읽음 처리하고 배지를 다시 받는다.",
+                                                    "event": "onClose",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "apiCall",
+                                                            "target": "/api/user/notifications/read-batch",
+                                                            "if": "{{notifications?.data?.abilities?.can_update === true}}",
+                                                            "auth_required": true,
+                                                            "params": {
+                                                                "method": "POST",
+                                                                "body": {
+                                                                    "ids": "{{$args[0]}}"
+                                                                }
+                                                            },
+                                                            "onSuccess": {
+                                                                "handler": "refetchDataSource",
+                                                                "params": {
+                                                                    "dataSourceId": "notification_unread_count"
+                                                                }
+                                                            },
+                                                            "onError": {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "error",
+                                                                    "message": "{{error.message}}"
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "comment": "알림을 누르면 읽음 처리 후, 주소가 있는 알림만 그곳으로 이동한다.",
+                                                    "event": "onNotificationClick",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "apiCall",
+                                                            "target": "/api/user/notifications/{{$args[0].id}}/read",
+                                                            "if": "{{notifications?.data?.abilities?.can_update === true}}",
+                                                            "auth_required": true,
+                                                            "params": {
+                                                                "method": "PATCH"
+                                                            },
+                                                            "onSuccess": {
+                                                                "handler": "refetchDataSource",
+                                                                "params": {
+                                                                    "dataSourceId": "notification_unread_count"
+                                                                }
+                                                            },
+                                                            "onError": {
+                                                                "handler": "toast",
+                                                                "params": {
+                                                                    "type": "error",
+                                                                    "message": "{{error.message}}"
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "navigate",
+                                                            "if": "{{$args[0].url}}",
+                                                            "params": {
+                                                                "path": "{{$args[0].url ?? '/mypage/notifications'}}",
+                                                                "fallbackPath": "/mypage/notifications"
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "comment": "모두 읽음 — 미읽음 필터가 걸려 있으면 목록이 비어야 하므로 페이지 상태를 되돌리고 목록·배지를 다시 받는다.",
+                                                    "event": "onMarkAllRead",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "apiCall",
+                                                            "target": "/api/user/notifications/read-all",
+                                                            "if": "{{notifications?.data?.abilities?.can_update === true}}",
+                                                            "auth_required": true,
+                                                            "params": {
+                                                                "method": "POST"
+                                                            },
+                                                            "onSuccess": [
+                                                                {
+                                                                    "handler": "setState",
+                                                                    "params": {
+                                                                        "target": "global",
+                                                                        "notificationsCurrentPage": 1,
+                                                                        "notificationsHasMore": null,
+                                                                        "notificationsLoadingMore": false
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "handler": "refetchDataSource",
+                                                                    "params": {
+                                                                        "dataSourceId": "notifications"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "handler": "refetchDataSource",
+                                                                    "params": {
+                                                                        "dataSourceId": "notification_unread_count"
+                                                                    }
+                                                                }
+                                                            ],
+                                                            "onError": [
+                                                                {
+                                                                    "handler": "setState",
+                                                                    "params": {
+                                                                        "target": "global",
+                                                                        "notificationsLoadingMore": false
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "handler": "toast",
+                                                                    "params": {
+                                                                        "type": "error",
+                                                                        "message": "{{error.message}}"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "comment": "미읽음만 보기 — 필터가 바뀌면 이어 붙인 페이지를 버리고 처음부터 다시 받는다.",
+                                                    "event": "onUnreadOnlyToggle",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "notificationsUnreadOnly": "{{$args[0]}}",
+                                                                "notificationsCurrentPage": 1,
+                                                                "notificationsHasMore": null,
+                                                                "notificationsLoadingMore": false
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "refetchDataSource",
+                                                            "params": {
+                                                                "dataSourceId": "notifications"
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "comment": "알림 한 건 삭제 — 미읽음이었을 수 있어 목록과 배지를 함께 다시 받는다.",
+                                                    "event": "onDelete",
+                                                    "handler": "apiCall",
+                                                    "target": "/api/user/notifications/{{$args[0].id}}",
+                                                    "if": "{{notifications?.data?.abilities?.can_delete === true}}",
+                                                    "auth_required": true,
+                                                    "params": {
+                                                        "method": "DELETE"
+                                                    },
+                                                    "onSuccess": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "notificationsCurrentPage": 1,
+                                                                "notificationsHasMore": null
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "refetchDataSource",
+                                                            "params": {
+                                                                "dataSourceId": "notifications"
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "refetchDataSource",
+                                                            "params": {
+                                                                "dataSourceId": "notification_unread_count"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "onError": {
+                                                        "handler": "toast",
+                                                        "params": {
+                                                            "type": "error",
+                                                            "message": "{{error.message}}"
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "comment": "모두 삭제 확인 창 — 삭제 권한이 있을 때만 연다.",
+                                                    "event": "onDeleteAll",
+                                                    "handler": "openModal",
+                                                    "target": "notification_delete_all_confirm_modal",
+                                                    "if": "{{notifications?.data?.abilities?.can_delete === true}}"
+                                                },
+                                                {
+                                                    "comment": "더 보기 — 다음 페이지를 기존 목록 뒤에 이어 붙인다. 실패해도 로딩 표시는 내린다.",
+                                                    "event": "onLoadMore",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "notificationsLoadingMore": true
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "apiCall",
+                                                            "target": "/api/user/notifications",
+                                                            "auth_required": true,
+                                                            "params": {
+                                                                "method": "GET",
+                                                                "query": {
+                                                                    "page": "{{(_global.notificationsCurrentPage ?? notifications?.data?.pagination?.current_page ?? 1) + 1}}",
+                                                                    "per_page": 15,
+                                                                    "read": "{{(_global.notificationsUnreadOnly ?? true) ? 'unread' : 'all'}}"
+                                                                }
+                                                            },
+                                                            "onSuccess": [
+                                                                {
+                                                                    "handler": "appendDataSource",
+                                                                    "params": {
+                                                                        "dataSourceId": "notifications",
+                                                                        "dataPath": "data.data",
+                                                                        "newData": "{{response.data.data ?? []}}"
+                                                                    }
+                                                                },
+                                                                {
+                                                                    "handler": "setState",
+                                                                    "params": {
+                                                                        "target": "global",
+                                                                        "notificationsCurrentPage": "{{response.data.pagination.current_page}}",
+                                                                        "notificationsHasMore": "{{response.data.pagination.has_more_pages}}",
+                                                                        "notificationsLoadingMore": false
+                                                                    }
+                                                                }
+                                                            ],
+                                                            "onError": {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "global",
+                                                                    "notificationsLoadingMore": false
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "notifications": "{{(notifications?.data?.data ?? []).map(n => ({ id: n.id, title: n.subject ?? '', message: n.body ?? '', time: n.created_at ?? '', read: !!n.read_at, url: n.url ?? '', data: n.data ?? {} }))}}",
+                                                "unreadCount": "{{_global.notificationCount ?? 0}}",
+                                                "hasMore": "{{_global.notificationsHasMore ?? notifications?.data?.pagination?.has_more_pages ?? false}}",
+                                                "loading": "{{_global.notificationsLoadingMore ?? (notifications === undefined)}}",
+                                                "titleText": "$t:mypage.notifications.title",
+                                                "emptyText": "$t:mypage.notifications.empty",
+                                                "markAllReadText": "$t:mypage.notifications.mark_all_read",
+                                                "deleteAllText": "$t:mypage.notifications.delete_all",
+                                                "unreadOnlyText": "$t:mypage.notifications.unread_only",
+                                                "unreadOnly": "{{_global.notificationsUnreadOnly ?? true}}",
+                                                "canUpdate": "{{notifications?.data?.abilities?.can_update === true}}",
+                                                "canDelete": "{{notifications?.data?.abilities?.can_delete === true}}",
+                                                "dropdownAlign": "right"
+                                            }
+                                        },
+                                        {
+                                            "comment": "계정 — 로그인했으면 프로필 그림(누르면 내 메뉴), 아니면 로그인 단추. 넓은 화면에서만 보이고 휴대폰은 서랍에서 다룬다.",
+                                            "id": "header_account",
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "if": "{{_global.currentUser?.uuid}}",
+                                            "props": {
+                                                "className": "mg-only-desktop mg-account"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Button",
+                                                    "actions": [
+                                                        {
+                                                            "type": "click",
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mgAccountOpen": "{{!_global.mgAccountOpen}}"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "props": {
+                                                        "type": "button",
+                                                        "className": "mg-icon-btn",
+                                                        "aria-label": "$t:magazine.my_menu",
+                                                        "aria-expanded": "{{!!_global.mgAccountOpen}}"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "composite",
+                                                            "name": "Avatar",
+                                                            "props": {
+                                                                "avatar": "{{_global.currentUser?.avatar}}",
+                                                                "name": "{{_global.currentUser?.name ?? '?'}}",
+                                                                "size": "sm"
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "if": "{{_global.mgAccountOpen}}",
+                                                    "props": {
+                                                        "className": "mg-popover"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Div",
+                                                            "props": {
+                                                                "className": "mg-popover-head"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "type": "basic",
+                                                                    "name": "Div",
+                                                                    "props": {
+                                                                        "className": "mg-drawer-user-name mg-truncate"
+                                                                    },
+                                                                    "text": "{{_global.currentUser?.name}}"
+                                                                },
+                                                                {
+                                                                    "type": "basic",
+                                                                    "name": "Div",
+                                                                    "props": {
+                                                                        "className": "mg-drawer-user-mail mg-truncate"
+                                                                    },
+                                                                    "text": "{{_global.currentUser?.email}}"
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "sequence",
+                                                                    "actions": [
+                                                                        {
+                                                                            "handler": "setState",
+                                                                            "params": {
+                                                                                "target": "global",
+                                                                                "mgAccountOpen": false
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "handler": "navigate"
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/mypage",
+                                                                "className": "mg-popover-item"
+                                                            },
+                                                            "text": "$t:common.mypage"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.currentUser?.is_admin}}",
+                                                            "props": {
+                                                                "href": "/admin",
+                                                                "className": "mg-popover-item"
+                                                            },
+                                                            "text": "$t:magazine.admin"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Button",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "logout",
+                                                                    "onSuccess": {
+                                                                        "handler": "setState",
+                                                                        "params": {
+                                                                            "target": "global",
+                                                                            "mgAccountOpen": false
+                                                                        }
+                                                                    }
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "type": "button",
+                                                                "className": "mg-popover-item mg-plain-btn"
+                                                            },
+                                                            "text": "$t:auth.logout"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "header_login_btn",
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{!_global.currentUser?.uuid}}",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/login",
+                                                "className": "mg-login mg-only-desktop"
+                                            },
+                                            "text": "$t:auth.login"
+                                        },
+                                        {
+                                            "comment": "휴대폰 메뉴 단추",
+                                            "id": "mobile_menu_toggle",
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "mobileMenuOpen": "{{!_global.mobileMenuOpen}}"
+                                                    }
+                                                }
+                                            ],
+                                            "props": {
+                                                "type": "button",
+                                                "className": "mg-icon-btn mg-only-mobile",
+                                                "aria-label": "$t:magazine.menu_open",
+                                                "aria-expanded": "{{!!_global.mobileMenuOpen}}"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "menu",
+                                                        "size": "md"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "comment": "계정 메뉴 바깥을 누르면 닫는다",
+                    "type": "basic",
+                    "name": "Div",
+                    "if": "{{_global.mgAccountOpen}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "setState",
+                            "params": {
+                                "target": "global",
+                                "mgAccountOpen": false
+                            }
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-click-away"
+                    }
+                },
+                {
+                    "comment": "================= 휴대폰 서랍 =================",
+                    "id": "mobile_overlay",
+                    "type": "basic",
+                    "name": "Div",
+                    "if": "{{_global.mobileMenuOpen}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "setState",
+                            "params": {
+                                "target": "global",
+                                "mobileMenuOpen": false
+                            }
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-drawer-backdrop"
+                    }
+                },
+                {
+                    "id": "mobile_nav_drawer",
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-drawer {{_global.mobileMenuOpen ? 'is-open' : ''}}",
+                        "aria-hidden": "{{!_global.mobileMenuOpen}}"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-drawer-head"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-drawer-title"
+                                    },
+                                    "text": "$t:magazine.menu"
+                                },
+                                {
+                                    "id": "mobile_drawer_close_btn",
+                                    "type": "basic",
+                                    "name": "Button",
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "setState",
+                                            "params": {
+                                                "target": "global",
+                                                "mobileMenuOpen": false
+                                            }
+                                        }
+                                    ],
+                                    "props": {
+                                        "type": "button",
+                                        "className": "mg-icon-btn",
+                                        "aria-label": "$t:magazine.menu_close"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "props": {
+                                                "name": "x",
+                                                "size": "md"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "comment": "검색 — 엔터를 누르면 서랍을 닫고 검색 화면으로 간다.",
+                            "id": "mobile_drawer_search",
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-drawer-section"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-search-field"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "props": {
+                                                "name": "search",
+                                                "size": "sm",
+                                                "className": "mg-search-icon"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Input",
+                                            "actions": [
+                                                {
+                                                    "type": "keydown",
+                                                    "key": "Enter",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mobileMenuOpen": false
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "navigate",
+                                                            "params": {
+                                                                "path": "/search",
+                                                                "query": {
+                                                                    "q": "{{$event.target.value}}"
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "type": "search",
+                                                "name": "q",
+                                                "placeholder": "$t:magazine.search_placeholder",
+                                                "aria-label": "$t:magazine.search"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "comment": "주제 — 게시판 전체",
+                            "id": "mobile_drawer_boards_section",
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-drawer-section"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-drawer-label"
+                                    },
+                                    "text": "$t:magazine.topics"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "A",
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "sequence",
+                                            "actions": [
+                                                {
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "mobileMenuOpen": false
+                                                    }
+                                                },
+                                                {
+                                                    "handler": "navigate",
+                                                    "params": {
+                                                        "path": "/"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "props": {
+                                        "href": "/",
+                                        "className": "mg-drawer-link"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "$t:magazine.home"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "props": {
+                                                "name": "chevron-right",
+                                                "className": "mg-arrow"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "A",
+                                    "iteration": {
+                                        "source": "{{boards?.data ?? []}}",
+                                        "item_var": "board"
+                                    },
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "sequence",
+                                            "actions": [
+                                                {
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "mobileMenuOpen": false
+                                                    }
+                                                },
+                                                {
+                                                    "handler": "navigate",
+                                                    "params": {
+                                                        "path": "/board/{{board.slug}}"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "props": {
+                                        "href": "/board/{{board.slug}}",
+                                        "className": "mg-drawer-link"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "{{board.name}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "props": {
+                                                "name": "chevron-right",
+                                                "className": "mg-arrow"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "A",
+                                    "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "sequence",
+                                            "actions": [
+                                                {
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "mobileMenuOpen": false
+                                                    }
+                                                },
+                                                {
+                                                    "handler": "navigate",
+                                                    "params": {
+                                                        "path": "/boards/popular"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "props": {
+                                        "href": "/boards/popular",
+                                        "className": "mg-drawer-link"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "$t:magazine.popular"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Icon",
+                                            "props": {
+                                                "name": "chevron-right",
+                                                "className": "mg-arrow"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "comment": "계정",
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-drawer-section"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-drawer-label"
+                                    },
+                                    "text": "$t:magazine.account"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "if": "{{_global.currentUser?.uuid}}",
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "mg-drawer-user"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "composite",
+                                                    "name": "Avatar",
+                                                    "props": {
+                                                        "avatar": "{{_global.currentUser?.avatar}}",
+                                                        "name": "{{_global.currentUser?.name ?? '?'}}",
+                                                        "size": "md"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-minw0"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Div",
+                                                            "props": {
+                                                                "className": "mg-drawer-user-name mg-truncate"
+                                                            },
+                                                            "text": "{{_global.currentUser?.name}}"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Div",
+                                                            "props": {
+                                                                "className": "mg-drawer-user-mail mg-truncate"
+                                                            },
+                                                            "text": "{{_global.currentUser?.email}}"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mobileMenuOpen": false
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "navigate",
+                                                            "params": {
+                                                                "path": "/mypage"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/mypage",
+                                                "className": "mg-drawer-small"
+                                            },
+                                            "text": "$t:common.mypage"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{_global.currentUser?.is_admin}}",
+                                            "props": {
+                                                "href": "/admin",
+                                                "className": "mg-drawer-small"
+                                            },
+                                            "text": "$t:magazine.admin"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "logout",
+                                                    "onSuccess": {
+                                                        "handler": "setState",
+                                                        "params": {
+                                                            "target": "global",
+                                                            "mobileMenuOpen": false
+                                                        }
+                                                    }
+                                                }
+                                            ],
+                                            "props": {
+                                                "type": "button",
+                                                "className": "mg-drawer-small mg-plain-btn"
+                                            },
+                                            "text": "$t:auth.logout"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "if": "{{!_global.currentUser?.uuid}}",
+                                    "props": {
+                                        "className": "mg-btn-row"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mobileMenuOpen": false
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "navigate",
+                                                            "params": {
+                                                                "path": "/login"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/login",
+                                                "className": "mg-btn mg-btn-primary mg-btn-block"
+                                            },
+                                            "text": "$t:auth.login"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "sequence",
+                                                    "actions": [
+                                                        {
+                                                            "handler": "setState",
+                                                            "params": {
+                                                                "target": "global",
+                                                                "mobileMenuOpen": false
+                                                            }
+                                                        },
+                                                        {
+                                                            "handler": "navigate",
+                                                            "params": {
+                                                                "path": "/register"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/register",
+                                                "className": "mg-btn mg-btn-line mg-btn-block"
+                                            },
+                                            "text": "$t:auth.register_link"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "comment": "언어 — 두 가지 이상일 때만",
+                            "type": "basic",
+                            "name": "Div",
+                            "if": "{{$locales.length > 1}}",
+                            "props": {
+                                "className": "mg-drawer-section"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-drawer-label"
+                                    },
+                                    "text": "$t:magazine.language"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-chips"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Button",
+                                            "iteration": {
+                                                "source": "{{$locales}}",
+                                                "item_var": "loc"
+                                            },
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "setLocale",
+                                                    "target": "{{loc}}"
+                                                }
+                                            ],
+                                            "props": {
+                                                "type": "button",
+                                                "className": "mg-chip {{loc === $locale ? 'is-active' : ''}}",
+                                                "aria-pressed": "{{loc === $locale}}"
+                                            },
+                                            "text": "{{_global.appConfig?.localeNames?.[loc] ?? loc}}"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "comment": "================= 본문 =================",
+                    "id": "main_content_area",
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-main"
+                    },
+                    "children": [
+                        {
+                            "id": "main_content",
+                            "type": "layout",
+                            "name": "Container",
+                            "slot": "content",
+                            "props": {
+                                "className": "mg-wrap"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "comment": "================= 바닥글 =================",
+                    "id": "site_footer",
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-footer"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Div",
+                            "props": {
+                                "className": "mg-wrap"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-footer-top"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-brand"
+                                                    },
+                                                    "text": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "P",
+                                                    "props": {
+                                                        "className": "mg-footer-desc"
+                                                    },
+                                                    "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "comment": "주제 — 앞 6개",
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "if": "{{(boards?.data ?? []).length > 0}}",
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-label"
+                                                    },
+                                                    "text": "$t:magazine.footer_topics"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-links"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "iteration": {
+                                                                "source": "{{(boards?.data ?? []).slice(0, 6)}}",
+                                                                "item_var": "board"
+                                                            },
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "navigate"
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/board/{{board.slug}}",
+                                                                "className": "mg-footer-link"
+                                                            },
+                                                            "text": "{{board.name}}"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-label"
+                                                    },
+                                                    "text": "$t:magazine.footer_blog"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-links"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "navigate"
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/boards/popular",
+                                                                "className": "mg-footer-link"
+                                                            },
+                                                            "text": "$t:magazine.popular"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "navigate"
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/search",
+                                                                "className": "mg-footer-link"
+                                                            },
+                                                            "text": "$t:magazine.search"
+                                                        },
+                                                        {
+                                                            "comment": "안내 문서는 페이지 모듈이 슬러그로 서빙한다 — 관리자 화면에서 about·privacy·terms 문서를 만들어 두면 열린다.",
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "navigate"
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/page/about",
+                                                                "className": "mg-footer-link"
+                                                            },
+                                                            "text": "$t:magazine.footer_about"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                                            "actions": [
+                                                                {
+                                                                    "type": "click",
+                                                                    "handler": "navigate"
+                                                                }
+                                                            ],
+                                                            "props": {
+                                                                "href": "/page/privacy",
+                                                                "className": "mg-footer-link"
+                                                            },
+                                                            "text": "$t:magazine.footer_privacy"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-footer-bottom"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "text": "$t:footer.copyright|siteName={{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "mg-footer-social"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "A",
+                                                    "if": "{{_global.settings?.social?.github}}",
+                                                    "props": {
+                                                        "href": "{{_global.settings?.social?.github}}",
+                                                        "target": "_blank",
+                                                        "rel": "noopener noreferrer",
+                                                        "className": "mg-icon-btn",
+                                                        "aria-label": "GitHub"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Icon",
+                                                            "props": {
+                                                                "name": "fa-github",
+                                                                "iconStyle": "brands"
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "A",
+                                                    "if": "{{_global.settings?.social?.twitter}}",
+                                                    "props": {
+                                                        "href": "{{_global.settings?.social?.twitter}}",
+                                                        "target": "_blank",
+                                                        "rel": "noopener noreferrer",
+                                                        "className": "mg-icon-btn",
+                                                        "aria-label": "X"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Icon",
+                                                            "props": {
+                                                                "name": "fa-x-twitter",
+                                                                "iconStyle": "brands"
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "A",
+                                                    "if": "{{_global.settings?.social?.discord}}",
+                                                    "props": {
+                                                        "href": "{{_global.settings?.social?.discord}}",
+                                                        "target": "_blank",
+                                                        "rel": "noopener noreferrer",
+                                                        "className": "mg-icon-btn",
+                                                        "aria-label": "Discord"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Icon",
+                                                            "props": {
+                                                                "name": "fa-discord",
+                                                                "iconStyle": "brands"
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "comment": "플러그인이 바닥글 아래 정보 영역을 붙일 수 있는 공용 확장 지점",
+                    "id": "user_global_footer_slot",
+                    "type": "extension_point",
+                    "name": "user_global_footer",
+                    "default": []
+                }
+            ]
+        }
+    ],
+    "modals": [
+        {
+            "comment": "본인인증 요구 창 — 코어가 428 응답을 받으면 어느 화면에서든 띄우므로 상속원에 둔다.",
+            "partial": "partials/_identity_challenge_modal.json"
+        },
+        {
+            "comment": "알림 전체 삭제 확인 창 — 머리글 알림 창이 onDeleteAll 에서 연다.",
+            "partial": "partials/_modal_notification_delete_all_confirm.json"
+        }
+    ]
+}

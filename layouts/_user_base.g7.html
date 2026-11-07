@@ -1,0 +1,500 @@
+<!-- 화련 매거진 공개 화면 전체의 상속원 — 홈·게시판·검색·마이페이지·인증·오류가 모두 이 레이아웃을 extends 하고 자기 본문을 content 슬롯에 넣는다.
+     머리글(로고·주제 메뉴·검색·테마·알림·계정)과 휴대폰 서랍, 바닥글을 여기서 한 번만 그린다. 데스크톱/휴대폰 전환은 magazine.css 의
+     미디어 쿼리가 맡는다(머리글 하나를 폭에 따라 다르게 보여 준다). 쇼핑 기능은 쓰지 않는 블로그 전용이라 장바구니·통화 관련 전역값을 세우지 않는다. -->
+<layout name="_user_base" version="1.0.0">
+  <meta title="$t:user.base_layout_title" description="$t:user.base_layout_description" :is_base="true">
+    <seo :enabled="false">
+      <data-sources>
+        <item>boards</item>
+      </data-sources>
+      <vars site_name="$core_settings:general.site_name"/>
+      <og type="website"/>
+    </seo>
+  </meta>
+  <!-- 머리글 주제 메뉴·서랍·바닥글이 함께 쓰는 게시판 목록. 보는 사람이 열람할 수 있는 게시판만 오므로 로그인했으면 토큰을 함께 보낸다.
+       게시판 모듈이 꺼져 있으면 부르지 않고, 실패해도 빈 배열이라 메뉴만 빈다. -->
+  <data-source id="boards" label_key="$t:editor.data_source.boards" type="api" endpoint="/api/modules/sirsoft-board/boards/board-menu" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
+    <fallback>
+      <field name="data" :value="[]"/>
+    </fallback>
+    <error-handling>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 로그인 사용자 — _global.currentUser 로 올라가 머리글·서랍·본문의 로그인 분기가 이 값을 본다. 비회원의 401 은 정상 흐름이라 삼킨다. -->
+  <data-source id="current_user" label_key="$t:editor.data_source.current_user" type="api" endpoint="/api/auth/user" method="GET" :auto_fetch="true" :auth_required="true" loading_strategy="progressive" initGlobal="currentUser">
+    <fallback>
+      <field name="data" :value="[]"/>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 알림 배지 숫자 — 목록(notifications)과 따로 받아 배지 갱신 때마다 무거운 목록을 다시 부르지 않는다. -->
+  <data-source id="notification_unread_count" label_key="$t:editor.data_source.notification_unread_count" type="api" endpoint="/api/user/notifications/unread-count" method="GET" :auto_fetch="true" :auth_required="true" loading_strategy="progressive">
+    <init-global>
+      <field name="key" value="notificationCount"/>
+      <field name="path" value="unread_count"/>
+    </init-global>
+    <fallback>
+      <field name="data">
+        <field name="unread_count" :value="0"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 알림 목록 — 머리글 알림 창(NotificationCenter)이 쓴다. 미읽음만 보기 토글에 따라 read 필터가 바뀐다. -->
+  <data-source id="notifications" label_key="$t:editor.data_source.notifications" type="api" endpoint="/api/user/notifications" method="GET" :auto_fetch="true" :auth_required="true" loading_strategy="progressive">
+    <params :per_page="15" read="{{(_global.notificationsUnreadOnly ?? true) ? 'unread' : 'all'}}"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <!-- 알림 실시간 수신 — 서버가 밀어주면 배지와 목록을 다시 받고 토스트를 띄운다. 자기 채널이라 로그인 상태에서만 붙는다. -->
+  <data-source id="user_notification_ws" label_key="$t:editor.data_source.user_notification_ws" type="websocket" channel="core.user.notifications.{{_global.currentUser?.uuid}}" event="notification.received" channel_type="private" target_source="notification_unread_count">
+    <on-receive>
+      <refetch-data-source dataSourceId="notification_unread_count"/>
+      <refetch-data-source dataSourceId="notifications"/>
+      <toast type="info" message="{{$args[0].subject ?? '$t:mypage.notifications.new_notification_received'}}" :duration="5000"/>
+    </on-receive>
+  </data-source>
+  <global-headers>
+    <!-- 비밀글 열람 확인 토큰 — 비밀번호로 원문을 연 사실을 다음 요청(댓글·답글·신고)으로 넘긴다. 서버가 토큰을 그 글에 결속시키므로 다른 글에는 통하지 않는다. -->
+    <match pattern="/api/modules/sirsoft-board/*" X-Board-Secret-View-Token="{{_global.secretViewToken}}"/>
+  </global-headers>
+  <transition-overlay enabled style="spinner" target="main_content_area">
+    <spinner component="PageLoading"/>
+  </transition-overlay>
+  <init>
+    <action handler="initTheme"/>
+    <!-- 비밀글 열람 토큰 복원 — 탭 세션(sessionStorage)에 남은 토큰을 _global.secretViewToken 으로 되살린다. -->
+    <action handler="initSecretViewToken"/>
+  </init>
+  <toast data-type="composite" data-ref="global_toast" toasts="{{_global.toasts}}" position="bottom-center" :duration="5000"/>
+  <page-transition-indicator data-type="composite" data-ref="page_transition_indicator"/>
+  <div data-ref="user_layout_root" class="mg-root">
+    <on type="keydown" key="Escape">
+      <!-- Esc 로 서랍·계정 메뉴 닫기 — 열려 있을 때만 전역을 바꾼다. -->
+      <conditions>
+        <when if="{{_global.mobileMenuOpen || _global.mgAccountOpen}}">
+          <set-state target="global" :mobileMenuOpen="false" :mgAccountOpen="false"/>
+        </when>
+      </conditions>
+    </on>
+    <!-- 플러그인이 전역 오버레이를 띄울 수 있는 공용 확장 지점 -->
+    <extension-point name="user_global_overlay" data-ref="user_global_overlay_slot">
+      <default/>
+    </extension-point>
+    <!-- ================= 머리글 ================= -->
+    <div data-ref="site_header" class="mg-header">
+      <div class="mg-wrap mg-header-inner">
+        <!-- 로고 — 관리자 설정의 로고 그림이 있으면 그것을, 없으면 이름 첫 글자 표식 + 사이트 이름을 쓴다. -->
+        <a href="/" data-ref="header_brand" class="mg-brand" aria-label="{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}">
+          <on type="click">
+            <navigate/>
+          </on>
+          <img data-if="{{_global.settings?.general?.site_logo_url}}" src="{{_global.settings?.general?.site_logo_url}}" alt="{{_global.settings?.general?.site_name ?? ''}}" class="mg-brand-logo"/>
+          <span data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-brand-mark" aria-hidden="true">{{(_global.settings?.general?.site_name ?? $t('user.base_layout_title')).slice(0, 1)}}</span>
+          <span data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-brand-name">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</span>
+        </a>
+        <!-- 주제 메뉴 — 게시판 목록 앞 6개. 지금 보고 있는 게시판은 밑줄로 표시한다. 폭이 좁으면 CSS 가 숨기고 서랍으로 옮긴다. -->
+        <nav data-ref="header_nav" class="mg-nav" aria-label="$t:magazine.topics">
+          <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            {{board.name}}
+          </a>
+          <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-nav-link">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:magazine.popular
+          </a>
+        </nav>
+        <div data-ref="header_actions" class="mg-actions">
+          <!-- 검색 화면으로 -->
+          <a href="/search" data-ref="header_search_btn" class="mg-icon-btn" aria-label="$t:magazine.search">
+            <on type="click">
+              <navigate/>
+            </on>
+            <icon name="search" size="md"/>
+          </a>
+          <!-- 밝게·어둡게·자동 -->
+          <theme-toggle data-type="composite" data-ref="header_theme_btn" autoText="$t:common.theme.auto" lightText="$t:common.theme.light" darkText="$t:common.theme.dark"/>
+          <!-- 알림 — 로그인했을 때만. 읽음·삭제·더 보기는 기본 템플릿과 같은 API 흐름이다. -->
+          <notification-center data-type="composite" data-ref="header_notification_center" data-if="{{_global.currentUser?.uuid}}" notifications="{{(notifications?.data?.data ?? []).map(n => ({ id: n.id, title: n.subject ?? '', message: n.body ?? '', time: n.created_at ?? '', read: !!n.read_at, url: n.url ?? '', data: n.data ?? {} }))}}" unreadCount="{{_global.notificationCount ?? 0}}" hasMore="{{_global.notificationsHasMore ?? notifications?.data?.pagination?.has_more_pages ?? false}}" loading="{{_global.notificationsLoadingMore ?? (notifications === undefined)}}" titleText="$t:mypage.notifications.title" emptyText="$t:mypage.notifications.empty" markAllReadText="$t:mypage.notifications.mark_all_read" deleteAllText="$t:mypage.notifications.delete_all" unreadOnlyText="$t:mypage.notifications.unread_only" unreadOnly="{{_global.notificationsUnreadOnly ?? true}}" canUpdate="{{notifications?.data?.abilities?.can_update === true}}" canDelete="{{notifications?.data?.abilities?.can_delete === true}}" dropdownAlign="right">
+            <on event="onClose">
+              <!-- 알림 창을 닫을 때 그 사이 본 알림을 한꺼번에 읽음 처리하고 배지를 다시 받는다. -->
+              <sequence>
+                <api-call if="{{notifications?.data?.abilities?.can_update === true}}" :auth_required="true" target="/api/user/notifications/read-batch" method="POST">
+                  <success>
+                    <refetch-data-source dataSourceId="notification_unread_count"/>
+                  </success>
+                  <fail>
+                    <toast type="error" message="{{error.message}}"/>
+                  </fail>
+                  <body ids="{{$args[0]}}"/>
+                </api-call>
+              </sequence>
+            </on>
+            <on event="onNotificationClick">
+              <!-- 알림을 누르면 읽음 처리 후, 주소가 있는 알림만 그곳으로 이동한다. -->
+              <sequence>
+                <api-call if="{{notifications?.data?.abilities?.can_update === true}}" :auth_required="true" target="/api/user/notifications/{{$args[0].id}}/read" method="PATCH">
+                  <success>
+                    <refetch-data-source dataSourceId="notification_unread_count"/>
+                  </success>
+                  <fail>
+                    <toast type="error" message="{{error.message}}"/>
+                  </fail>
+                </api-call>
+                <navigate if="{{$args[0].url}}" path="{{$args[0].url ?? '/mypage/notifications'}}" fallbackPath="/mypage/notifications"/>
+              </sequence>
+            </on>
+            <on event="onMarkAllRead">
+              <!-- 모두 읽음 — 미읽음 필터가 걸려 있으면 목록이 비어야 하므로 페이지 상태를 되돌리고 목록·배지를 다시 받는다. -->
+              <sequence>
+                <api-call if="{{notifications?.data?.abilities?.can_update === true}}" :auth_required="true" target="/api/user/notifications/read-all" method="POST">
+                  <success>
+                    <set-state target="global" :notificationsCurrentPage="1" :notificationsHasMore="null" :notificationsLoadingMore="false"/>
+                    <refetch-data-source dataSourceId="notifications"/>
+                    <refetch-data-source dataSourceId="notification_unread_count"/>
+                  </success>
+                  <fail>
+                    <set-state target="global" :notificationsLoadingMore="false"/>
+                    <toast type="error" message="{{error.message}}"/>
+                  </fail>
+                </api-call>
+              </sequence>
+            </on>
+            <on event="onUnreadOnlyToggle">
+              <!-- 미읽음만 보기 — 필터가 바뀌면 이어 붙인 페이지를 버리고 처음부터 다시 받는다. -->
+              <sequence>
+                <set-state target="global" notificationsUnreadOnly="{{$args[0]}}" :notificationsCurrentPage="1" :notificationsHasMore="null" :notificationsLoadingMore="false"/>
+                <refetch-data-source dataSourceId="notifications"/>
+              </sequence>
+            </on>
+            <on event="onDelete">
+              <!-- 알림 한 건 삭제 — 미읽음이었을 수 있어 목록과 배지를 함께 다시 받는다. -->
+              <api-call if="{{notifications?.data?.abilities?.can_delete === true}}" :auth_required="true" target="/api/user/notifications/{{$args[0].id}}" method="DELETE">
+                <success>
+                  <set-state target="global" :notificationsCurrentPage="1" :notificationsHasMore="null"/>
+                  <refetch-data-source dataSourceId="notifications"/>
+                  <refetch-data-source dataSourceId="notification_unread_count"/>
+                </success>
+                <fail>
+                  <toast type="error" message="{{error.message}}"/>
+                </fail>
+              </api-call>
+            </on>
+            <on event="onDeleteAll">
+              <!-- 모두 삭제 확인 창 — 삭제 권한이 있을 때만 연다. -->
+              <open-modal if="{{notifications?.data?.abilities?.can_delete === true}}" target="notification_delete_all_confirm_modal"/>
+            </on>
+            <on event="onLoadMore">
+              <!-- 더 보기 — 다음 페이지를 기존 목록 뒤에 이어 붙인다. 실패해도 로딩 표시는 내린다. -->
+              <sequence>
+                <set-state target="global" :notificationsLoadingMore="true"/>
+                <api-call :auth_required="true" target="/api/user/notifications" method="GET">
+                  <success>
+                    <append-data-source dataSourceId="notifications" dataPath="data.data" newData="{{response.data.data ?? []}}"/>
+                    <set-state target="global" notificationsCurrentPage="{{response.data.pagination.current_page}}" notificationsHasMore="{{response.data.pagination.has_more_pages}}" :notificationsLoadingMore="false"/>
+                  </success>
+                  <fail>
+                    <set-state target="global" :notificationsLoadingMore="false"/>
+                  </fail>
+                  <query page="{{(_global.notificationsCurrentPage ?? notifications?.data?.pagination?.current_page ?? 1) + 1}}" :per_page="15" read="{{(_global.notificationsUnreadOnly ?? true) ? 'unread' : 'all'}}"/>
+                </api-call>
+              </sequence>
+            </on>
+          </notification-center>
+          <!-- 계정 — 로그인했으면 프로필 그림(누르면 내 메뉴), 아니면 로그인 단추. 넓은 화면에서만 보이고 휴대폰은 서랍에서 다룬다. -->
+          <div data-if="{{_global.currentUser?.uuid}}" data-ref="header_account" class="mg-only-desktop mg-account">
+            <button type="button" class="mg-icon-btn" aria-label="$t:magazine.my_menu" aria-expanded="{{!!_global.mgAccountOpen}}">
+              <on type="click">
+                <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}"/>
+              </on>
+              <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm"/>
+            </button>
+            <div data-if="{{_global.mgAccountOpen}}" class="mg-popover">
+              <div class="mg-popover-head">
+                <div class="mg-drawer-user-name mg-truncate">{{_global.currentUser?.name}}</div>
+                <div class="mg-drawer-user-mail mg-truncate">{{_global.currentUser?.email}}</div>
+              </div>
+              <a href="/mypage" class="mg-popover-item">
+                <on type="click">
+                  <set-state target="global" :mgAccountOpen="false"/>
+                  <navigate/>
+                </on>
+                $t:common.mypage
+              </a>
+              <a data-if="{{_global.currentUser?.is_admin}}" href="/admin" class="mg-popover-item">$t:magazine.admin</a>
+              <button type="button" class="mg-popover-item mg-plain-btn">
+                <on type="click">
+                  <logout>
+                    <success>
+                      <set-state target="global" :mgAccountOpen="false"/>
+                    </success>
+                  </logout>
+                </on>
+                $t:auth.logout
+              </button>
+            </div>
+          </div>
+          <a data-if="{{!_global.currentUser?.uuid}}" href="/login" data-ref="header_login_btn" class="mg-login mg-only-desktop">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:auth.login
+          </a>
+          <!-- 휴대폰 메뉴 단추 -->
+          <button type="button" data-ref="mobile_menu_toggle" class="mg-icon-btn mg-only-mobile" aria-label="$t:magazine.menu_open" aria-expanded="{{!!_global.mobileMenuOpen}}">
+            <on type="click">
+              <set-state target="global" mobileMenuOpen="{{!_global.mobileMenuOpen}}"/>
+            </on>
+            <icon name="menu" size="md"/>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 계정 메뉴 바깥을 누르면 닫는다 -->
+    <div data-if="{{_global.mgAccountOpen}}" class="mg-click-away">
+      <on type="click">
+        <set-state target="global" :mgAccountOpen="false"/>
+      </on>
+    </div>
+    <!-- ================= 휴대폰 서랍 ================= -->
+    <div data-ref="mobile_overlay" data-if="{{_global.mobileMenuOpen}}" class="mg-drawer-backdrop">
+      <on type="click">
+        <set-state target="global" :mobileMenuOpen="false"/>
+      </on>
+    </div>
+    <div data-ref="mobile_nav_drawer" class="mg-drawer {{_global.mobileMenuOpen ? 'is-open' : ''}}" aria-hidden="{{!_global.mobileMenuOpen}}">
+      <div class="mg-drawer-head">
+        <span class="mg-drawer-title">$t:magazine.menu</span>
+        <button type="button" data-ref="mobile_drawer_close_btn" class="mg-icon-btn" aria-label="$t:magazine.menu_close">
+          <on type="click">
+            <set-state target="global" :mobileMenuOpen="false"/>
+          </on>
+          <icon name="x" size="md"/>
+        </button>
+      </div>
+      <!-- 검색 — 엔터를 누르면 서랍을 닫고 검색 화면으로 간다. -->
+      <div data-ref="mobile_drawer_search" class="mg-drawer-section">
+        <div class="mg-search-field">
+          <icon name="search" size="sm" class="mg-search-icon"/>
+          <input type="search" name="q" placeholder="$t:magazine.search_placeholder" aria-label="$t:magazine.search">
+            <on type="keydown" key="Enter">
+              <sequence>
+                <set-state target="global" :mobileMenuOpen="false"/>
+                <navigate path="/search">
+                  <query q="{{$event.target.value}}"/>
+                </navigate>
+              </sequence>
+            </on>
+          </input>
+        </div>
+      </div>
+      <!-- 주제 — 게시판 전체 -->
+      <div data-ref="mobile_drawer_boards_section" class="mg-drawer-section">
+        <span class="mg-drawer-label">$t:magazine.topics</span>
+        <a href="/" class="mg-drawer-link">
+          <on type="click">
+            <sequence>
+              <set-state target="global" :mobileMenuOpen="false"/>
+              <navigate path="/"/>
+            </sequence>
+          </on>
+          <span>$t:magazine.home</span>
+          <icon name="chevron-right" class="mg-arrow"/>
+        </a>
+        <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-drawer-link">
+          <on type="click">
+            <sequence>
+              <set-state target="global" :mobileMenuOpen="false"/>
+              <navigate path="/board/{{board.slug}}"/>
+            </sequence>
+          </on>
+          <span>{{board.name}}</span>
+          <icon name="chevron-right" class="mg-arrow"/>
+        </a>
+        <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-drawer-link">
+          <on type="click">
+            <sequence>
+              <set-state target="global" :mobileMenuOpen="false"/>
+              <navigate path="/boards/popular"/>
+            </sequence>
+          </on>
+          <span>$t:magazine.popular</span>
+          <icon name="chevron-right" class="mg-arrow"/>
+        </a>
+      </div>
+      <!-- 계정 -->
+      <div class="mg-drawer-section">
+        <span class="mg-drawer-label">$t:magazine.account</span>
+        <div data-if="{{_global.currentUser?.uuid}}">
+          <div class="mg-drawer-user">
+            <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="md"/>
+            <div class="mg-minw0">
+              <div class="mg-drawer-user-name mg-truncate">{{_global.currentUser?.name}}</div>
+              <div class="mg-drawer-user-mail mg-truncate">{{_global.currentUser?.email}}</div>
+            </div>
+          </div>
+          <a href="/mypage" class="mg-drawer-small">
+            <on type="click">
+              <sequence>
+                <set-state target="global" :mobileMenuOpen="false"/>
+                <navigate path="/mypage"/>
+              </sequence>
+            </on>
+            $t:common.mypage
+          </a>
+          <a data-if="{{_global.currentUser?.is_admin}}" href="/admin" class="mg-drawer-small">$t:magazine.admin</a>
+          <button type="button" class="mg-drawer-small mg-plain-btn">
+            <on type="click">
+              <logout>
+                <success>
+                  <set-state target="global" :mobileMenuOpen="false"/>
+                </success>
+              </logout>
+            </on>
+            $t:auth.logout
+          </button>
+        </div>
+        <div data-if="{{!_global.currentUser?.uuid}}" class="mg-btn-row">
+          <a href="/login" class="mg-btn mg-btn-primary mg-btn-block">
+            <on type="click">
+              <sequence>
+                <set-state target="global" :mobileMenuOpen="false"/>
+                <navigate path="/login"/>
+              </sequence>
+            </on>
+            $t:auth.login
+          </a>
+          <a href="/register" class="mg-btn mg-btn-line mg-btn-block">
+            <on type="click">
+              <sequence>
+                <set-state target="global" :mobileMenuOpen="false"/>
+                <navigate path="/register"/>
+              </sequence>
+            </on>
+            $t:auth.register_link
+          </a>
+        </div>
+      </div>
+      <!-- 언어 — 두 가지 이상일 때만 -->
+      <div data-if="{{$locales.length > 1}}" class="mg-drawer-section">
+        <span class="mg-drawer-label">$t:magazine.language</span>
+        <div class="mg-chips">
+          <button data-each="loc in {{$locales}}" type="button" class="mg-chip {{loc === $locale ? 'is-active' : ''}}" aria-pressed="{{loc === $locale}}">
+            <on type="click">
+              <set-locale target="{{loc}}"/>
+            </on>
+            {{_global.appConfig?.localeNames?.[loc] ?? loc}}
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- ================= 본문 ================= -->
+    <div data-ref="main_content_area" class="mg-main">
+      <container data-type="layout" data-ref="main_content" data-slot="content" class="mg-wrap"/>
+    </div>
+    <!-- ================= 바닥글 ================= -->
+    <div data-ref="site_footer" class="mg-footer">
+      <div class="mg-wrap">
+        <div class="mg-footer-top">
+          <div>
+            <div class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
+            <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
+          </div>
+          <!-- 주제 — 앞 6개 -->
+          <div data-if="{{(boards?.data ?? []).length > 0}}">
+            <div class="mg-footer-label">$t:magazine.footer_topics</div>
+            <div class="mg-footer-links">
+              <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-footer-link">
+                <on type="click">
+                  <navigate/>
+                </on>
+                {{board.name}}
+              </a>
+            </div>
+          </div>
+          <div>
+            <div class="mg-footer-label">$t:magazine.footer_blog</div>
+            <div class="mg-footer-links">
+              <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-footer-link">
+                <on type="click">
+                  <navigate/>
+                </on>
+                $t:magazine.popular
+              </a>
+              <a href="/search" class="mg-footer-link">
+                <on type="click">
+                  <navigate/>
+                </on>
+                $t:magazine.search
+              </a>
+              <!-- 안내 문서는 페이지 모듈이 슬러그로 서빙한다 — 관리자 화면에서 about·privacy·terms 문서를 만들어 두면 열린다. -->
+              <a href="/page/about" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-footer-link">
+                <on type="click">
+                  <navigate/>
+                </on>
+                $t:magazine.footer_about
+              </a>
+              <a href="/page/privacy" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-footer-link">
+                <on type="click">
+                  <navigate/>
+                </on>
+                $t:magazine.footer_privacy
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mg-footer-bottom">
+          <span>$t:footer.copyright|siteName={{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</span>
+          <div class="mg-footer-social">
+            <a data-if="{{_global.settings?.social?.github}}" href="{{_global.settings?.social?.github}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="GitHub">
+              <icon name="fa-github" iconStyle="brands"/>
+            </a>
+            <a data-if="{{_global.settings?.social?.twitter}}" href="{{_global.settings?.social?.twitter}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="X">
+              <icon name="fa-x-twitter" iconStyle="brands"/>
+            </a>
+            <a data-if="{{_global.settings?.social?.discord}}" href="{{_global.settings?.social?.discord}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="Discord">
+              <icon name="fa-discord" iconStyle="brands"/>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 플러그인이 바닥글 아래 정보 영역을 붙일 수 있는 공용 확장 지점 -->
+    <extension-point name="user_global_footer" data-ref="user_global_footer_slot">
+      <default/>
+    </extension-point>
+  </div>
+  <!-- 본인인증 요구 창 — 코어가 428 응답을 받으면 어느 화면에서든 띄우므로 상속원에 둔다. -->
+  <modal src="partials/_identity_challenge_modal.g7.html"/>
+  <!-- 알림 전체 삭제 확인 창 — 머리글 알림 창이 onDeleteAll 에서 연다. -->
+  <modal src="partials/_modal_notification_delete_all_confirm.g7.html"/>
+</layout>

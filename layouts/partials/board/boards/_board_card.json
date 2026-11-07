@@ -1,0 +1,55 @@
+{
+    "comment": "주제 한 줄 — 이름·설명·글 수. 줄 전체가 그 게시판으로 가는 링크다.",
+    "meta": {
+        "is_partial": true,
+        "description": "게시판 카드 (전체 게시판 목록용) — 화련 매거진 주제 줄"
+    },
+    "type": "basic",
+    "name": "A",
+    "actions": [
+        {
+            "type": "click",
+            "handler": "navigate"
+        }
+    ],
+    "props": {
+        "href": "/board/{{board.slug}}",
+        "className": "mg-topic"
+    },
+    "children": [
+        {
+            "type": "basic",
+            "name": "Span",
+            "props": {
+                "className": "mg-minw0"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "props": {
+                        "className": "mg-topic-name"
+                    },
+                    "text": "{{board.name}}"
+                },
+                {
+                    "type": "basic",
+                    "name": "Span",
+                    "if": "{{board.description}}",
+                    "props": {
+                        "className": "mg-topic-desc mg-clamp-2"
+                    },
+                    "text": "{{board.description}}"
+                }
+            ]
+        },
+        {
+            "type": "basic",
+            "name": "Span",
+            "props": {
+                "className": "mg-topic-count"
+            },
+            "text": "$t:magazine.posts_count|count={{board.posts_count ?? 0}}"
+        }
+    ]
+}

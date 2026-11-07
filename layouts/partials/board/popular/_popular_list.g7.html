@@ -1,0 +1,14 @@
+<!-- 인기글 목록 몸통 — 결과가 없으면 안내를, 있으면 항목 조각을 반복해 찍는다. 여기서 post·index 를 만들어 항목 조각에 넘긴다. -->
+<partial description="인기 게시글 목록">
+  <div>
+    <!-- === 데이터가 없을 경우 안내 메시지 === -->
+    <div data-if="{{popularPosts !== undefined &amp;&amp; (popularPosts.data ?? []).length === 0}}" class="mg-empty">
+      <p class="mg-empty-title">$t:board.popular.no_posts</p>
+      <p class="mg-empty-desc">$t:board.popular.no_posts_description</p>
+    </div>
+    <!-- === 인기 게시글 목록 === -->
+    <div data-if="{{(popularPosts.data ?? []).length > 0}}" data-each="post, index in {{popularPosts.data ?? []}}">
+      <include src="partials/board/popular/_popular_item.g7.html"/>
+    </div>
+  </div>
+</partial>
