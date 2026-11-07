@@ -109,8 +109,8 @@
     <on type="keydown" key="Escape">
       <!-- Esc 로 서랍·계정 메뉴 닫기 — 열려 있을 때만 전역을 바꾼다. -->
       <conditions>
-        <when if="{{_global.mobileMenuOpen || _global.mgAccountOpen}}">
-          <set-state target="global" :mobileMenuOpen="false" :mgAccountOpen="false"/>
+        <when if="{{_global.mobileMenuOpen || _global.mgAccountOpen || _global.mgLangOpen}}">
+          <set-state target="global" :mobileMenuOpen="false" :mgAccountOpen="false" :mgLangOpen="false"/>
         </when>
       </conditions>
     </on>
@@ -153,6 +153,25 @@
             </on>
             <icon name="search" size="md"/>
           </a>
+          <!-- 언어 — 두 가지 이상일 때만. 지구본 + 지금 언어 코드(KO·EN·JA)를 누르면 작은 목록이 열린다. 휴대폰은 서랍에서 고른다. -->
+          <div data-if="{{$locales.length > 1}}" data-ref="header_language" class="mg-only-desktop mg-account">
+            <button type="button" class="mg-lang-btn" aria-label="$t:magazine.language" aria-expanded="{{!!_global.mgLangOpen}}">
+              <on type="click">
+                <set-state target="global" mgLangOpen="{{!_global.mgLangOpen}}" :mgAccountOpen="false"/>
+              </on>
+              <icon name="globe" size="sm"/>
+              <span>{{($locale ?? '').toUpperCase()}}</span>
+            </button>
+            <div data-if="{{_global.mgLangOpen}}" class="mg-popover mg-popover-sm" role="listbox" aria-label="$t:magazine.language">
+              <button data-each="loc in {{$locales}}" type="button" class="mg-popover-item mg-plain-btn {{loc === $locale ? 'is-active' : ''}}" role="option" aria-selected="{{loc === $locale}}">
+                <on type="click">
+                  <set-state target="global" :mgLangOpen="false"/>
+                  <set-locale target="{{loc}}"/>
+                </on>
+                {{_global.appConfig?.localeNames?.[loc] ?? loc}}
+              </button>
+            </div>
+          </div>
           <!-- 밝게·어둡게·자동 -->
           <theme-toggle data-type="composite" data-ref="header_theme_btn" autoText="$t:common.theme.auto" lightText="$t:common.theme.light" darkText="$t:common.theme.dark"/>
           <!-- 알림 — 로그인했을 때만. 읽음·삭제·더 보기는 기본 템플릿과 같은 API 흐름이다. -->
@@ -246,7 +265,7 @@
           <div data-if="{{_global.currentUser?.uuid}}" data-ref="header_account" class="mg-only-desktop mg-account">
             <button type="button" class="mg-icon-btn" aria-label="$t:magazine.my_menu" aria-expanded="{{!!_global.mgAccountOpen}}">
               <on type="click">
-                <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}"/>
+                <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}" :mgLangOpen="false"/>
               </on>
               <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm"/>
             </button>
@@ -291,10 +310,10 @@
         </div>
       </div>
     </div>
-    <!-- 계정 메뉴 바깥을 누르면 닫는다 -->
-    <div data-if="{{_global.mgAccountOpen}}" class="mg-click-away">
+    <!-- 계정·언어 메뉴 바깥을 누르면 닫는다 -->
+    <div data-if="{{_global.mgAccountOpen || _global.mgLangOpen}}" class="mg-click-away">
       <on type="click">
-        <set-state target="global" :mgAccountOpen="false"/>
+        <set-state target="global" :mgAccountOpen="false" :mgLangOpen="false"/>
       </on>
     </div>
     <!-- ================= 휴대폰 서랍 ================= -->

@@ -3138,3 +3138,37 @@ span.mg-empty-emoji {
 .mg-article-body {
   padding-top: 28px;
 }
+
+/* ───────────────────────── 머리글 언어 선택 (1.4.0) ───────────────────────── */
+
+.mg-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--mg-card-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mg-ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.mg-lang-btn:hover,
+.mg-lang-btn[aria-expanded='true'] {
+  border-color: var(--mg-accent);
+  color: var(--mg-accent);
+}
+
+.mg-popover-sm {
+  width: 160px;
+}
+
+.mg-popover-item.is-active {
+  color: var(--mg-accent) !important;
+  font-weight: 700;
+}

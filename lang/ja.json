@@ -1,0 +1,71 @@
+{
+  "common": {
+    "$partial": "partial/ja/common.json"
+  },
+  "attachment": {
+    "$partial": "partial/ja/attachment.json"
+  },
+  "user": {
+    "$partial": "partial/ja/user.json"
+  },
+  "nav": {
+    "$partial": "partial/ja/nav.json"
+  },
+  "auth": {
+    "$partial": "partial/ja/auth.json"
+  },
+  "home": {
+    "$partial": "partial/ja/home.json"
+  },
+  "board": {
+    "$partial": "partial/ja/board.json"
+  },
+  "shop": {
+    "$partial": "partial/ja/shop.json"
+  },
+  "claim": {
+    "$partial": "partial/ja/claim.json"
+  },
+  "mypage": {
+    "$partial": "partial/ja/mypage.json"
+  },
+  "search": {
+    "$partial": "partial/ja/search.json"
+  },
+  "policy": {
+    "$partial": "partial/ja/policy.json"
+  },
+  "error": {
+    "$partial": "partial/ja/error.json"
+  },
+  "upload": {
+    "$partial": "partial/ja/upload.json"
+  },
+  "footer": {
+    "$partial": "partial/ja/footer.json"
+  },
+  "hwaryeon-magazine": {
+    "$partial": "partial/ja/hwaryeon-magazine.json"
+  },
+  "userinfo": {
+    "$partial": "partial/ja/userinfo.json"
+  },
+  "editor": {
+    "$partial": "partial/ja/editor.json"
+  },
+  "countries": {
+    "$partial": "partial/ja/countries.json"
+  },
+  "languages": {
+    "$partial": "partial/ja/languages.json"
+  },
+  "timezones": {
+    "$partial": "partial/ja/timezones.json"
+  },
+  "layout_editor": {
+    "$partial": "partial/ja/layout_editor.json"
+  },
+  "magazine": {
+    "$partial": "partial/ja/magazine.json"
+  }
+}
