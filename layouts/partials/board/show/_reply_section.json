@@ -133,7 +133,8 @@
                                             "name": "Avatar",
                                             "props": {
                                                 "author": "{{reply?.author}}",
-                                                "size": "sm"
+                                                "size": "sm",
+                                                "decorative": true
                                             }
                                         },
                                         {

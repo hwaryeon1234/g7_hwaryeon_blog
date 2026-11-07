@@ -202,7 +202,8 @@
                                             "name": "Avatar",
                                             "props": {
                                                 "author": "{{post?.data?.author}}",
-                                                "size": "sm"
+                                                "size": "sm",
+                                                "decorative": true
                                             }
                                         },
                                         {

@@ -5,7 +5,7 @@
         "ko": "화련 매거진",
         "en": "Hwaryeon Magazine"
     },
-    "version": "1.4.0",
+    "version": "1.4.1",
     "license": "MIT",
     "description": {
         "ko": "사진과 글을 매거진처럼 보여주는 개인 블로그 템플릿",
