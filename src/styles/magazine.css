@@ -2395,3 +2395,139 @@
     font-size: 13px;
   }
 }
+
+/* ───────────────────────── 테두리 또렷하게 (1.1.1) ─────────────────────────
+ * 구분선이 종이색 바탕에 묻혀 잘 보이지 않았다. 선 색을 한 단계 진하게 하고, 주제 칸은 네 변 테두리가 있는
+ * 흰 카드로 만든다. 아래 선만 있는 목록 줄은 둥근 모서리를 주면 선 끝이 휘어 사라지므로 각지게 둔다. */
+
+:root {
+  --mg-line: #ddd5c9;
+  --mg-card-line: #d6cdbf;
+}
+
+.dark {
+  --mg-line: #3a3530;
+  --mg-card-line: #46403a;
+}
+
+.mg-topics {
+  gap: 12px;
+  column-gap: 12px;
+}
+
+.mg-topic,
+.mg-topics > :nth-child(3n + 1) .mg-topic,
+.mg-topics > .mg-topic:nth-child(3n + 1) {
+  padding: 20px 20px !important;
+  border: 1px solid var(--mg-card-line);
+  border-radius: var(--mg-radius);
+  background: var(--mg-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mg-topic:hover {
+  border-color: var(--mg-accent);
+  background: var(--mg-surface);
+}
+
+.mg-topic-count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mg-sunken);
+}
+
+/* 아래 선만 있는 줄은 각지게 — 선 끝이 휘지 않도록 */
+.mg-postrow,
+.mg-rank-item,
+.mg-row,
+.mg-latest-item {
+  border-radius: 0;
+}
+
+/* 칩·단추 테두리도 같은 진하기 */
+.mg-chip,
+.mg-btn-line {
+  border-color: var(--mg-card-line);
+}
+
+/* ───────────────────────── 검정 강조 → 포인트 색 (1.1.1) ─────────────────────────
+ * 선택 칩·주요 단추·로그인 단추·현재 메뉴를 검정 대신 테라코타로. 기본 템플릿에서 물려받은 화면의
+ * 검정 단추(bg-gray-900 / 어두운 모드 dark:bg-white)도 같은 색으로 바꾼다 — 글자색 유틸리티는 그대로 두어
+ * 흰 글씨(밝은 모드)·먹색 글씨(어두운 모드)가 포인트 색 위에서 충분히 읽힌다(5.4:1 / 6.9:1). */
+
+:root {
+  --mg-accent-strong: #8c3826;
+}
+
+.dark {
+  --mg-accent-strong: #eea38e;
+}
+
+.mg-chip.is-active {
+  background: var(--mg-accent);
+  border-color: var(--mg-accent);
+  color: #fff !important;
+}
+
+.dark .mg-chip.is-active {
+  color: #1a1816 !important;
+}
+
+.mg-btn-primary {
+  background: var(--mg-accent);
+  color: #fff !important;
+}
+
+.mg-btn-primary:hover {
+  background: var(--mg-accent-strong);
+}
+
+.dark .mg-btn-primary {
+  color: #1a1816 !important;
+}
+
+.mg-login {
+  border-color: var(--mg-accent);
+  color: var(--mg-accent) !important;
+}
+
+.mg-login:hover {
+  background: var(--mg-accent);
+  color: #fff !important;
+}
+
+.dark .mg-login:hover {
+  color: #1a1816 !important;
+}
+
+.mg-nav-link.is-active {
+  color: var(--mg-accent) !important;
+}
+
+.mg-search-field input:focus {
+  border-color: var(--mg-accent);
+}
+
+/* 물려받은 화면의 검정 단추 */
+.mg-root a.bg-gray-900,
+.mg-root button.bg-gray-900 {
+  background-color: var(--mg-accent);
+}
+
+.mg-root a.bg-gray-900:hover,
+.mg-root button.bg-gray-900:hover {
+  background-color: var(--mg-accent-strong);
+}
+
+.dark .mg-root a.dark\:bg-white,
+.dark .mg-root button.dark\:bg-white,
+.dark .mg-root a.dark\:bg-gray-700.bg-gray-900,
+.dark .mg-root button.dark\:bg-gray-700.bg-gray-900 {
+  background-color: var(--mg-accent);
+  color: #1a1816;
+}
+
+.dark .mg-root a.dark\:bg-white:hover,
+.dark .mg-root button.dark\:bg-white:hover {
+  background-color: var(--mg-accent-strong);
+}

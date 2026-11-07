@@ -91,7 +91,7 @@
                                         "type": "basic",
                                         "name": "Div",
                                         "props": {
-                                            "className": "animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white"
+                                            "className": "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 dark:border-blue-400"
                                         }
                                     }
                                 ]
