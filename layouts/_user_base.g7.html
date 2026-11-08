@@ -455,13 +455,24 @@
     <!-- ================= 바닥글 ================= -->
     <div data-ref="site_footer" class="mg-footer">
       <div class="mg-wrap">
+        <!-- 마무리 인사 — 바닥글 맨 위의 큰 문장과 소개로 가는 단추 -->
+        <div class="mg-footer-hero">
+          <p class="mg-footer-big">$t:magazine.footer_big</p>
+          <a href="/page/about" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-btn mg-btn-primary">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span>$t:magazine.footer_about_cta</span>
+            <icon name="arrow-right" size="sm"/>
+          </a>
+        </div>
         <div class="mg-footer-top">
           <div>
-            <div class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
+            <!-- 관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준) -->
+            <img data-if="{{_global.settings?.general?.site_logo_url}}" src="{{_global.settings?.general?.site_logo_url}}" alt="{{_global.settings?.general?.site_name ?? ''}}" class="mg-footer-logo"/>
+            <div data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
             <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
-            <p class="mg-footer-hello">$t:magazine.footer_hello</p>
           </div>
-          <!-- 주제 — 앞 6개 -->
           <div data-if="{{(boards?.data ?? []).length > 0}}">
             <div class="mg-footer-label">$t:magazine.footer_topics</div>
             <div class="mg-footer-links">
