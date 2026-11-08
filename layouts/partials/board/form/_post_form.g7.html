@@ -1,8 +1,8 @@
 <!-- 글 입력 본체 — 입력값을 폼 자동바인딩이 아니라 _local.form 한 덩어리로 모아 두고 저장할 때 통째로 보낸다(수정 시 서버가 준 기존 값을 그대로 이어받기 위해서다). 첨부는 임시 키(tempKey)로 먼저 올려 두었다가 저장에 그 키를 실어 글에 붙인다. 틀 응답이 오기 전에는 폼 전체를 흐리고 잠근다. -->
 <partial description="게시글 작성/수정 폼">
-  <form id="form" class="{{!form_meta?.data || !form_data?.data ? 'space-y-6 opacity-50 pointer-events-none' : 'space-y-6'}}">
+  <form id="form" class="mg-write-form {{!form_meta?.data || !form_data?.data ? 'space-y-6 opacity-50 pointer-events-none' : 'space-y-6'}}">
     <!-- 전체 에러 메시지 박스 -->
-    <div data-if="{{_local.errors &amp;&amp; (typeof _local.errors === 'string' || Object.keys(_local.errors).length > 0)}}" class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
+    <div data-if="{{_local.errors &amp;&amp; (typeof _local.errors === 'string' || Object.keys(_local.errors).length > 0)}}" class="mg-notice is-strong">
       <div class="flex items-start gap-3">
         <icon name="triangle-exclamation" class="text-red-600 dark:text-red-400 mt-0.5" size="lg"/>
         <div class="flex-1">
@@ -16,7 +16,7 @@
     <!-- 확장 자리 — 글쓰기 맨 위(검증 오류 상자 아래)에 확장이 입력칸을 붙인다(#149). 이 폼은 게시판 유형 세 갈래에 include 되므로 data-ref 로 지목하면 basic 에만 닿는다 — 이 확장점은 세 갈래 모두에 들어간다. 조각이 _local.form.<키> 에 쓰면 저장 요청 본문에 함께 실린다 -->
     <extension-point name="board_post_form_top" class="contents" data-extension-point="board_post_form_top" mode="{{route.id ? 'edit' : ((form_data?.data?.parent_id || query?.parent_id) ? 'reply' : 'create')}}" boardSlug="{{route.slug}}" postId="{{route.id ?? null}}" board="{{form_meta?.data?.board}}"/>
     <!-- 수정 모드일 때 작성자 정보 표시 (Avatar + UserInfo) -->
-    <div data-if="{{route.id &amp;&amp; form_data?.data?.author}}" class="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+    <div data-if="{{route.id &amp;&amp; form_data?.data?.author}}" class="mg-write-author">
       <avatar data-type="composite" author="{{form_data?.data?.author}}" size="md"/>
       <div>
         <user-info data-type="composite" userId="{{form_data?.data?.author?.uuid}}" name="{{form_data?.data?.author?.name}}" isGuest="{{!form_data?.data?.author?.uuid}}" :showDropdown="false" :clickable="false" class="text-sm font-medium"/>
@@ -25,14 +25,14 @@
     </div>
     <!-- 게시글 옵션 (공지사항/비밀글) — 공지는 게시판 관리 또는 공지 등록 권한, 비밀글은 게시판 비밀글 모드가 켜진 경우에만 카드가 생긴다 -->
     <div data-if="{{form_meta?.data?.board?.user_abilities?.can_manage || form_meta?.data?.board?.user_abilities?.can_write_notice || form_meta?.data?.board?.secret_mode === 'enabled' || form_meta?.data?.board?.secret_mode === 'always'}}">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="mg-write-opts">
         <!-- 공지사항 카드 (게시판 관리 권한 또는 공지 등록 권한 보유자 전용 — 서버도 같은 권한으로 판정한다) -->
-        <label data-if="{{(form_meta?.data?.board?.user_abilities?.can_manage || form_meta?.data?.board?.user_abilities?.can_write_notice) &amp;&amp; !_local.form?.parent_id}}" class="block bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-200 dark:border-gray-700 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <label data-if="{{(form_meta?.data?.board?.user_abilities?.can_manage || form_meta?.data?.board?.user_abilities?.can_write_notice) &amp;&amp; !_local.form?.parent_id}}" class="mg-opt">
           <div class="flex items-start gap-3">
-            <input type="checkbox" name="is_notice" class="mt-0.5 w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
+            <input type="checkbox" name="is_notice" class="mg-check-box"/>
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-1">
-                <icon name="bell" size="sm" class="text-blue-600 dark:text-blue-400"/>
+                <span aria-hidden="true">📌</span>
                 <span class="text-sm font-semibold text-gray-900 dark:text-white">$t:board.form.is_notice</span>
               </div>
               <p class="text-xs text-gray-500 dark:text-gray-300">$t:board.form.notice_description</p>
@@ -40,12 +40,12 @@
           </div>
         </label>
         <!-- 비밀글 카드 (enabled 모드) -->
-        <label data-if="{{form_meta?.data?.board?.secret_mode === 'enabled'}}" class="block bg-white dark:bg-gray-800 rounded-lg p-3 border border-gray-200 dark:border-gray-700 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <label data-if="{{form_meta?.data?.board?.secret_mode === 'enabled'}}" class="mg-opt">
           <div class="flex items-start gap-3">
-            <input type="checkbox" name="is_secret" class="mt-0.5 w-4 h-4 text-amber-600 bg-gray-100 border-gray-300 rounded focus:ring-amber-500 dark:focus:ring-amber-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"/>
+            <input type="checkbox" name="is_secret" class="mg-check-box"/>
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-1">
-                <icon name="lock" size="sm" class="text-amber-600 dark:text-amber-400"/>
+                <span aria-hidden="true">🔒</span>
                 <span class="text-sm font-semibold text-gray-900 dark:text-white">$t:board.form.secret_post</span>
               </div>
               <p class="text-xs text-gray-500 dark:text-gray-300">$t:board.form.secret_description</p>
@@ -53,13 +53,13 @@
           </div>
         </label>
         <!-- 비밀글 카드 (always 모드 - 비활성 상태) -->
-        <div data-if="{{form_meta?.data?.board?.secret_mode === 'always'}}" class="bg-gray-100 dark:bg-gray-800 rounded-lg p-3 border border-gray-200 dark:border-gray-700 opacity-75">
+        <div data-if="{{form_meta?.data?.board?.secret_mode === 'always'}}" class="mg-opt is-locked">
           <input type="hidden" name="is_secret" value="true"/>
           <div class="flex items-start gap-3">
-            <input type="checkbox" aria-label="$t:board.form.secret_post" :checked="true" :disabled="true" class="mt-0.5 w-4 h-4 text-amber-600 bg-gray-100 border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600 opacity-50 cursor-not-allowed"/>
+            <input type="checkbox" aria-label="$t:board.form.secret_post" :checked="true" :disabled="true" class="mg-check-box"/>
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-1">
-                <icon name="lock" size="sm" class="text-amber-700 dark:text-amber-400"/>
+                <span aria-hidden="true">🔒</span>
                 <span class="text-sm font-semibold text-gray-900 dark:text-white">$t:board.form.secret_post</span>
               </div>
               <p class="text-xs text-gray-700 dark:text-gray-300">$t:board.form.secret_always_description</p>
@@ -134,7 +134,7 @@
     <!-- 파일 첨부 (게시판 설정 + 권한 체크) -->
     <div data-if="{{form_meta?.data?.board?.use_file_upload === true &amp;&amp; form_meta?.data?.board?.user_abilities?.can_upload}}">
       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-        <icon name="paperclip" size="sm" class="inline mr-1"/>
+        <span aria-hidden="true">📎</span>
         <span>$t:board.form.attachments</span>
       </label>
       <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">$t:board.form.attachments_desc|count={{form_meta?.data?.board?.max_file_count ?? 5}}|maxFiles={{form_meta?.data?.board?.max_file_count ?? 5}}|maxSize={{form_meta?.data?.board?.max_file_size ?? 10}}</p>
@@ -163,9 +163,9 @@
     <!-- 확장 자리 — 글쓰기 맨 아래(취소·저장 단추 바로 위)에 확장이 동의 문구·부가 입력칸을 붙인다(#149). props 는 맨 위 자리와 같다 -->
     <extension-point name="board_post_form_bottom" class="contents" data-extension-point="board_post_form_bottom" mode="{{route.id ? 'edit' : ((form_data?.data?.parent_id || query?.parent_id) ? 'reply' : 'create')}}" boardSlug="{{route.slug}}" postId="{{route.id ?? null}}" board="{{form_meta?.data?.board}}"/>
     <!-- 버튼 영역 -->
-    <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+    <div class="mg-write-bar">
       <!-- 취소 버튼 (등록: 목록, 수정: 상세) -->
-      <a data-ref="post_form_cancel_button" href="{{route.id ? '/board/' + route.slug + '/' + route.id : '/board/' + route.slug}}" :mergeQuery="true" class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+      <a data-ref="post_form_cancel_button" href="{{route.id ? '/board/' + route.slug + '/' + route.id : '/board/' + route.slug}}" :mergeQuery="true" class="mg-btn mg-btn-line">
         <on type="click">
           <navigate :bypassLeaveGuard="true" :mergeQuery="true">
             <query/>
@@ -173,7 +173,7 @@
         </on>
         $t:common.cancel
       </a>
-      <button type="button" disabled="{{_local?.isSaving}}" class="flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">
+      <button type="button" disabled="{{_local?.isSaving}}" class="mg-btn mg-btn-primary">
         <on type="click">
           <!-- 저장. 아직 올라가지 않은 첨부를 먼저 올리라고 알린 뒤 글을 보낸다 — 둘을 잇는 것이 임시 키이고, 주소와 방식은 글 번호 유무로 갈린다 -->
           <sequence>

@@ -7,160 +7,65 @@
     "type": "basic",
     "name": "Div",
     "props": {
-        "className": "bg-white dark:bg-gray-800 rounded-lg shadow p-6"
+        "className": "mg-write"
     },
     "children": [
         {
+            "comment": "머리 — 게시판 이름 알약(누르면 돌아감) + 큰 제목. 기본 템플릿의 «← 글쓰기 게시판명» 카드 머리 대신",
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "mb-6"
+                "className": "mg-page-head mg-page-head-sm"
             },
             "children": [
                 {
+                    "id": "post_form_back_link",
                     "type": "basic",
-                    "name": "Div",
+                    "name": "A",
+                    "actions": [
+                        {
+                            "comment": "취소. 수정 중이면 그 글로, 새 글이면 게시판 목록으로 돌아가며 보던 목록 상태를 이고 간다",
+                            "type": "click",
+                            "handler": "navigate",
+                            "params": {
+                                "mergeQuery": true,
+                                "query": {}
+                            }
+                        }
+                    ],
                     "props": {
-                        "className": "flex items-center gap-4"
+                        "href": "{{route.id ? '/board/' + route.slug + '/' + route.id : '/board/' + route.slug}}",
+                        "mergeQuery": true,
+                        "className": "mg-kicker mg-kicker-link"
                     },
                     "children": [
                         {
-                            "id": "post_form_back_link",
                             "type": "basic",
-                            "name": "A",
-                            "actions": [
-                                {
-                                    "comment": "취소. 수정 중이면 그 글로, 새 글이면 게시판 목록으로 돌아가며 보던 목록 상태를 이고 간다",
-                                    "type": "click",
-                                    "handler": "navigate",
-                                    "params": {
-                                        "mergeQuery": true,
-                                        "query": {}
-                                    }
-                                }
-                            ],
-                            "props": {
-                                "href": "{{route.id ? '/board/' + route.slug + '/' + route.id : '/board/' + route.slug}}",
-                                "mergeQuery": true,
-                                "aria-label": "$t:common.back",
-                                "className": "inline-flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "props": {
-                                        "name": "arrow-left"
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "flex-1"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "flex items-center gap-2"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "H1",
-                                            "props": {
-                                                "className": "text-xl font-bold"
-                                            },
-                                            "text": "{{route.id ? '$t:board.edit' : '$t:board.write'}}"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "text-sm text-gray-500 dark:text-gray-400"
-                                            },
-                                            "text": "{{form_meta?.data?.board?.name}}"
-                                        }
-                                    ]
-                                }
-                            ]
+                            "name": "Span",
+                            "text": "← {{form_meta?.data?.board?.name}}"
                         }
                     ]
                 },
                 {
-                    "comment": "인라인 배지 스타일",
                     "type": "basic",
-                    "name": "Div",
-                    "if": "{{route.id && form_meta?.data?.author}}",
+                    "name": "H1",
                     "props": {
-                        "className": "mt-3 flex items-center gap-2 text-sm"
+                        "className": "mg-page-title"
                     },
                     "children": [
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 rounded-full px-3 py-1"
+                                "className": "mg-emoji",
+                                "aria-hidden": "true"
                             },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "props": {
-                                        "name": "user",
-                                        "size": "xs",
-                                        "className": "text-gray-500 dark:text-gray-400"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "text-gray-700 dark:text-gray-300 font-medium"
-                                    },
-                                    "text": "{{form_meta?.data?.author?.name}}"
-                                },
-                                {
-                                    "comment": "비회원 표시 배지",
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "if": "{{form_meta?.data?.is_guest_post}}",
-                                    "props": {
-                                        "className": "ml-1 text-xs text-gray-600 dark:text-gray-400"
-                                    },
-                                    "text": "($t:userinfo.guest_badge)"
-                                }
-                            ]
+                            "text": "✍️"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 rounded-full px-3 py-1"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "props": {
-                                        "name": "clock",
-                                        "size": "xs",
-                                        "className": "text-gray-500 dark:text-gray-400"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "text-gray-600 dark:text-gray-400"
-                                    },
-                                    "text": "{{form_meta?.data?.created_at}}"
-                                }
-                            ]
+                            "name": "Span",
+                            "text": "{{route.id ? '$t:board.edit' : '$t:board.write'}}"
                         }
                     ]
                 }

@@ -4,10 +4,10 @@
 <partial description="마이페이지 공통 탭 네비게이션">
   <tab-navigation data-type="composite" data-ref="mypageTabNavigation" variant="underline" class="mb-6" hiddenTabIds="{{(_global.activeModules?.includes('sirsoft-board') ?? true) ? [] : ['board', 'scrap']}}" activeTabId="{{_computed?.currentTab}}">
     <prop name="tabs">
-      <item id="profile" href="/mypage/profile" label="$t:mypage.tabs.profile" iconName="user"/>
-      <item id="board" href="/mypage/board" label="$t:mypage.tabs.board" iconName="message-square"/>
-      <item id="scrap" href="/mypage/scrap" label="$t:mypage.tabs.scrap" iconName="bookmark"/>
-      <item id="notifications" href="/mypage/notifications" label="$t:mypage.tabs.notifications" iconName="bell"/>
+      <item id="profile" href="/mypage/profile" label="$t:mypage.tabs.profile"/>
+      <item id="board" href="/mypage/board" label="$t:mypage.tabs.board"/>
+      <item id="scrap" href="/mypage/scrap" label="$t:mypage.tabs.scrap"/>
+      <item id="notifications" href="/mypage/notifications" label="$t:mypage.tabs.notifications"/>
     </prop>
     <on type="change" event="onTabChange">
       <!-- audit:allow layout-list-context-navigate-merge-query 마이페이지 탭 전환 — 탭마다 다루는 목록이 달라 이전 탭의 페이지·필터를 물려받으면 잘못된 화면이 된다. -->

@@ -12,7 +12,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "flex flex-col sm:flex-row gap-3 mb-4"
+                "className": "mg-toolbar"
             },
             "children": [
                 {
@@ -201,7 +201,7 @@
                             ],
                             "props": {
                                 "type": "button",
-                                "className": "px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg text-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                                "className": "mg-btn mg-btn-primary mg-btn-sm"
                             },
                             "text": "$t:common.search"
                         },
@@ -237,7 +237,7 @@
                             ],
                             "props": {
                                 "type": "button",
-                                "className": "px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                "className": "mg-btn mg-btn-line mg-btn-sm"
                             },
                             "text": "$t:common.reset"
                         }
@@ -251,14 +251,14 @@
             "name": "Div",
             "if": "{{myComments?.data?.query?.search || myComments?.data?.query?.board_slug}}",
             "props": {
-                "className": "mb-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-between"
+                "className": "mg-notice mg-notice-row"
             },
             "children": [
                 {
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "flex items-center gap-2 text-sm text-blue-700 dark:text-blue-300"
+                        "className": "mg-notice-text"
                     },
                     "children": [
                         {
@@ -327,7 +327,7 @@
                     ],
                     "props": {
                         "type": "button",
-                        "className": "text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 text-sm"
+                        "className": "mg-plain-btn"
                     },
                     "text": "$t:common.reset"
                 }
@@ -338,7 +338,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "space-y-3"
+                "className": "mg-lines"
             },
             "children": [
                 {
@@ -362,7 +362,7 @@
                             ],
                             "props": {
                                 "href": "/board/{{comment.board_slug}}/{{comment.post_id_val}}",
-                                "className": "w-full text-left block bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                                "className": "mg-line"
                             },
                             "children": [
                                 {
@@ -370,14 +370,14 @@
                                     "type": "basic",
                                     "name": "Div",
                                     "props": {
-                                        "className": "flex items-center justify-between gap-3"
+                                        "className": "mg-line-top"
                                     },
                                     "children": [
                                         {
                                             "type": "basic",
                                             "name": "Div",
                                             "props": {
-                                                "className": "flex-1 min-w-0 flex items-center gap-2"
+                                                "className": "mg-line-head"
                                             },
                                             "children": [
                                                 {
@@ -385,7 +385,7 @@
                                                     "type": "basic",
                                                     "name": "Span",
                                                     "props": {
-                                                        "className": "inline-block px-2 py-0.5 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded flex-shrink-0 truncate max-w-32"
+                                                        "className": "mg-tag mg-tag-muted"
                                                     },
                                                     "text": "{{comment.board_name}}"
                                                 },
@@ -394,7 +394,7 @@
                                                     "type": "basic",
                                                     "name": "Span",
                                                     "props": {
-                                                        "className": "text-base font-medium text-gray-900 dark:text-white truncate"
+                                                        "className": "mg-line-title"
                                                     },
                                                     "text": "{{comment.post_title}}"
                                                 },
@@ -419,7 +419,7 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "props": {
-                                                "className": "text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 whitespace-nowrap",
+                                                "className": "mg-line-date",
                                                 "title": "{{comment.created_at ?? ''}}"
                                             },
                                             "text": "{{comment.created_at_formatted ?? ''}}"
@@ -432,7 +432,7 @@
                                     "name": "Div",
                                     "if": "{{comment.content}}",
                                     "props": {
-                                        "className": "mt-2 text-sm text-gray-600 dark:text-gray-300 line-clamp-2 break-words"
+                                        "className": "mg-line-excerpt"
                                     },
                                     "text": "{{comment.content}}"
                                 }
@@ -446,7 +446,7 @@
                     "name": "Div",
                     "if": "{{myComments !== undefined && (!myComments?.data?.data || myComments.data.data.length === 0)}}",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8 text-center"
+                        "className": "mg-empty mg-empty-sm"
                     },
                     "children": [
                         {
@@ -464,7 +464,7 @@
                             "name": "P",
                             "if": "{{!(!!_global.myCommentsSearchApplied || !!_global.myCommentsBoard)}}",
                             "props": {
-                                "className": "text-gray-500 dark:text-gray-400"
+                                "className": "mg-empty-desc"
                             },
                             "text": "$t:mypage.board_activities.empty_comments"
                         },
@@ -473,7 +473,7 @@
                             "name": "P",
                             "if": "{{!!_global.myCommentsSearchApplied || !!_global.myCommentsBoard}}",
                             "props": {
-                                "className": "text-gray-500 dark:text-gray-400"
+                                "className": "mg-empty-desc"
                             },
                             "text": "$t:board.no_search_results"
                         },
@@ -488,7 +488,7 @@
                             ],
                             "props": {
                                 "href": "/boards",
-                                "className": "text-center inline-block mt-4 px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg text-sm font-medium cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+                                "className": "mg-btn mg-btn-line"
                             },
                             "text": "$t:mypage.board_activities.go_boards"
                         }

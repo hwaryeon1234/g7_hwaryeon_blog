@@ -6,45 +6,12 @@
     },
     "type": "basic",
     "name": "Div",
-    "responsive": {
-        "portable": {
-            "props": {
-                "className": "mt-4"
-            }
-        }
-    },
     "props": {
-        "className": "mt-6"
+        "className": "mg-activity"
     },
     "children": [
         {
-            "comment": "페이지 헤더",
-            "type": "basic",
-            "name": "Div",
-            "props": {
-                "className": "mb-6"
-            },
-            "children": [
-                {
-                    "type": "basic",
-                    "name": "H2",
-                    "props": {
-                        "className": "text-xl font-bold text-gray-900 dark:text-white"
-                    },
-                    "text": "$t:mypage.board_activities.title"
-                },
-                {
-                    "type": "basic",
-                    "name": "P",
-                    "props": {
-                        "className": "mt-1 text-sm text-gray-500 dark:text-gray-400"
-                    },
-                    "text": "$t:mypage.board_activities.description"
-                }
-            ]
-        },
-        {
-            "comment": "통계 카드 5개",
+            "comment": "활동 숫자 — 다섯 칸 상자 대신 큰 숫자 한 줄",
             "type": "basic",
             "name": "Div",
             "blur_until_loaded": {
@@ -53,189 +20,202 @@
                     "myActivityStats"
                 ]
             },
-            "responsive": {
-                "portable": {
-                    "props": {
-                        "className": "grid grid-cols-2 gap-3 mb-4"
-                    }
-                }
-            },
             "props": {
-                "className": "grid grid-cols-5 gap-4 mb-6"
+                "className": "mg-stats"
             },
             "children": [
                 {
-                    "comment": "작성한 게시글 카드",
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-center"
+                        "className": "mg-stat"
                     },
                     "children": [
                         {
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-stat-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "📝"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                "className": "mg-stat-num"
                             },
                             "text": "{{(myActivityStats?.data?.total_posts ?? 0) | number}}"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "text-sm text-gray-500 dark:text-gray-400"
+                                "className": "mg-stat-label"
                             },
-                            "text": "$t:mypage.board_activities.stats.total_posts"
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "📝"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:mypage.board_activities.stats.total_posts"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "comment": "작성한 댓글 카드",
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-center"
+                        "className": "mg-stat"
                     },
                     "children": [
                         {
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-stat-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "💬"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                "className": "mg-stat-num"
                             },
                             "text": "{{(myActivityStats?.data?.total_comments ?? 0) | number}}"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "text-sm text-gray-500 dark:text-gray-400"
+                                "className": "mg-stat-label"
                             },
-                            "text": "$t:mypage.board_activities.stats.total_comments"
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "💬"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:mypage.board_activities.stats.total_comments"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "comment": "총 조회수 카드",
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-center"
+                        "className": "mg-stat"
                     },
                     "children": [
                         {
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-stat-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "👀"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                "className": "mg-stat-num"
                             },
                             "text": "{{(myActivityStats?.data?.total_views ?? 0) | number}}"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "text-sm text-gray-500 dark:text-gray-400"
+                                "className": "mg-stat-label"
                             },
-                            "text": "$t:mypage.board_activities.stats.total_views"
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "👀"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:mypage.board_activities.stats.total_views"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "comment": "남긴 반응 카드",
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-center"
+                        "className": "mg-stat"
                     },
                     "children": [
                         {
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-stat-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "❤️"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                "className": "mg-stat-num"
                             },
                             "text": "{{(myActivityStats?.data?.total_reactions ?? 0) | number}}"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "text-sm text-gray-500 dark:text-gray-400"
+                                "className": "mg-stat-label"
                             },
-                            "text": "$t:mypage.board_activities.stats.total_reactions"
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "❤️"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:mypage.board_activities.stats.total_reactions"
+                                }
+                            ]
                         }
                     ]
                 },
                 {
-                    "comment": "신고한 건 카드",
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 text-center"
+                        "className": "mg-stat"
                     },
                     "children": [
                         {
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-stat-emoji",
-                                "aria-hidden": "true"
-                            },
-                            "text": "🚩"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "text-2xl font-bold text-gray-900 dark:text-white"
+                                "className": "mg-stat-num"
                             },
                             "text": "{{(myActivityStats?.data?.total_reports ?? 0) | number}}"
                         },
                         {
                             "type": "basic",
-                            "name": "Div",
+                            "name": "Span",
                             "props": {
-                                "className": "text-sm text-gray-500 dark:text-gray-400"
+                                "className": "mg-stat-label"
                             },
-                            "text": "$t:mypage.board_activities.stats.total_reports"
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "aria-hidden": "true"
+                                    },
+                                    "text": "🚩"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:mypage.board_activities.stats.total_reports"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -246,7 +226,8 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "flex gap-2 mb-4 border-b border-gray-200 dark:border-gray-700 overflow-x-auto whitespace-nowrap"
+                "className": "mg-chips mg-subtabs",
+                "role": "tablist"
             },
             "children": [
                 {
@@ -277,17 +258,9 @@
                     ],
                     "props": {
                         "type": "button",
-                        "className": "px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-posts' ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}}"
+                        "className": "mg-chip {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-posts' ? 'is-active' : ''}}"
                     },
                     "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "file-text",
-                                "size": "sm"
-                            }
-                        },
                         {
                             "type": "basic",
                             "name": "Span",
@@ -297,7 +270,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "ml-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded-full"
+                                "className": "mg-chip-count"
                             },
                             "text": "{{(myActivityStats?.data?.total_posts ?? 0) | number}}"
                         }
@@ -331,17 +304,9 @@
                     ],
                     "props": {
                         "type": "button",
-                        "className": "px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-comments' ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}}"
+                        "className": "mg-chip {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-comments' ? 'is-active' : ''}}"
                     },
                     "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "comment",
-                                "size": "sm"
-                            }
-                        },
                         {
                             "type": "basic",
                             "name": "Span",
@@ -351,7 +316,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "ml-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded-full"
+                                "className": "mg-chip-count"
                             },
                             "text": "{{(myActivityStats?.data?.total_comments ?? 0) | number}}"
                         }
@@ -386,17 +351,9 @@
                     "props": {
                         "type": "button",
                         "data-testid": "mypage-subtab-my-reactions",
-                        "className": "px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-reactions' ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}}"
+                        "className": "mg-chip {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-reactions' ? 'is-active' : ''}}"
                     },
                     "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "heart",
-                                "size": "sm"
-                            }
-                        },
                         {
                             "type": "basic",
                             "name": "Span",
@@ -406,7 +363,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "ml-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded-full"
+                                "className": "mg-chip-count"
                             },
                             "text": "{{(myActivityStats?.data?.total_reactions ?? 0) | number}}"
                         }
@@ -441,17 +398,9 @@
                     "props": {
                         "type": "button",
                         "data-testid": "mypage-subtab-my-reports",
-                        "className": "px-4 py-2 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-reports' ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}}"
+                        "className": "mg-chip {{(_global.boardActivitySubTab ?? 'my-posts') === 'my-reports' ? 'is-active' : ''}}"
                     },
                     "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "flag",
-                                "size": "sm"
-                            }
-                        },
                         {
                             "type": "basic",
                             "name": "Span",
@@ -461,7 +410,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "ml-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded-full"
+                                "className": "mg-chip-count"
                             },
                             "text": "{{(myActivityStats?.data?.total_reports ?? 0) | number}}"
                         }
