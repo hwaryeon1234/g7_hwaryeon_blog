@@ -4,7 +4,7 @@
      어떤 게시판을 어느 자리에 둘지는 아래 데이터소스 주소의 슬러그로 정한다(magazine·photo·tech·daily).
      게시판 이름·설명은 응답의 board 정보에서 읽으므로 관리자 화면에서 이름을 바꾸면 따라 바뀐다.
      슬러그가 없는 게시판이면 404 를 삼키고 그 섹션만 숨는다 — 다른 블로그에 옮겨 쓸 때는 슬러그만 바꾸면 된다.
-     표지(computed cover)는 매거진에서 사진이 있는 가장 새 글이고, 매거진 카드(computed magazineCards)는 표지를 뺀 나머지 3편이다.
+     표지(computed cover)는 매거진에서 사진이 있는 가장 새 글이고, 매거진 카드(computed magazineCards)는 표지를 뺀 나머지 3편이고, 큰 칸에는 사진이 있는 글이 먼저 온다.
      최근 글 API 에는 대표 사진이 없어서, 사진이 필요한 자리는 게시판별 글 목록 API(대표 사진 포함)를 쓴다. -->
 <layout name="home" version="1.0.0" extends="_user_base">
   <meta>
@@ -120,106 +120,93 @@
     </error-handling>
   </data-source>
   <computed name="cover">{{(cover_posts?.data?.data ?? []).find(p => p.thumbnail) ?? (cover_posts?.data?.data ?? [])[0] ?? null}}</computed>
-  <computed name="magazineCards">{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3)}}</computed>
+  <computed name="magazineCards">{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3).sort((x, y) => (y.thumbnail ? 1 : 0) - (x.thumbnail ? 1 : 0))}}</computed>
   <permissions/>
   <slot name="content">
     <div data-ref="home_root" class="mg-home">
-      <!-- 머리말 — 사이트 이름과 한 줄 소개 -->
-      <div class="mg-intro">
-        <div class="mg-minw0">
-          <span class="mg-hello">$t:magazine.hello</span>
-          <h1 class="mg-intro-title">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
-        </div>
-        <p class="mg-intro-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
-      </div>
-      <!-- ① 표지 + 새 글 -->
-      <div data-ref="home_hero" class="mg-hero">
-        <div class="mg-minw0">
-          <!-- 표지 이야기 — 매거진이 비어 있으면 아무 게시판의 새 글을 글자 표지로 대신 세운다 -->
-          <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover mg-hover mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
-            <on type="click">
-              <navigate/>
-            </on>
-            <div class="mg-media mg-media-wide">
-              <span class="mg-sticker">$t:magazine.cover_story</span>
-              <img data-if="{{_computed.cover.thumbnail}}" src="{{_computed.cover.thumbnail}}" alt="" loading="eager"/>
-              <div data-if="{{!_computed.cover.thumbnail}}" class="mg-noimg">
-                <span class="mg-noimg-label">{{cover_posts.data.board?.name ?? ''}}</span>
-                <span class="mg-noimg-title">{{_computed.cover.title}}</span>
-              </div>
-            </div>
-            <div class="mg-cover-body">
-              <span class="mg-kicker">
-                <span>{{cover_posts.data.board?.name ?? ''}}</span>
-                <span data-if="{{_computed.cover.category}}" class="mg-kicker-sep"/>
-                <span data-if="{{_computed.cover.category}}">{{_computed.cover.category}}</span>
-              </span>
-              <h2 class="mg-cover-title">{{_computed.cover.title}}</h2>
-              <p data-if="{{_computed.cover.content_preview}}" class="mg-cover-excerpt mg-clamp-2">{{_computed.cover.content_preview}}</p>
-              <div class="mg-meta">
-                <span>{{_computed.cover.author?.name ?? ''}}</span>
-                <span class="mg-dot"/>
-                <span>{{(_computed.cover.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
-              </div>
-            </div>
-          </a>
-          <a data-if="{{(cover_posts?.data?.data ?? []).length === 0 &amp;&amp; (recent_posts?.data ?? []).length > 0}}" href="/board/{{recent_posts.data[0].board_slug}}/{{recent_posts.data[0].id}}" class="mg-cover mg-hover">
-            <on type="click">
-              <navigate/>
-            </on>
-            <div class="mg-media mg-media-wide">
-              <div class="mg-noimg">
-                <span class="mg-noimg-label">{{recent_posts.data[0].board_name}}</span>
-                <span class="mg-noimg-title">{{recent_posts.data[0].title}}</span>
-              </div>
-            </div>
-            <div class="mg-cover-body">
-              <span class="mg-kicker">{{recent_posts.data[0].board_name}}</span>
-              <h2 class="mg-cover-title">{{recent_posts.data[0].title}}</h2>
-              <div class="mg-meta">
-                <span>{{(recent_posts.data[0].created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
-              </div>
-            </div>
-          </a>
-          <!-- 아직 글이 하나도 없을 때 -->
-          <div data-if="{{(cover_posts?.data?.data ?? []).length === 0 &amp;&amp; (recent_posts?.data ?? []).length === 0}}" class="mg-empty">
-            <p class="mg-empty-emoji" aria-hidden="true">🌱</p>
-            <p class="mg-empty-title">$t:magazine.empty_title</p>
-            <p class="mg-empty-desc">$t:magazine.empty_desc</p>
-          </div>
-        </div>
-        <!-- 새 글 — 번호를 붙인 짧은 목록 -->
-        <div class="mg-hero-side">
-        <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-latest">
-          <div class="mg-latest-head">
-            <span class="mg-latest-label">$t:magazine.latest_emoji</span>
-          </div>
-          <a data-each="item, i in {{recent_posts?.data ?? []}}" href="/board/{{item.board_slug}}/{{item.id}}" class="mg-latest-item">
-            <on type="click">
-              <navigate/>
-            </on>
-            <span class="mg-latest-num">{{String(i + 1).padStart(2, '0')}}</span>
-            <span class="mg-latest-title mg-clamp-2">{{item.title}}</span>
-            <span class="mg-meta">
-              <span>{{item.board_name}}</span>
-              <span class="mg-dot"/>
-              <span>{{item.created_at_formatted}}</span>
+      <!-- 사이트 이름 — 머리글에 이미 보이므로 화면에는 숨기고, 검색엔진·화면 읽기를 위한 문서 제목으로만 둔다 -->
+      <h1 class="mg-sr">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
+      <!-- ① 커버 — 화면 폭 가득한 표지 사진 위에 제목을 얹는다. 사진이 없으면 주제 색 바탕에 글자 표지(is-text). -->
+      <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover2 {{_computed.cover.thumbnail ? '' : 'is-text'}} mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
+        <on type="click">
+          <navigate/>
+        </on>
+        <img data-if="{{_computed.cover.thumbnail}}" src="{{_computed.cover.thumbnail}}" alt="" loading="eager" class="mg-cover2-img"/>
+        <span class="mg-cover2-shade" aria-hidden="true"/>
+        <span class="mg-cover2-body">
+          <span class="mg-cover2-top">
+            <span class="mg-sticker">$t:magazine.cover_story</span>
+          </span>
+          <span class="mg-cover2-text">
+            <span class="mg-kicker">
+              <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}</span>
+              <span>{{cover_posts.data.board?.name ?? ''}}</span>
+              <span data-if="{{_computed.cover.category}}" class="mg-kicker-sep"/>
+              <span data-if="{{_computed.cover.category}}">{{_computed.cover.category}}</span>
             </span>
+            <span class="mg-cover2-title">{{_computed.cover.title}}</span>
+            <span data-if="{{_computed.cover.content_preview}}" class="mg-cover2-excerpt mg-clamp-2">{{_computed.cover.content_preview}}</span>
+            <span class="mg-cover2-meta">
+              <span>{{_computed.cover.author?.name ?? ''}}</span>
+              <span class="mg-dot"/>
+              <span>{{(_computed.cover.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              <span class="mg-cover2-go">$t:magazine.read_more</span>
+            </span>
+          </span>
+        </span>
+      </a>
+      <!-- 매거진이 비어 있으면 아무 게시판의 새 글을 글자 표지로 -->
+      <a data-if="{{!_computed.cover &amp;&amp; (recent_posts?.data ?? []).length > 0}}" href="/board/{{recent_posts.data[0].board_slug}}/{{recent_posts.data[0].id}}" class="mg-cover2 is-text mg-tint-{{recent_posts.data[0].board_slug}}">
+        <on type="click">
+          <navigate/>
+        </on>
+        <span class="mg-cover2-body">
+          <span class="mg-cover2-top">
+            <span class="mg-sticker">$t:magazine.cover_story</span>
+          </span>
+          <span class="mg-cover2-text">
+            <span class="mg-kicker">{{recent_posts.data[0].board_name}}</span>
+            <span class="mg-cover2-title">{{recent_posts.data[0].title}}</span>
+            <span class="mg-cover2-meta">
+              <span>{{(recent_posts.data[0].created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              <span class="mg-cover2-go">$t:magazine.read_more</span>
+            </span>
+          </span>
+        </span>
+      </a>
+      <!-- 아직 글이 하나도 없을 때 -->
+      <div data-if="{{!_computed.cover &amp;&amp; (recent_posts?.data ?? []).length === 0}}" class="mg-empty">
+        <p class="mg-empty-emoji" aria-hidden="true">🌱</p>
+        <p class="mg-empty-title">$t:magazine.empty_title</p>
+        <p class="mg-empty-desc">$t:magazine.empty_desc</p>
+      </div>
+      <!-- 새 글 — 커버 아래 가로 카드 줄. 휴대폰에서는 옆으로 밀어 본다. -->
+      <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-strip">
+        <div class="mg-strip-head">
+          <span class="mg-latest-label">$t:magazine.latest_emoji</span>
+          <a href="/boards/popular" class="mg-more">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span>$t:magazine.popular</span>
+            <icon name="arrow-right"/>
           </a>
         </div>
-        <!-- 새 글 아래 주제 바로가기 — 글이 적을 때 오른쪽 단이 비어 보이지 않게 하고, 어떤 주제가 있는지 첫 화면에서 보여 준다 -->
-        <div data-if="{{(boards?.data ?? []).length > 0}}" data-ref="home_side_topics" class="mg-side-topics">
-          <span class="mg-latest-label">$t:magazine.topics_emoji</span>
-          <div class="mg-chips">
-            <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-chip mg-chip-tint mg-tint-{{board.slug}}">
-              <on type="click">
-                <navigate/>
-              </on>
-              <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span>
-              <span>{{board.name}}</span>
-            </a>
-          </div>
-        </div>
+        <div class="mg-strip-row">
+          <a data-each="item, i in {{recent_posts?.data ?? []}}" href="/board/{{item.board_slug}}/{{item.id}}" class="mg-strip-card mg-tint-{{item.board_slug}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            <span class="mg-strip-top">
+              <span class="mg-latest-num">{{String(i + 1).padStart(2, '0')}}</span>
+              <span class="mg-kicker">
+                <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[item.board_slug] ?? '📝'}}</span>
+                <span>{{item.board_name}}</span>
+              </span>
+            </span>
+            <span class="mg-strip-title mg-clamp-3">{{item.title}}</span>
+            <span class="mg-meta">{{item.created_at_formatted}}</span>
+          </a>
         </div>
       </div>
       <!-- ② 매거진 카드 -->
@@ -237,7 +224,7 @@
             <icon name="arrow-right"/>
           </a>
         </div>
-        <div class="mg-grid mg-grid-compact">
+        <div class="mg-feature">
           <a data-each="post in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
             <on type="click">
               <navigate/>
@@ -259,7 +246,7 @@
         </div>
       </div>
       <!-- ③ 포토로그 -->
-      <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}">
+      <div data-if="{{(photo_posts?.data?.data ?? []).length > 0}}" data-ref="home_photos" class="mg-section mg-bleed mg-tint-{{photo_posts.data.board?.slug ?? 'photo'}}">
         <div class="mg-section-head">
           <div>
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}</span><span>{{photo_posts.data.board?.name ?? ''}}</span></h2>

@@ -3172,3 +3172,450 @@ span.mg-empty-emoji {
   color: var(--mg-accent) !important;
   font-weight: 700;
 }
+
+/* ═════════════════════════ 2차 개선 (1.5.0) ═════════════════════════ */
+
+/* ───── 커버 — 화면 폭 가득한 표지 사진 위에 제목 ───── */
+.mg-home {
+  padding-top: 24px;
+}
+
+.mg-cover2 {
+  position: relative;
+  display: flex;
+  min-height: clamp(420px, 56vw, 600px);
+  overflow: hidden;
+  border-radius: var(--mg-radius-lg);
+  background: var(--mg-tint, var(--mg-warm));
+  color: #fff !important;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.mg-cover2-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mg-cover2:hover .mg-cover2-img {
+  transform: scale(1.03);
+}
+
+.mg-cover2-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(14, 12, 11, 0.82) 0%, rgba(14, 12, 11, 0.45) 38%, rgba(14, 12, 11, 0) 70%),
+    linear-gradient(to bottom, rgba(14, 12, 11, 0.25) 0%, rgba(14, 12, 11, 0) 25%);
+}
+
+.mg-cover2-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px 36px 34px;
+}
+
+.mg-cover2-top .mg-sticker {
+  position: static;
+  display: inline-block;
+}
+
+.mg-cover2-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.mg-cover2 .mg-kicker {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--mg-tint-ink, var(--mg-accent));
+}
+
+.mg-cover2-title {
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.mg-cover2-excerpt {
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.7;
+  opacity: 0.88;
+}
+
+.mg-cover2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.mg-cover2-go {
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a1816;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 1;
+  transition: transform 0.2s ease;
+}
+
+.mg-cover2:hover .mg-cover2-go {
+  transform: translateX(4px);
+}
+
+/* 사진 없는 표지 — 주제 색 바탕, 진한 글자 */
+.mg-cover2.is-text {
+  min-height: clamp(320px, 36vw, 440px);
+  color: var(--mg-ink) !important;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--mg-surface) 60%, transparent) 0%, transparent 55%),
+    var(--mg-tint, var(--mg-warm));
+}
+
+.mg-cover2.is-text .mg-cover2-title {
+  color: var(--mg-tint-ink, var(--mg-ink));
+}
+
+.mg-cover2.is-text .mg-kicker {
+  background: var(--mg-surface);
+}
+
+.mg-cover2.is-text .mg-cover2-go {
+  background: var(--mg-ink);
+  color: var(--mg-paper);
+}
+
+@media (max-width: 767px) {
+  .mg-cover2 {
+    min-height: 460px;
+    border-radius: var(--mg-radius);
+  }
+
+  .mg-cover2-body {
+    padding: 18px 20px 22px;
+  }
+
+  .mg-cover2-go {
+    margin-left: 0;
+  }
+}
+
+/* ───── 새 글 줄 — 가로 카드 ───── */
+.mg-strip {
+  margin-top: 36px;
+}
+
+.mg-strip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.mg-strip-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.mg-strip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--mg-card-line);
+  border-radius: var(--mg-radius);
+  background: var(--mg-surface);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.mg-strip-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--mg-tint-ink, var(--mg-accent));
+  box-shadow: 0 12px 26px rgba(17, 15, 14, 0.08);
+}
+
+.mg-strip-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mg-strip-top .mg-latest-num {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  flex: none;
+}
+
+.mg-strip-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--mg-ink);
+}
+
+.mg-strip-card .mg-meta {
+  margin-top: auto;
+  font-size: 12px;
+}
+
+@media (max-width: 767px) {
+  .mg-strip-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 calc(var(--mg-gutter) * -1);
+    padding: 4px var(--mg-gutter) 8px;
+  }
+
+  .mg-strip-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mg-strip-card {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+/* ───── 매거진 — 큰 카드 1 + 작은 카드 ───── */
+.mg-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px 32px;
+}
+
+.mg-feature > :first-child {
+  grid-row: span 2;
+}
+
+.mg-feature > :first-child .mg-media {
+  aspect-ratio: 4 / 3;
+}
+
+.mg-feature > :first-child .mg-card-title {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.mg-feature > :not(:first-child) {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mg-feature > :not(:first-child) .mg-card-body {
+  padding-top: 0;
+}
+
+/* 한 편뿐이면 사진 왼쪽·글 오른쪽의 가로 큰 카드로 */
+.mg-feature > :only-child {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.mg-feature > :only-child .mg-card-body {
+  padding-top: 0;
+}
+
+.mg-feature > :only-child .mg-card-title {
+  font-size: 28px;
+}
+
+@media (max-width: 767px) {
+  .mg-feature,
+  .mg-feature > :only-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .mg-feature > :first-child {
+    grid-row: auto;
+  }
+
+  .mg-feature > :not(:first-child) {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .mg-feature > :first-child .mg-card-title,
+  .mg-feature > :only-child .mg-card-title {
+    font-size: 20px;
+  }
+}
+
+/* ───── 화면 폭 색 띠 섹션(포토로그) ───── */
+.mg-bleed {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 56px calc(50vw - 50%) 64px;
+  background: var(--mg-tint, var(--mg-warm));
+}
+
+.mg-bleed .mg-section-head {
+  border-bottom-color: color-mix(in srgb, var(--mg-tint-ink, var(--mg-ink)) 18%, transparent);
+}
+
+.mg-bleed .mg-section-title .mg-emoji {
+  background: var(--mg-surface);
+}
+
+.mg-bleed .mg-section-title > span:last-child {
+  background: none;
+}
+
+/* ───── 바닥글 ───── */
+.mg-footer-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 64px 0 40px;
+  border-bottom: 1px solid color-mix(in srgb, var(--mg-ink) 10%, transparent);
+}
+
+.mg-footer-big {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  color: var(--mg-ink);
+  white-space: pre-line;
+}
+
+.mg-footer-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.mg-footer-top {
+  padding-top: 40px;
+}
+
+/* ───── 머리글 로고 — 관리자 설정 로고가 있을 때 ───── */
+.mg-brand-logo {
+  height: 34px;
+  max-width: 200px;
+}
+
+/* ───── 움직임 ─────
+ * 줄이기 설정(prefers-reduced-motion)을 켠 사람에게는 아무것도 움직이지 않는다. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mg-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* 첫 화면 — 커버와 새 글 줄이 차례로 떠오른다 */
+  .mg-home > .mg-cover2,
+  .mg-home > .mg-strip,
+  .mg-page-head,
+  .mg-article-head {
+    animation: mg-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .mg-home > .mg-strip {
+    animation-delay: 0.12s;
+  }
+
+  .mg-strip-card {
+    animation: mg-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .mg-strip-card:nth-child(2) { animation-delay: 0.18s; }
+  .mg-strip-card:nth-child(3) { animation-delay: 0.24s; }
+  .mg-strip-card:nth-child(4) { animation-delay: 0.30s; }
+  .mg-strip-card:nth-child(5) { animation-delay: 0.36s; }
+
+  /* 스크롤하면 카드·줄이 살짝 떠오르며 나타난다 — 지원하는 브라우저에서만(나머지는 그냥 보인다) */
+  @supports (animation-timeline: view()) {
+    .mg-section .mg-section-head,
+    .mg-card,
+    .mg-photo,
+    .mg-row,
+    .mg-topic,
+    .mg-postrow,
+    .mg-rank-item,
+    .mg-footer-hero {
+      animation: mg-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  /* 카드 사진이 살짝 들린다 */
+  .mg-card .mg-media {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
+  }
+
+  .mg-card:hover .mg-media {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(17, 15, 14, 0.12);
+  }
+
+  /* «전체 보기» 밑줄이 왼쪽부터 그어진다 */
+  .mg-more span {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition: background-size 0.25s ease;
+  }
+
+  .mg-more:hover span {
+    background-size: 100% 1px;
+  }
+
+  .mg-more i {
+    transition: transform 0.2s ease;
+  }
+
+  .mg-more:hover i {
+    transform: translateX(3px);
+  }
+
+  .mg-chip {
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .mg-chip:hover {
+    transform: translateY(-2px);
+  }
+}

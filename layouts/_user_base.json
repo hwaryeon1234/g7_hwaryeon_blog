@@ -1609,6 +1609,54 @@
                             },
                             "children": [
                                 {
+                                    "comment": "마무리 인사 — 바닥글 맨 위의 큰 문장과 소개로 가는 단추",
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-footer-hero"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "P",
+                                            "props": {
+                                                "className": "mg-footer-big"
+                                            },
+                                            "text": "$t:magazine.footer_big"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/page/about",
+                                                "className": "mg-btn mg-btn-primary"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "$t:magazine.footer_about_cta"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "arrow-right",
+                                                        "size": "sm"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
                                     "type": "basic",
                                     "name": "Div",
                                     "props": {
@@ -1620,8 +1668,20 @@
                                             "name": "Div",
                                             "children": [
                                                 {
+                                                    "comment": "관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준)",
+                                                    "type": "basic",
+                                                    "name": "Img",
+                                                    "if": "{{_global.settings?.general?.site_logo_url}}",
+                                                    "props": {
+                                                        "src": "{{_global.settings?.general?.site_logo_url}}",
+                                                        "alt": "{{_global.settings?.general?.site_name ?? ''}}",
+                                                        "className": "mg-footer-logo"
+                                                    }
+                                                },
+                                                {
                                                     "type": "basic",
                                                     "name": "Div",
+                                                    "if": "{{!_global.settings?.general?.site_logo_url}}",
                                                     "props": {
                                                         "className": "mg-footer-brand"
                                                     },
@@ -1634,19 +1694,10 @@
                                                         "className": "mg-footer-desc"
                                                     },
                                                     "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "P",
-                                                    "props": {
-                                                        "className": "mg-footer-hello"
-                                                    },
-                                                    "text": "$t:magazine.footer_hello"
                                                 }
                                             ]
                                         },
                                         {
-                                            "comment": "주제 — 앞 6개",
                                             "type": "basic",
                                             "name": "Div",
                                             "if": "{{(boards?.data ?? []).length > 0}}",

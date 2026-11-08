@@ -57,5 +57,7 @@
   "unclassified": "未分類",
   "view_all": "すべて見る",
   "views": "閲覧 {{count}}",
-  "write": "書く"
+  "write": "書く",
+  "footer_big": "今日もお立ち寄りいただき\nありがとうございます 🌿",
+  "footer_about_cta": "ファリョンについて"
 }

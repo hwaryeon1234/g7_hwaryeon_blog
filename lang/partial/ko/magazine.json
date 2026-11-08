@@ -57,5 +57,7 @@
   "register_title": "처음 오셨군요, 환영해요",
   "register_desc": "가입하면 댓글을 남기고 마음에 드는 글을 모아 둘 수 있어요.",
   "no_comments": "아직 댓글이 없어요. 첫 마음을 남겨 주세요.",
-  "cover_story": "✨ 커버스토리"
+  "cover_story": "✨ 커버스토리",
+  "footer_big": "오늘도 들러 주셔서 고마워요.\n또 놀러 오세요 🌿",
+  "footer_about_cta": "화련 더 알아보기"
 }
