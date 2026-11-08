@@ -3619,3 +3619,177 @@ span.mg-empty-emoji {
     transform: translateY(-2px);
   }
 }
+
+/* ═════════════════════════ 단색 정리 (1.6.0) ═════════════════════════
+ * 파스텔을 걷어낸다. 바탕은 흰색·옅은 회색, 글자는 먹색, 강조는 테라코타 한 색뿐.
+ * 주제별 색(mg-tint-*)과 따뜻한 살구색 면(--mg-warm)·연한 포인트(--mg-accent-soft)를 모두 무채색으로 되돌린다.
+ * 레이아웃의 mg-tint-* 클래스는 남아 있지만 이제 모든 주제가 같은 값을 받는다(나중에 다시 색을 줄 자리). */
+
+:root {
+  --mg-paper: #ffffff;
+  --mg-surface: #ffffff;
+  --mg-sunken: #f4f4f3;
+  --mg-warm: #f4f4f3;
+  --mg-accent-soft: #f4f4f3;
+  --mg-noimg-1: #ececea;
+  --mg-noimg-2: #e2e2df;
+  --mg-line: #e4e4e1;
+  --mg-card-line: #dcdcd8;
+}
+
+.dark {
+  --mg-paper: #121212;
+  --mg-surface: #1a1a1a;
+  --mg-sunken: #222222;
+  --mg-warm: #222222;
+  --mg-accent-soft: #2a2a2a;
+  --mg-noimg-1: #232323;
+  --mg-noimg-2: #2b2b2b;
+  --mg-line: #2e2e2e;
+  --mg-card-line: #3a3a3a;
+}
+
+.mg-tint-magazine,
+.mg-tint-tech,
+.mg-tint-daily,
+.mg-tint-photo,
+.mg-tint-free,
+.mg-tint-notice,
+.dark .mg-tint-magazine,
+.dark .mg-tint-tech,
+.dark .mg-tint-daily,
+.dark .mg-tint-photo,
+.dark .mg-tint-free,
+.dark .mg-tint-notice {
+  --mg-tint: var(--mg-sunken);
+  --mg-tint-ink: var(--mg-ink);
+}
+
+/* 분류 알약 — 회색 바탕 먹색 글자 */
+.mg-kicker {
+  background: var(--mg-sunken);
+  color: var(--mg-ink-2);
+}
+
+/* 형광펜 밑줄 없앰 */
+.mg-section-title > span:last-child,
+.mg-page-title > span:last-child {
+  background: none;
+  padding: 0;
+}
+
+/* 섹션 이모지 동그라미 — 테두리만 */
+.mg-section-title .mg-emoji,
+.mg-band-icon,
+.mg-topic-icon {
+  background: var(--mg-surface);
+  border: 1px solid var(--mg-card-line);
+  box-shadow: none;
+}
+
+/* 포토로그 — 색 띠 없이 일반 섹션처럼 */
+.mg-bleed {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  background: none;
+}
+
+.mg-bleed .mg-section-head {
+  border-bottom-color: var(--mg-line);
+}
+
+/* 주제 카드 — 흰 카드 + 테두리 */
+.mg-topic,
+.mg-topics > :nth-child(3n + 1) .mg-topic,
+.mg-topics > .mg-topic:nth-child(3n + 1) {
+  border: 1px solid var(--mg-card-line);
+  background: var(--mg-surface);
+}
+
+.mg-topic:hover {
+  border-color: var(--mg-ink);
+  background: var(--mg-surface);
+}
+
+.mg-topic:hover .mg-topic-name {
+  color: var(--mg-ink);
+}
+
+.mg-topic-count {
+  background: var(--mg-sunken);
+  color: var(--mg-ink-2);
+}
+
+/* 주제 칩 — 테두리 칩 */
+.mg-chip-tint {
+  border-color: var(--mg-card-line);
+  background: transparent;
+  color: var(--mg-ink-2) !important;
+}
+
+.mg-chip-tint:hover {
+  border-color: var(--mg-ink);
+}
+
+/* 게시판 머리 띠 — 옅은 회색 면 */
+.mg-band {
+  background: var(--mg-sunken);
+}
+
+/* 사진 없는 표지 — 회색 면, 먹색 글자 */
+.mg-noimg {
+  background: var(--mg-noimg-1);
+}
+
+.mg-noimg-title {
+  color: var(--mg-ink);
+}
+
+.mg-cover2.is-text {
+  background: var(--mg-ink);
+  color: var(--mg-paper) !important;
+}
+
+.mg-cover2.is-text .mg-cover2-title {
+  color: var(--mg-paper);
+}
+
+.mg-cover2.is-text .mg-cover2-go {
+  background: var(--mg-paper);
+  color: var(--mg-ink);
+}
+
+.mg-cover2 .mg-kicker {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1816;
+}
+
+/* 새 글 카드 — 테두리 강조도 먹색 */
+.mg-strip-card:hover {
+  border-color: var(--mg-ink);
+}
+
+/* 인사·요약 상자, 표 머리, 빈 화면, 댓글 안내 — 옅은 회색 */
+.mg-empty,
+.mg-comments-empty,
+.mg-auth-head,
+.mg-emoji-circle {
+  background: var(--mg-sunken);
+}
+
+.mg-comments-count {
+  background: var(--mg-sunken);
+  color: var(--mg-ink-2);
+}
+
+/* 바닥글 — 흰 바탕에 위쪽 선 */
+.mg-footer {
+  border-top: 1px solid var(--mg-line);
+  background: var(--mg-paper);
+}
+
+/* 머리글 반투명 바탕도 흰색 기준 */
+.mg-header {
+  background: color-mix(in srgb, var(--mg-paper) 94%, transparent);
+}
