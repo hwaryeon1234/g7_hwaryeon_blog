@@ -3811,3 +3811,47 @@ span.mg-empty-emoji {
 .mg-gallery {
   margin-top: 20px;
 }
+
+/* ───── 화면 전체를 감싸는 회색 바탕 (1.6.2) ─────
+ * 마이페이지·사용자 프로필 등 물려받은 화면은 본문을 min-h-screen bg-gray-50 (어두운 모드 bg-gray-900) 로 감싼다.
+ * 블로그 바탕과 색이 달라 본문 폭만큼 다른 색 상자가 떠 보였다 — 바탕을 비워 블로그 바탕이 그대로 보이게 한다. */
+.mg-root .min-h-screen.bg-gray-50,
+.dark .mg-root .min-h-screen.dark\:bg-gray-900 {
+  background-color: transparent !important;
+}
+
+/* ───── CKEditor 어두운 모드 색 (1.6.2) ─────
+ * 플러그인이 어두운 모드에서 남색 계열(slate) 도구 막대·편집 칸을 끼워 넣어 블로그 먹색과 어긋났다.
+ * CKEditor 색 변수와 겹치는 바탕만 블로그 토큰으로 맞춘다. */
+.dark .mg-root .ck.ck-editor {
+  --ck-color-base-background: var(--mg-surface);
+  --ck-color-base-foreground: var(--mg-sunken);
+  --ck-color-base-border: var(--mg-card-line);
+  --ck-color-toolbar-background: var(--mg-sunken);
+  --ck-color-toolbar-border: var(--mg-card-line);
+  --ck-color-text: var(--mg-ink);
+  --ck-color-panel-background: var(--mg-surface);
+  --ck-color-panel-border: var(--mg-card-line);
+  --ck-color-dropdown-panel-background: var(--mg-surface);
+  --ck-color-dropdown-panel-border: var(--mg-card-line);
+  --ck-color-button-default-hover-background: var(--mg-line);
+  --ck-color-button-on-background: var(--mg-line);
+  --ck-color-button-on-hover-background: var(--mg-card-line);
+  --ck-color-input-background: var(--mg-surface);
+  --ck-color-input-border: var(--mg-card-line);
+  --ck-color-list-background: var(--mg-surface);
+  --ck-color-list-button-hover-background: var(--mg-sunken);
+}
+
+.dark .mg-root .ck.ck-toolbar {
+  background: var(--mg-sunken) !important;
+  border-color: var(--mg-card-line) !important;
+}
+
+.dark .mg-root .ck.ck-editor__editable,
+.dark .mg-root .ck.ck-editor__editable.ck-blurred,
+.dark .mg-root .ck.ck-editor__editable.ck-focused {
+  background: var(--mg-surface) !important;
+  color: var(--mg-ink) !important;
+  border-color: var(--mg-card-line) !important;
+}
