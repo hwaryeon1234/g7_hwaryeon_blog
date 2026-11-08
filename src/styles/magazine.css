@@ -3793,3 +3793,21 @@ span.mg-empty-emoji {
 .mg-header {
   background: color-mix(in srgb, var(--mg-paper) 94%, transparent);
 }
+
+/* ───── 겹치는 가로줄 정리 (1.6.1) ─────
+ * 분류·기간 단추 줄의 위·아래 선과 바로 밑 목록의 맨 위 선이 짧은 간격으로 세 번 그어졌다.
+ * 단추 줄은 위 선 하나만 두고, 목록의 맨 위 선은 없앤다(줄 사이 구분선은 그대로). */
+.mg-filter {
+  border-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.mg-rank,
+.mg-postlist {
+  border-top: 0;
+}
+
+.mg-grid,
+.mg-gallery {
+  margin-top: 20px;
+}
