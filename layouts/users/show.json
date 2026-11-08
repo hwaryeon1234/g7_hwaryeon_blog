@@ -117,7 +117,7 @@
                                         "type": "basic",
                                         "name": "Div",
                                         "props": {
-                                            "className": "animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 dark:border-blue-400"
+                                            "className": "animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white"
                                         }
                                     }
                                 ]
@@ -128,7 +128,7 @@
                                 "name": "Div",
                                 "if": "{{profile.data}}",
                                 "props": {
-                                    "className": "space-y-6"
+                                    "className": "mg-me"
                                 },
                                 "children": [
                                     {
@@ -173,265 +173,225 @@
                                         ]
                                     },
                                     {
-                                        "comment": "프로필 카드",
+                                        "comment": "명함 — 큰 사진 + 이름 + 가입일 + 소개. 상자 없이",
                                         "type": "basic",
                                         "name": "Div",
-                                        "responsive": {
-                                            "portable": {
-                                                "props": {
-                                                    "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4"
-                                                }
-                                            }
-                                        },
                                         "props": {
-                                            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6"
+                                            "className": "mg-me-hero mg-me-hero-public"
                                         },
                                         "children": [
                                             {
-                                                "type": "basic",
-                                                "name": "Div",
+                                                "type": "composite",
+                                                "name": "Avatar",
                                                 "responsive": {
                                                     "portable": {
                                                         "props": {
-                                                            "className": "flex flex-col items-center gap-4"
+                                                            "size": "lg"
                                                         }
                                                     }
                                                 },
                                                 "props": {
-                                                    "className": "flex gap-6 items-start"
+                                                    "author": "{{profile.data}}",
+                                                    "size": "xl"
+                                                }
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{profile.data?.status !== 'withdrawn'}}",
+                                                "props": {
+                                                    "className": "mg-me-id"
                                                 },
                                                 "children": [
                                                     {
-                                                        "comment": "아바타 (author 객체로 탈퇴 사용자 자동 처리)",
-                                                        "type": "composite",
-                                                        "name": "Avatar",
-                                                        "responsive": {
-                                                            "portable": {
-                                                                "props": {
-                                                                    "size": "lg"
-                                                                }
-                                                            }
-                                                        },
+                                                        "type": "basic",
+                                                        "name": "H2",
                                                         "props": {
-                                                            "author": "{{profile.data}}",
-                                                            "size": "xl"
-                                                        }
+                                                            "className": "mg-me-name"
+                                                        },
+                                                        "text": "{{profile.data?.name ?? '-'}}"
                                                     },
                                                     {
-                                                        "comment": "기본 정보 (일반 사용자)",
                                                         "type": "basic",
-                                                        "name": "Div",
-                                                        "if": "{{profile.data?.status !== 'withdrawn'}}",
-                                                        "responsive": {
-                                                            "portable": {
-                                                                "props": {
-                                                                    "className": "w-full min-w-0 space-y-3 text-center"
-                                                                }
-                                                            }
-                                                        },
+                                                        "name": "P",
                                                         "props": {
-                                                            "className": "flex-1 min-w-0 space-y-3"
+                                                            "className": "mg-me-meta"
                                                         },
                                                         "children": [
                                                             {
-                                                                "comment": "이름 (배지 제거). 칸이 줄어들 수 있고(min-w-0) 이름·소개는 줄을 바꿔 모두 보인다 — 공백 없는 긴 이름이 카드를 넘쳤다(#143).",
                                                                 "type": "basic",
-                                                                "name": "H2",
-                                                                "responsive": {
-                                                                    "portable": {
-                                                                        "props": {
-                                                                            "className": "text-xl font-bold text-gray-900 dark:text-white break-words"
-                                                                        }
-                                                                    }
-                                                                },
-                                                                "props": {
-                                                                    "className": "text-2xl font-bold text-gray-900 dark:text-white break-words"
-                                                                },
-                                                                "text": "{{profile.data?.name ?? '-'}}"
+                                                                "name": "Span",
+                                                                "text": "$t:user.profile.joined_at"
                                                             },
                                                             {
-                                                                "comment": "가입일",
                                                                 "type": "basic",
-                                                                "name": "Div",
-                                                                "responsive": {
-                                                                    "portable": {
-                                                                        "props": {
-                                                                            "className": "flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400"
-                                                                        }
-                                                                    }
-                                                                },
+                                                                "name": "Span",
                                                                 "props": {
-                                                                    "className": "flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
+                                                                    "className": "mg-me-meta-val"
                                                                 },
-                                                                "children": [
-                                                                    {
-                                                                        "type": "basic",
-                                                                        "name": "Icon",
-                                                                        "props": {
-                                                                            "name": "calendar",
-                                                                            "size": "sm"
-                                                                        }
-                                                                    },
-                                                                    {
-                                                                        "type": "basic",
-                                                                        "name": "Span",
-                                                                        "text": "$t:user.profile.joined_at"
-                                                                    },
-                                                                    {
-                                                                        "type": "basic",
-                                                                        "name": "Span",
-                                                                        "props": {
-                                                                            "className": "font-medium text-gray-700 dark:text-gray-300"
-                                                                        },
-                                                                        "text": "{{profile.data?.created_at ?? '-'}}"
-                                                                    }
-                                                                ]
-                                                            },
-                                                            {
-                                                                "comment": "자기소개",
-                                                                "type": "basic",
-                                                                "name": "P",
-                                                                "if": "{{profile.data?.bio}}",
-                                                                "props": {
-                                                                    "className": "text-gray-600 dark:text-gray-300 whitespace-pre-wrap break-words mt-4"
-                                                                },
-                                                                "text": "{{profile.data?.bio}}"
+                                                                "text": "{{(profile.data?.created_at ?? '-').slice(0, 10)}}"
                                                             }
                                                         ]
                                                     },
                                                     {
-                                                        "comment": "기본 정보 (탈퇴한 사용자)",
                                                         "type": "basic",
-                                                        "name": "Div",
-                                                        "if": "{{profile.data?.status === 'withdrawn'}}",
-                                                        "responsive": {
-                                                            "portable": {
-                                                                "props": {
-                                                                    "className": "w-full space-y-3 text-center"
-                                                                }
-                                                            }
-                                                        },
+                                                        "name": "P",
+                                                        "if": "{{profile.data?.bio}}",
                                                         "props": {
-                                                            "className": "flex-1 space-y-3"
+                                                            "className": "mg-me-bio"
                                                         },
-                                                        "children": [
-                                                            {
-                                                                "comment": "탈퇴한 사용자 텍스트",
-                                                                "type": "basic",
-                                                                "name": "H2",
-                                                                "responsive": {
-                                                                    "portable": {
-                                                                        "props": {
-                                                                            "className": "text-xl font-bold text-gray-500 dark:text-gray-500 line-through"
-                                                                        }
-                                                                    }
-                                                                },
-                                                                "props": {
-                                                                    "className": "text-2xl font-bold text-gray-500 dark:text-gray-500 line-through"
-                                                                },
-                                                                "text": "$t:userinfo.withdrawn_user"
-                                                            }
-                                                        ]
+                                                        "text": "{{profile.data?.bio}}"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{profile.data?.status === 'withdrawn'}}",
+                                                "props": {
+                                                    "className": "mg-me-id"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H2",
+                                                        "props": {
+                                                            "className": "mg-me-name is-gone"
+                                                        },
+                                                        "text": "$t:userinfo.withdrawn_user"
                                                     }
                                                 ]
                                             }
                                         ]
                                     },
                                     {
-                                        "comment": "활동 통계 카드 — 게시글·댓글 수는 게시판 모듈 통계라 게시판이 꺼져 있으면 숨긴다(회원 프로필 자체는 코어 화면이라 남는다)",
+                                        "comment": "활동 숫자 — 게시판 모듈이 꺼져 있으면 숨긴다",
                                         "id": "user_profile_post_stats",
                                         "type": "basic",
                                         "name": "Div",
                                         "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
-                                        "responsive": {
-                                            "portable": {
-                                                "props": {
-                                                    "className": "grid grid-cols-2 gap-3"
-                                                }
-                                            }
-                                        },
                                         "props": {
-                                            "className": "grid grid-cols-2 gap-4"
+                                            "className": "mg-stats mg-stats-2"
                                         },
                                         "children": [
                                             {
-                                                "comment": "게시글 수",
                                                 "type": "basic",
                                                 "name": "Div",
                                                 "props": {
-                                                    "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 text-center"
+                                                    "className": "mg-stat"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
-                                                        "name": "Div",
+                                                        "name": "Span",
                                                         "props": {
-                                                            "className": "text-3xl font-bold text-blue-600 dark:text-blue-400"
+                                                            "className": "mg-stat-num"
                                                         },
                                                         "text": "{{postStats.data?.posts_count ?? 0 | number}}"
                                                     },
                                                     {
                                                         "type": "basic",
-                                                        "name": "Div",
+                                                        "name": "Span",
                                                         "props": {
-                                                            "className": "text-sm text-gray-500 dark:text-gray-400 mt-1"
+                                                            "className": "mg-stat-label"
                                                         },
-                                                        "text": "$t:user.profile.posts_count"
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "aria-hidden": "true"
+                                                                },
+                                                                "text": "📝"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:user.profile.posts_count"
+                                                            }
+                                                        ]
                                                     }
                                                 ]
                                             },
                                             {
-                                                "comment": "댓글 수",
                                                 "type": "basic",
                                                 "name": "Div",
                                                 "props": {
-                                                    "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 text-center"
+                                                    "className": "mg-stat"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
-                                                        "name": "Div",
+                                                        "name": "Span",
                                                         "props": {
-                                                            "className": "text-3xl font-bold text-gray-900 dark:text-white"
+                                                            "className": "mg-stat-num"
                                                         },
                                                         "text": "{{postStats.data?.comments_count ?? 0 | number}}"
                                                     },
                                                     {
                                                         "type": "basic",
-                                                        "name": "Div",
+                                                        "name": "Span",
                                                         "props": {
-                                                            "className": "text-sm text-gray-500 dark:text-gray-400 mt-1"
+                                                            "className": "mg-stat-label"
                                                         },
-                                                        "text": "$t:user.profile.comments_count"
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "aria-hidden": "true"
+                                                                },
+                                                                "text": "💬"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:user.profile.comments_count"
+                                                            }
+                                                        ]
                                                     }
                                                 ]
                                             }
                                         ]
                                     },
                                     {
-                                        "comment": "최근 게시글 섹션 (게시판 모듈이 꺼져 있으면 숨김)",
+                                        "comment": "최근 글 — 게시판 목록과 같은 가는 선 목록",
                                         "id": "user_profile_recent_posts",
                                         "type": "basic",
                                         "name": "Div",
-                                        "if": "{{recentPosts.data?.data?.length > 0 && (_global.activeModules?.includes('sirsoft-board') ?? true)}}",
+                                        "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
                                         "props": {
-                                            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700"
+                                            "className": "mg-sec"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
                                                 "name": "Div",
                                                 "props": {
-                                                    "className": "px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between"
+                                                    "className": "mg-sec-head"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
                                                         "name": "H3",
                                                         "props": {
-                                                            "className": "text-lg font-semibold text-gray-900 dark:text-white"
+                                                            "className": "mg-sec-title"
                                                         },
-                                                        "text": "$t:user.profile.recent_posts"
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "aria-hidden": "true"
+                                                                },
+                                                                "text": "🗂️"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:user.profile.recent_posts"
+                                                            }
+                                                        ]
                                                     },
                                                     {
                                                         "type": "basic",
@@ -444,7 +404,7 @@
                                                         ],
                                                         "props": {
                                                             "href": "/users/{{route.userId}}/posts",
-                                                            "className": "inline-flex items-center justify-center text-sm text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                                                            "className": "mg-more"
                                                         },
                                                         "children": [
                                                             {
@@ -459,8 +419,9 @@
                                             {
                                                 "type": "basic",
                                                 "name": "Div",
+                                                "if": "{{recentPosts.data?.data?.length > 0}}",
                                                 "props": {
-                                                    "className": "divide-y divide-gray-200 dark:divide-gray-700"
+                                                    "className": "mg-lines"
                                                 },
                                                 "children": [
                                                     {
@@ -478,106 +439,77 @@
                                                         ],
                                                         "props": {
                                                             "href": "/board/{{post.board_slug}}/{{post.id}}",
-                                                            "className": "block w-full text-left px-6 py-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+                                                            "className": "mg-line {{post.status === 'blinded' ? 'is-dim' : ''}}"
                                                         },
                                                         "children": [
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Div",
                                                                 "props": {
-                                                                    "className": "flex items-center justify-between gap-4"
+                                                                    "className": "mg-line-top"
                                                                 },
                                                                 "children": [
                                                                     {
-                                                                        "comment": "제목 영역",
                                                                         "type": "basic",
                                                                         "name": "Div",
                                                                         "props": {
-                                                                            "className": "flex-1 min-w-0 flex items-center gap-2 overflow-hidden"
+                                                                            "className": "mg-line-head"
                                                                         },
                                                                         "children": [
                                                                             {
-                                                                                "comment": "게시판명 배지",
                                                                                 "type": "basic",
                                                                                 "name": "Span",
                                                                                 "props": {
-                                                                                    "className": "flex-shrink-0 text-xs px-1.5 py-0.5 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded whitespace-nowrap truncate max-w-32"
+                                                                                    "className": "mg-tag mg-tag-muted"
                                                                                 },
                                                                                 "text": "{{post.board_name}}"
                                                                             },
                                                                             {
-                                                                                "comment": "카테고리 배지",
                                                                                 "type": "basic",
                                                                                 "name": "Span",
                                                                                 "if": "{{post.category}}",
                                                                                 "props": {
-                                                                                    "className": "flex-shrink-0 truncate max-w-32 text-xs px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded whitespace-nowrap"
+                                                                                    "className": "mg-line-cat"
                                                                                 },
                                                                                 "text": "{{post.category}}"
                                                                             },
                                                                             {
-                                                                                "comment": "비밀글 아이콘",
                                                                                 "type": "basic",
-                                                                                "name": "Icon",
+                                                                                "name": "Span",
                                                                                 "if": "{{post.is_secret}}",
                                                                                 "props": {
-                                                                                    "name": "lock",
-                                                                                    "size": "xs",
-                                                                                    "className": "flex-shrink-0 text-yellow-700 dark:text-yellow-400"
-                                                                                }
-                                                                            },
-                                                                            {
-                                                                                "comment": "블라인드 아이콘",
-                                                                                "type": "basic",
-                                                                                "name": "Icon",
-                                                                                "if": "{{post.status === 'blinded'}}",
-                                                                                "props": {
-                                                                                    "name": "eye-slash",
-                                                                                    "size": "xs",
-                                                                                    "className": "flex-shrink-0 text-orange-600 dark:text-orange-400"
-                                                                                }
-                                                                            },
-                                                                            {
-                                                                                "comment": "제목 + 댓글수 컨테이너",
-                                                                                "type": "basic",
-                                                                                "name": "Div",
-                                                                                "props": {
-                                                                                    "className": "flex-1 min-w-0 flex items-center gap-1"
+                                                                                    "aria-hidden": "true"
                                                                                 },
-                                                                                "children": [
-                                                                                    {
-                                                                                        "comment": "제목",
-                                                                                        "type": "basic",
-                                                                                        "name": "Span",
-                                                                                        "props": {
-                                                                                            "className": "truncate text-sm font-medium text-gray-900 dark:text-white"
-                                                                                        },
-                                                                                        "text": "{{post.title}}"
-                                                                                    },
-                                                                                    {
-                                                                                        "comment": "확장 자리 — 확장이 글마다 배지를 붙인다(#149). 조각은 extensionPointProps.postId 등으로 이 행의 글을 읽는다",
-                                                                                        "type": "extension_point",
-                                                                                        "name": "board_post_row_badges",
-                                                                                        "props": {
-                                                                                            "className": "contents",
-                                                                                            "data-extension-point": "board_post_row_badges",
-                                                                                            "post": "{{post}}",
-                                                                                            "postId": "{{post.id}}",
-                                                                                            "boardSlug": "{{post.board_slug}}",
-                                                                                            "context": "user_profile_recent"
-                                                                                        }
-                                                                                    },
-                                                                                    {
-                                                                                        "comment": "댓글 수",
-                                                                                        "type": "basic",
-                                                                                        "name": "Span",
-                                                                                        "if": "{{post.comment_count > 0}}",
-                                                                                        "props": {
-                                                                                            "className": "flex-shrink-0 text-xs text-blue-600 dark:text-blue-400 font-medium"
-                                                                                        },
-                                                                                        "text": "[{{post.comment_count}}]"
-                                                                                    }
-                                                                                ]
+                                                                                "text": "🔒"
+                                                                            },
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Span",
+                                                                                "props": {
+                                                                                    "className": "mg-line-title"
+                                                                                },
+                                                                                "text": "{{post.title}}"
+                                                                            },
+                                                                            {
+                                                                                "type": "extension_point",
+                                                                                "name": "board_post_row_badges",
+                                                                                "props": {
+                                                                                    "className": "contents",
+                                                                                    "data-extension-point": "board_post_row_badges",
+                                                                                    "post": "{{post}}",
+                                                                                    "postId": "{{post.id}}",
+                                                                                    "boardSlug": "{{post.board_slug}}",
+                                                                                    "context": "user_profile_recent"
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Span",
+                                                                                "if": "{{post.comment_count > 0}}",
+                                                                                "props": {
+                                                                                    "className": "mg-line-count"
+                                                                                },
+                                                                                "text": "{{post.comment_count}}"
                                                                             }
                                                                         ]
                                                                     },
@@ -585,7 +517,7 @@
                                                                         "type": "basic",
                                                                         "name": "Span",
                                                                         "props": {
-                                                                            "className": "text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 hidden md:inline",
+                                                                            "className": "mg-line-date",
                                                                             "title": "{{post.created_at ?? ''}}"
                                                                         },
                                                                         "text": "{{post.created_at_formatted ?? ''}}"
@@ -595,78 +527,30 @@
                                                         ]
                                                     }
                                                 ]
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "comment": "최근 게시글 없음 상태 (게시판 모듈이 꺼져 있으면 숨김 — 「글이 없다」가 아니라 기능이 없는 것이다)",
-                                        "id": "user_profile_recent_posts_empty",
-                                        "type": "basic",
-                                        "name": "Div",
-                                        "if": "{{!recentPosts.data?.data?.length && (_global.activeModules?.includes('sirsoft-board') ?? true)}}",
-                                        "props": {
-                                            "className": "bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700"
-                                        },
-                                        "children": [
-                                            {
-                                                "type": "basic",
-                                                "name": "Div",
-                                                "props": {
-                                                    "className": "px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between"
-                                                },
-                                                "children": [
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "H3",
-                                                        "props": {
-                                                            "className": "text-lg font-semibold text-gray-900 dark:text-white"
-                                                        },
-                                                        "text": "$t:user.profile.recent_posts"
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "A",
-                                                        "actions": [
-                                                            {
-                                                                "type": "click",
-                                                                "handler": "navigate"
-                                                            }
-                                                        ],
-                                                        "props": {
-                                                            "href": "/users/{{route.userId}}/posts",
-                                                            "className": "inline-flex items-center justify-center text-sm text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                                                        },
-                                                        "children": [
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "text": "$t:user.profile.view_all"
-                                                            }
-                                                        ]
-                                                    }
-                                                ]
                                             },
                                             {
+                                                "id": "user_profile_recent_posts_empty",
                                                 "type": "basic",
                                                 "name": "Div",
+                                                "if": "{{!recentPosts.data?.data?.length}}",
                                                 "props": {
-                                                    "className": "text-center py-12"
+                                                    "className": "mg-empty mg-empty-sm"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
-                                                        "name": "Icon",
+                                                        "name": "Span",
                                                         "props": {
-                                                            "name": "file-circle-xmark",
-                                                            "size": "2xl",
-                                                            "className": "text-gray-500 dark:text-gray-500 mb-4"
-                                                        }
+                                                            "className": "mg-empty-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "📭"
                                                     },
                                                     {
                                                         "type": "basic",
                                                         "name": "P",
                                                         "props": {
-                                                            "className": "text-gray-500 dark:text-gray-400"
+                                                            "className": "mg-empty-desc"
                                                         },
                                                         "text": "$t:user.profile.no_posts"
                                                     }

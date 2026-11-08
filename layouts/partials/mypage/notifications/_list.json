@@ -10,37 +10,20 @@
         "enabled": true,
         "data_sources": "userNotifications"
     },
-    "responsive": {
-        "portable": {
-            "props": {
-                "className": "mt-4"
-            }
-        }
-    },
     "props": {
-        "className": "mt-6"
+        "className": "mg-noti"
     },
     "children": [
         {
             "type": "basic",
             "name": "Div",
-            "props": {
-                "className": "bg-white dark:bg-gray-800 rounded-lg overflow-hidden"
-            },
             "children": [
                 {
                     "comment": "알림 헤더 바 - 반응형",
                     "type": "basic",
                     "name": "Div",
-                    "responsive": {
-                        "portable": {
-                            "props": {
-                                "className": "flex flex-col gap-2 p-3 border-b border-gray-200 dark:border-gray-700"
-                            }
-                        }
-                    },
                     "props": {
-                        "className": "flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700"
+                        "className": "mg-noti-bar"
                     },
                     "children": [
                         {
@@ -48,14 +31,14 @@
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "flex items-center gap-4"
+                                "className": "mg-noti-bar-left"
                             },
                             "children": [
                                 {
                                     "type": "basic",
                                     "name": "Span",
                                     "props": {
-                                        "className": "text-sm text-red-600 dark:text-red-400 font-medium"
+                                        "className": "mg-noti-count"
                                     },
                                     "text": "$t:mypage.notifications.unread_count|count={{notification_unread_count.data?.unread_count ?? 0}}"
                                 },
@@ -64,7 +47,7 @@
                                     "type": "basic",
                                     "name": "Label",
                                     "props": {
-                                        "className": "flex items-center gap-1.5 cursor-pointer select-none"
+                                        "className": "mg-check"
                                     },
                                     "children": [
                                         {
@@ -96,15 +79,12 @@
                                             "props": {
                                                 "type": "checkbox",
                                                 "checked": "{{_local.userNotificationsUnreadOnly ?? false}}",
-                                                "className": "w-3.5 h-3.5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                                "className": "mg-check-box"
                                             }
                                         },
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "props": {
-                                                "className": "text-xs text-gray-600 dark:text-gray-400"
-                                            },
                                             "text": "$t:mypage.notifications.unread_only"
                                         }
                                     ]
@@ -115,15 +95,8 @@
                             "comment": "액션 버튼 그룹",
                             "type": "basic",
                             "name": "Div",
-                            "responsive": {
-                                "portable": {
-                                    "props": {
-                                        "className": "flex items-center justify-end gap-3"
-                                    }
-                                }
-                            },
                             "props": {
-                                "className": "flex items-center gap-3"
+                                "className": "mg-noti-bar-right"
                             },
                             "children": [
                                 {
@@ -171,7 +144,7 @@
                                         }
                                     ],
                                     "props": {
-                                        "className": "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+                                        "className": "mg-plain-btn",
                                         "type": "button",
                                         "disabled": "{{userNotifications?.data?.abilities?.can_update !== true}}",
                                         "title": "{{userNotifications?.data?.abilities?.can_update === true ? '' : '$t:mypage.notifications.no_permission'}}"
@@ -190,7 +163,7 @@
                                         }
                                     ],
                                     "props": {
-                                        "className": "text-sm text-red-600 dark:text-red-400 hover:text-red-600 dark:hover:text-red-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+                                        "className": "mg-plain-btn mg-plain-btn-quiet",
                                         "type": "button",
                                         "disabled": "{{userNotifications?.data?.abilities?.can_delete !== true}}",
                                         "title": "{{userNotifications?.data?.abilities?.can_delete === true ? '' : '$t:mypage.notifications.no_permission'}}"
@@ -211,22 +184,15 @@
                         "item_var": "notification"
                     },
                     "props": {
-                        "className": "divide-y divide-gray-200 dark:divide-gray-700"
+                        "className": "mg-noti-list"
                     },
                     "children": [
                         {
                             "comment": "알림 아이템 - 반응형",
                             "type": "basic",
                             "name": "Div",
-                            "responsive": {
-                                "portable": {
-                                    "props": {
-                                        "className": "relative block p-3 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer {{notification.read_at ? '' : 'bg-red-50/30 dark:bg-red-900/10'}}"
-                                    }
-                                }
-                            },
                             "props": {
-                                "className": "relative block p-4 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer {{notification.read_at ? '' : 'bg-red-50/30 dark:bg-red-900/10'}}"
+                                "className": "mg-noti-item {{notification.read_at ? '' : 'is-unread'}}"
                             },
                             "children": [
                                 {
@@ -285,7 +251,7 @@
                                         "href": "{{notification.url || null}}",
                                         "fallbackHref": "/mypage/notifications",
                                         "aria-label": "{{notification.subject ?? notification.body ?? ''}}",
-                                        "className": "absolute inset-0 z-10 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400"
+                                        "className": "absolute inset-0 z-10 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-900 dark:focus-visible:ring-white"
                                     }
                                 },
                                 {
@@ -296,54 +262,26 @@
                                     },
                                     "children": [
                                         {
-                                            "comment": "읽지 않음 표시 + 아이콘",
+                                            "comment": "종류 표시 — 색 동그라미 대신 이모지 하나. 안 읽은 알림은 강조색 점",
                                             "type": "basic",
                                             "name": "Div",
                                             "props": {
-                                                "className": "flex items-center gap-2 flex-shrink-0"
+                                                "className": "mg-noti-icon",
+                                                "aria-hidden": "true"
                                             },
                                             "children": [
                                                 {
-                                                    "comment": "읽지 않음 빨간 점",
                                                     "type": "basic",
-                                                    "name": "Div",
-                                                    "if": "{{!notification.read_at}}",
-                                                    "props": {
-                                                        "className": "w-2 h-2 rounded-full bg-red-500 dark:bg-red-400"
-                                                    }
+                                                    "name": "Span",
+                                                    "text": "{{notification.type === 'comment' ? '💬' : notification.type === 'reply' ? '↩️' : notification.type === 'promotion' ? '🎁' : '🔔'}}"
                                                 },
                                                 {
-                                                    "comment": "타입 아이콘",
                                                     "type": "basic",
-                                                    "name": "Div",
-                                                    "responsive": {
-                                                        "portable": {
-                                                            "props": {
-                                                                "className": "w-9 h-9 rounded-full flex items-center justify-center {{notification.type === 'order' ? 'bg-green-100 dark:bg-green-900/30' : notification.type === 'comment' ? 'bg-blue-100 dark:bg-blue-900/30' : notification.type === 'shipping' ? 'bg-orange-100 dark:bg-orange-900/30' : notification.type === 'promotion' ? 'bg-purple-100 dark:bg-purple-900/30' : 'bg-gray-100 dark:bg-gray-700'}}"
-                                                            }
-                                                        }
-                                                    },
+                                                    "name": "Span",
+                                                    "if": "{{!notification.read_at}}",
                                                     "props": {
-                                                        "className": "w-10 h-10 rounded-full flex items-center justify-center {{notification.type === 'order' ? 'bg-green-100 dark:bg-green-900/30' : notification.type === 'comment' ? 'bg-blue-100 dark:bg-blue-900/30' : notification.type === 'shipping' ? 'bg-orange-100 dark:bg-orange-900/30' : notification.type === 'promotion' ? 'bg-purple-100 dark:bg-purple-900/30' : 'bg-gray-100 dark:bg-gray-700'}}"
-                                                    },
-                                                    "children": [
-                                                        {
-                                                            "type": "basic",
-                                                            "name": "Icon",
-                                                            "responsive": {
-                                                                "portable": {
-                                                                    "props": {
-                                                                        "name": "{{notification.type === 'order' ? 'shopping-cart' : notification.type === 'comment' ? 'message-square' : notification.type === 'shipping' ? 'truck' : notification.type === 'promotion' ? 'gift' : 'bell'}}",
-                                                                        "className": "text-base {{notification.type === 'order' ? 'text-green-700 dark:text-green-400' : notification.type === 'comment' ? 'text-blue-600 dark:text-blue-400' : notification.type === 'shipping' ? 'text-orange-700 dark:text-orange-400' : notification.type === 'promotion' ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-gray-400'}}"
-                                                                    }
-                                                                }
-                                                            },
-                                                            "props": {
-                                                                "name": "{{notification.type === 'order' ? 'shopping-cart' : notification.type === 'comment' ? 'message-square' : notification.type === 'shipping' ? 'truck' : notification.type === 'promotion' ? 'gift' : 'bell'}}",
-                                                                "className": "text-xl {{notification.type === 'order' ? 'text-green-700 dark:text-green-400' : notification.type === 'comment' ? 'text-blue-600 dark:text-blue-400' : notification.type === 'shipping' ? 'text-orange-700 dark:text-orange-400' : notification.type === 'promotion' ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-gray-400'}}"
-                                                            }
-                                                        }
-                                                    ]
+                                                        "className": "mg-noti-dot"
+                                                    }
                                                 }
                                             ]
                                         },
@@ -374,7 +312,7 @@
                                                                     "type": "basic",
                                                                     "name": "Span",
                                                                     "props": {
-                                                                        "className": "text-sm text-gray-900 dark:text-white truncate {{notification.read_at ? '' : 'font-semibold'}}"
+                                                                        "className": "mg-noti-subject"
                                                                     },
                                                                     "text": "{{notification.subject ?? ''}}"
                                                                 },
@@ -384,7 +322,7 @@
                                                                     "name": "Span",
                                                                     "if": "{{notification.type_label}}",
                                                                     "props": {
-                                                                        "className": "flex-shrink-0 px-2 py-0.5 text-xs rounded {{notification.type === 'order' ? 'bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-300' : notification.type === 'comment' ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300' : notification.type === 'shipping' ? 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300' : notification.type === 'promotion' ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'}}"
+                                                                        "className": "mg-tag mg-tag-muted"
                                                                     },
                                                                     "text": "{{notification.type_label}}"
                                                                 }
@@ -438,7 +376,7 @@
                                                             "props": {
                                                                 "aria-label": "$t:common.delete",
                                                                 "title": "{{userNotifications?.data?.abilities?.can_delete === true ? '$t:common.delete' : '$t:mypage.notifications.no_permission'}}",
-                                                                "className": "relative z-20 flex-shrink-0 p-1.5 text-gray-500 dark:text-gray-500 hover:text-red-700 dark:hover:text-red-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+                                                                "className": "mg-icon-btn mg-noti-del",
                                                                 "type": "button",
                                                                 "disabled": "{{userNotifications?.data?.abilities?.can_delete !== true}}"
                                                             },
@@ -460,7 +398,7 @@
                                                     "type": "basic",
                                                     "name": "P",
                                                     "props": {
-                                                        "className": "text-sm text-gray-600 dark:text-gray-400 mb-1 break-words"
+                                                        "className": "mg-noti-body"
                                                     },
                                                     "text": "{{notification.body ?? ''}}"
                                                 },
@@ -469,7 +407,7 @@
                                                     "type": "basic",
                                                     "name": "Span",
                                                     "props": {
-                                                        "className": "text-xs text-gray-500 dark:text-gray-400"
+                                                        "className": "mg-noti-date"
                                                     },
                                                     "text": "{{notification.created_at | datetime}}"
                                                 }
@@ -486,15 +424,8 @@
                     "type": "basic",
                     "name": "Div",
                     "if": "{{userNotifications !== undefined && (!userNotifications.data.data || userNotifications.data.data.length === 0)}}",
-                    "responsive": {
-                        "portable": {
-                            "props": {
-                                "className": "p-8 text-center"
-                            }
-                        }
-                    },
                     "props": {
-                        "className": "p-12 text-center"
+                        "className": "mg-empty mg-empty-sm"
                     },
                     "children": [
                         {
@@ -510,7 +441,7 @@
                             "type": "basic",
                             "name": "P",
                             "props": {
-                                "className": "text-gray-500 dark:text-gray-400"
+                                "className": "mg-empty-desc"
                             },
                             "text": "$t:mypage.notifications.empty"
                         }
@@ -521,16 +452,6 @@
                     "type": "composite",
                     "name": "Pagination",
                     "if": "{{((userNotifications.data.last_page ?? 0) > 1) || (userNotifications.data.has_more_pages === true) || ((userNotifications.data.current_page ?? 1) > 1)}}",
-                    "responsive": {
-                        "portable": {
-                            "props": {
-                                "currentPage": "{{userNotifications.data.current_page}}",
-                                "totalPages": "{{userNotifications.data.last_page ?? null}}",
-                                "hasMorePages": "{{userNotifications.data.has_more_pages ?? false}}",
-                                "className": "p-3 border-t border-gray-200 dark:border-gray-700"
-                            }
-                        }
-                    },
                     "actions": [
                         {
                             "event": "onPageChange",
@@ -556,7 +477,7 @@
                         "currentPage": "{{userNotifications.data.current_page}}",
                         "totalPages": "{{userNotifications.data.last_page ?? null}}",
                         "hasMorePages": "{{userNotifications.data.has_more_pages ?? false}}",
-                        "className": "p-4 border-t border-gray-200 dark:border-gray-700"
+                        "className": "mg-pager-wrap"
                     }
                 }
             ]

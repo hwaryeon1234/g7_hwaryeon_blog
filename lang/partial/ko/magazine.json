@@ -59,5 +59,7 @@
   "no_comments": "아직 댓글이 없어요. 첫 마음을 남겨 주세요.",
   "cover_story": "✨ 커버스토리",
   "footer_big": "오늘도 들러 주셔서 고마워요.\n또 놀러 오세요 🌿",
-  "footer_about_cta": "화련 더 알아보기"
+  "footer_about_cta": "화련 더 알아보기",
+  "on": "켜짐",
+  "off": "꺼짐"
 }

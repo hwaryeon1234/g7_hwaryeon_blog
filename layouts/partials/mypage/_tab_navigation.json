@@ -27,26 +27,22 @@
             {
                 "id": "profile",
                 "href": "/mypage/profile",
-                "label": "$t:mypage.tabs.profile",
-                "iconName": "user"
+                "label": "$t:mypage.tabs.profile"
             },
             {
                 "id": "board",
                 "href": "/mypage/board",
-                "label": "$t:mypage.tabs.board",
-                "iconName": "message-square"
+                "label": "$t:mypage.tabs.board"
             },
             {
                 "id": "scrap",
                 "href": "/mypage/scrap",
-                "label": "$t:mypage.tabs.scrap",
-                "iconName": "bookmark"
+                "label": "$t:mypage.tabs.scrap"
             },
             {
                 "id": "notifications",
                 "href": "/mypage/notifications",
-                "label": "$t:mypage.tabs.notifications",
-                "iconName": "bell"
+                "label": "$t:mypage.tabs.notifications"
             }
         ]
     }
