@@ -62,7 +62,7 @@
             "comment": "글 없음 (검색·분류 아님)",
             "type": "basic",
             "name": "Div",
-            "if": "{{posts?.data?.board?.slug && !query.search && !query.category && (!query.page || Number(query.page) <= 1) && posts?.data?.pagination?.total === 0}}",
+            "if": "{{posts?.data?.board?.slug && !query.search && !query.category && (!query.page || Number(query.page) <= 1) && posts?.data?.pagination?.total === 0 && (posts?.data?.data ?? []).length === 0}}",
             "props": {
                 "className": "mg-empty"
             },
@@ -90,7 +90,7 @@
             "comment": "검색·분류 결과 없음",
             "type": "basic",
             "name": "Div",
-            "if": "{{posts?.data?.board?.slug && (query.search || query.category) && posts?.data?.pagination?.total === 0}}",
+            "if": "{{posts?.data?.board?.slug && (query.search || query.category) && posts?.data?.pagination?.total === 0 && (posts?.data?.data ?? []).length === 0}}",
             "props": {
                 "className": "mg-empty"
             },
