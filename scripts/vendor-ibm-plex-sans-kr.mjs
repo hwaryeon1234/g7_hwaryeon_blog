@@ -13,6 +13,9 @@ import path from 'node:path';
 
 const PKG_ROOT = 'node_modules/@fontsource/ibm-plex-sans-kr';
 const WEIGHTS = [400, 500, 600, 700];
+// 같은 px 에서 이 글꼴의 한글은 이전 글꼴(Pretendard)보다 약 4.7% 높고 2.5% 넓어 화면 전체가 커 보였다(1.8.3 실측).
+// 화면의 글자 크기 값은 그대로 두고 글꼴 자체를 줄인다 — @font-face 의 size-adjust 는 이 글꼴로 그리는 글자에만 걸린다.
+const SIZE_ADJUST = '96%';
 
 const version = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, 'package.json'), 'utf8')).version;
 const outDir = path.join('dist/vendor/ibm-plex-sans-kr', version);
@@ -33,7 +36,9 @@ let bytes = 0;
 for (const weight of WEIGHTS) {
     const source = fs.readFileSync(path.join(PKG_ROOT, `${weight}.css`), 'utf8');
     // woff 대체 경로를 걷어 woff2 하나만 남긴다
-    const rewritten = source.replace(/,\s*url\(\.\/files\/[^)]+\.woff\)\s*format\('woff'\)/g, '');
+    const rewritten = source
+        .replace(/,\s*url\(\.\/files\/[^)]+\.woff\)\s*format\('woff'\)/g, '')
+        .replace(/font-display: swap;/g, `font-display: swap;\n  size-adjust: ${SIZE_ADJUST};`);
     css += `\n${rewritten.trim()}\n`;
     for (const match of rewritten.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)/g)) {
         const name = match[1];
