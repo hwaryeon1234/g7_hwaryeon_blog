@@ -87,8 +87,8 @@
       </div>
     </div>
     <!-- 아래 칸들은 그누보드7 7.2.0+ 항목 계약(데이터소스 profileFields)대로 그린다 — 운영자가 환경설정 > 회원에서 켠 항목만, 정한 순서로 보인다.
-         묶음 계산은 화면의 computed profileFieldGroups(basic·contact·location·profile·extra)와 profileExtensionGroups(모듈·플러그인 항목을 확장마다)다. -->
-    <!-- 소개 — 서명·자기소개를 글처럼. 확장(소셜 로그인·개인정보 등)이 이 칸 뒤에 자기 카드를 붙이므로 노드와 이름은 그대로 둔다 -->
+         묶음 계산은 화면의 computed profileFieldGroups(basic·contact·location·profile·extra)와 profileExtensionGroups(모듈·플러그인 항목을 확장마다)다.
+         소개 — 서명·자기소개를 글처럼. 확장(소셜 로그인·개인정보 등)이 이 칸 뒤에 자기 카드를 붙이므로 노드와 이름은 그대로 둔다 -->
     <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'profile'; })}}" data-ref="profile_view_bio_card" class="mg-sec">
       <h3 class="mg-sec-title"><span aria-hidden="true">✍️</span><span>$t:mypage.profile.section_signature_bio</span></h3>
       <div data-each="memberFieldGroup in {{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'profile'; })}}">
