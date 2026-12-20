@@ -4801,3 +4801,19 @@ a.mg-kicker-link:hover {
 .mg-root:has(#user_global_footer_slot > [role='contentinfo']) .mg-footer-bottom {
   padding-bottom: 18px;
 }
+
+/* ───── 바닥글 인사말 (1.8.4) ─────
+ * 두 줄 큰 제목(최대 44px)은 바닥글에서 너무 커 보였다 — 한 줄 문장 크기로. 좁은 화면에서는 단어 단위로 줄을 바꾼다 */
+.mg-footer-hero {
+  align-items: center;
+  padding: 40px 0 32px;
+}
+
+.mg-footer-big {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  word-break: keep-all;
+}
