@@ -17,7 +17,7 @@
       <div class="flex items-center justify-between text-xs" role="status" aria-live="polite">
         <span data-if="{{(_global.identityChallenge?.remainingSeconds ?? 0) > 0}}" class="text-gray-600 dark:text-gray-400">$t:user.identity.challenge.remaining_time|minutes={{Math.floor((_global.identityChallenge?.remainingSeconds ?? 0) / 60)}}|seconds={{String((_global.identityChallenge?.remainingSeconds ?? 0) % 60).padStart(2, '0')}}</span>
         <span data-if="{{(_global.identityChallenge?.remainingSeconds ?? 0) <= 0 &amp;&amp; _global.identityChallenge?.expires_at}}" class="text-red-600 dark:text-red-400">$t:user.identity.challenge.expired</span>
-        <span class="text-gray-500 dark:text-gray-400">$t:user.identity.challenge.remaining_attempts|count={{Math.max(0, (_global.identityChallenge?.maxAttempts ?? 0) - (_global.identityChallenge?.attempts ?? 0))}}</span>
+        <span class="text-muted">$t:user.identity.challenge.remaining_attempts|count={{Math.max(0, (_global.identityChallenge?.maxAttempts ?? 0) - (_global.identityChallenge?.attempts ?? 0))}}</span>
       </div>
     </div>
     <!-- 코어 기본 UI (link) — 코어 mail provider 또는 provider_id 미지정 케이스의 link 렌더힌트 -->
@@ -26,7 +26,7 @@
         <icon name="fas fa-envelope" class="text-2xl text-blue-600 dark:text-blue-400"/>
       </div>
       <p class="text-sm text-gray-600 dark:text-gray-400">$t:user.identity.challenge.link_subtitle</p>
-      <p class="text-xs text-gray-500 dark:text-gray-400">$t:user.identity.challenge.check_spam</p>
+      <p class="text-xs text-muted">$t:user.identity.challenge.check_spam</p>
     </div>
     <!-- 외부 IDV 플러그인 슬롯 — inicis/KCP/PortOne 등이 자기 provider_id 매칭 시 UI 주입 (mode: append). 코어 mail provider 또는 미지정 케이스에서는 마운트되지 않음. -->
     <extension-point name="identity_provider_ui:provider" data-ref="identity_provider_ui_provider" data-if="{{_global.identityChallenge?.provider_id &amp;&amp; _global.identityChallenge?.provider_id !== 'g7:core.mail'}}">
@@ -34,6 +34,8 @@
     </extension-point>
     <!-- 공통 액션 영역 — 취소 / 재전송 / 확인 -->
     <div class="flex items-center justify-between gap-2 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <!-- 640px 이하에서는 취소와 오른쪽 묶음을 세로로 쌓는다(Modal 고정 하단과 같은 경계). 취소를 왼쪽 끝에 두는 양 끝 정렬이라 고정 하단(오른쪽 정렬)으로 옮기지 않는다 -->
+      <responsive on="-640" class="flex flex-col gap-2 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700"/>
       <button type="button" class="px-3 py-2 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
         <on type="click">
           <!-- 취소 — 기다리던 쪽에 «사용자가 그만두었다»를 알려 그 요청이 매달려 있지 않게 하는 것이 요점이다. 서버 취소 통보는 부수이고 실패해도 창은 닫는다. -->
@@ -51,12 +53,13 @@
         $t:common.cancel
       </button>
       <div class="flex items-center gap-2">
+        <responsive on="-640" class="flex flex-col gap-2"/>
         <!-- 재전송 — 코어 mail/SMS 등 코드/링크 발송형 provider 에서만 노출. 외부 plugin (inicis 등 팝업/SDK 호출형) 은 재전송 개념 없음. 가드 패턴: provider_id 미지정 또는 코어 mail 인 경우만 노출. -->
         <button data-if="{{!_global.identityChallenge?.provider_id || _global.identityChallenge?.provider_id === 'g7:core.mail'}}" type="button" disabled="{{(_global.identityChallenge?.resendCooldown ?? 0) > 0 || (_global.identityChallenge?.resending ?? false) || (_global.identityChallenge?.verifying ?? false)}}" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-indigo-600 dark:text-indigo-400 hover:underline disabled:text-gray-400 dark:disabled:text-gray-600 disabled:no-underline disabled:cursor-not-allowed">
           <on type="click">
-            <!-- 다시 보내기 — 새 인증 건이 발급되므로 건 번호·만료·시도 횟수를 응답값으로 갈아 끼우고 앞서 친 코드도 비운다(옛 코드가 남아 있으면 새 코드와 헷갈린다). 30초 대기는 응답을 기다리지 않고 먼저 걸어 연타를 막되, 실패하면 곧바로 풀어 다시 누를 수 있게 한다. -->
+            <!-- 다시 보내기 — 새 인증 건이 발급되므로 건 번호·만료·시도 횟수를 응답값으로 갈아 끼우고 앞서 친 코드도 비운다(옛 코드가 남아 있으면 새 코드와 헷갈린다). 60초 대기(서버의 재요청 제한과 같은 값)는 응답을 기다리지 않고 먼저 걸어 연타를 막되, 실패하면 곧바로 풀어 다시 누를 수 있게 한다. -->
             <sequence>
-              <set-state target="global" :identityChallenge.resending="true" :identityChallenge.resendCooldown="30" :identityChallenge.error="null" identityChallenge.code=""/>
+              <set-state target="global" :identityChallenge.resending="true" :identityChallenge.resendCooldown="60" :identityChallenge.error="null" identityChallenge.code=""/>
               <api-call target="/api/identity/challenges" method="POST">
                 <success>
                   <set-state target="global" :identityChallenge.resending="false" identityChallenge.challenge_id="{{response.data.id}}" identityChallenge.expires_at="{{response.data.expires_at}}" identityChallenge.render_hint="{{response.data.render_hint ?? _global.identityChallenge?.render_hint ?? 'text_code'}}" :identityChallenge.attempts="0" identityChallenge.code=""/>

@@ -33,6 +33,9 @@ export { ExpandableContent } from './ExpandableContent';
 export { default as FileUploader } from './FileUploader';
 export { ConfirmDialog } from './ConfirmDialog';
 export { default as SocialLoginButtons } from './SocialLoginButtons';
+// 회원 항목 1개 입력칸 — 가입·내 정보·추가 정보 입력이 항목 API 계약대로 그린다(그누보드7 7.2.0+)
+export { default as MemberFieldInput } from './MemberFieldInput';
+export type { MemberFieldInputProps, MemberFieldContract } from './MemberFieldInput';
 export { default as Toast } from './Toast';
 export { default as PageTransitionIndicator } from './PageTransitionIndicator';
 export { default as PageTransitionBlur } from './PageTransitionBlur';
@@ -97,6 +100,7 @@ export const compositeComponents = {
   FileUploader: () => import('./FileUploader'),
   ConfirmDialog: () => import('./ConfirmDialog'),
   SocialLoginButtons: () => import('./SocialLoginButtons'),
+  MemberFieldInput: () => import('./MemberFieldInput'),
   Toast: () => import('./Toast'),
   PageTransitionIndicator: () => import('./PageTransitionIndicator'),
   PageTransitionBlur: () => import('./PageTransitionBlur'),

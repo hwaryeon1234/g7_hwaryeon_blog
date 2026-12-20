@@ -20,7 +20,8 @@
     "post_title": "タイトル",
     "post_views": "閲覧",
     "post_date": "作成日",
-    "badge_blinded": "ブラインド"
+    "badge_blinded": "ブラインド",
+    "private_notice": "この会員はプロフィールを公開していません。"
   },
   "nav": {
     "home": "ホーム",
@@ -187,7 +188,8 @@
       "modal_write_review": "レビュー作成"
     },
     "mypage_profile": {
-      "withdrawModal": "会員退会確認"
+      "withdrawModal": "会員退会確認",
+      "logoutAllDevicesModal": "すべての端末からログアウトの確認"
     },
     "identity_challenge_modal": "本人認証",
     "notification_delete_all_confirm_modal": "通知全削除確認",

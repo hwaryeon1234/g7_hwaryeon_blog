@@ -1,5 +1,5 @@
 {
-    "comment": "남의 프로필 — 글 목록 화면과 달리 프로필까지 비회원에게 열려 있다(공개 프로필). 요약 통계와 최근 글을 각각 따로 받아 한쪽이 늦어도 나머지가 먼저 보인다.",
+    "comment": "남의 프로필 — 글 목록 화면과 달리 프로필까지 비회원에게 열려 있다(공개 프로필). 요약 통계와 최근 글을 각각 따로 받아 한쪽이 늦어도 나머지가 먼저 보인다.\n     회원이 프로필을 비공개로 했으면(profile.data.is_private, 그누보드7 7.2.2+) 이름과 안내 한 줄만 보이고 숫자와 최근 글은 그리지 않는다. 공개면 소개 아래에 「공개 프로필 노출」 항목(profile.data.fields)을 보인다.",
     "version": "1.0.0",
     "layout_name": "users/show",
     "extends": "_user_base",
@@ -29,7 +29,7 @@
             "endpoint": "/api/users/{{route.userId}}/profile",
             "method": "GET",
             "auto_fetch": true,
-            "auth_required": false,
+            "auth_mode": "optional",
             "refetchOnMount": true,
             "loading_strategy": "progressive",
             "errorHandling": {
@@ -55,6 +55,10 @@
             "errorHandling": {
                 "404": {
                     "handler": "suppress"
+                },
+                "403": {
+                    "comment": "비공개 회원(profile_private) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다",
+                    "handler": "suppress"
                 }
             },
             "comment": "활동 요약 숫자 — 글·댓글 수 배지용이라 목록과 따로 받는다(목록은 첫 페이지만 오므로 전체 개수를 알 수 없다). 로그인했으면 토큰을 실어 보는 사람이 읽을 수 있는 게시판(회원전용 등)의 글까지 센다."
@@ -74,6 +78,10 @@
             },
             "errorHandling": {
                 "404": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "comment": "비공개 회원(profile_private) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다",
                     "handler": "suppress"
                 }
             },
@@ -196,9 +204,51 @@
                                                 }
                                             },
                                             {
+                                                "comment": "비공개 회원 — 이름과 안내 한 줄만",
+                                                "id": "user_profile_private_notice",
                                                 "type": "basic",
                                                 "name": "Div",
-                                                "if": "{{profile.data?.status !== 'withdrawn'}}",
+                                                "if": "{{profile.data?.status !== 'withdrawn' && profile.data?.is_private === true}}",
+                                                "props": {
+                                                    "className": "mg-me-id"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H2",
+                                                        "props": {
+                                                            "className": "mg-me-name"
+                                                        },
+                                                        "text": "{{profile.data?.name ?? '-'}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "P",
+                                                        "props": {
+                                                            "className": "mg-me-meta"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "aria-hidden": "true"
+                                                                },
+                                                                "text": "🔒"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:user.profile.private_notice"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "if": "{{profile.data?.status !== 'withdrawn' && profile.data?.is_private !== true}}",
                                                 "props": {
                                                     "className": "mg-me-id"
                                                 },
@@ -241,6 +291,100 @@
                                                             "className": "mg-me-bio"
                                                         },
                                                         "text": "{{profile.data?.bio}}"
+                                                    },
+                                                    {
+                                                        "comment": "공개 회원 항목(7.2.2) — 운영자가 「공개 프로필 노출」을 켠 항목 중 값이 있는 것만 서버가 항목 순서대로 준다. 이미지 항목은 그림으로, 그 밖의 첨부는 이름 링크로",
+                                                        "id": "user_profile_fields",
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "if": "{{(profile.data?.fields ?? []).length > 0}}",
+                                                        "props": {
+                                                            "className": "mg-kv mg-me-fields"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "id": "user_profile_field_{{profileField.key}}",
+                                                                "type": "basic",
+                                                                "name": "Div",
+                                                                "iteration": {
+                                                                    "source": "{{profile.data?.fields ?? []}}",
+                                                                    "item_var": "profileField"
+                                                                },
+                                                                "props": {
+                                                                    "className": "mg-kv-row",
+                                                                    "data-key": "{{profileField.key}}"
+                                                                },
+                                                                "children": [
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "props": {
+                                                                            "className": "mg-kv-key",
+                                                                            "title": "{{profileField.label ?? ''}}"
+                                                                        },
+                                                                        "text": "{{profileField.label ?? ''}}"
+                                                                    },
+                                                                    {
+                                                                        "id": "user_profile_field_files_{{profileField.key}}",
+                                                                        "type": "basic",
+                                                                        "name": "Div",
+                                                                        "if": "{{(profileField.files ?? []).length > 0}}",
+                                                                        "props": {
+                                                                            "className": "mg-kv-val mg-me-field-files"
+                                                                        },
+                                                                        "children": [
+                                                                            {
+                                                                                "type": "basic",
+                                                                                "name": "Div",
+                                                                                "iteration": {
+                                                                                    "source": "{{profileField.files ?? []}}",
+                                                                                    "item_var": "profileFile"
+                                                                                },
+                                                                                "props": {
+                                                                                    "className": "mg-minw0",
+                                                                                    "data-key": "{{profileFile.url}}"
+                                                                                },
+                                                                                "children": [
+                                                                                    {
+                                                                                        "type": "basic",
+                                                                                        "name": "Img",
+                                                                                        "if": "{{profileFile.is_image === true}}",
+                                                                                        "props": {
+                                                                                            "className": "mg-me-field-img",
+                                                                                            "src": "{{profileFile.url}}",
+                                                                                            "loading": "lazy",
+                                                                                            "decoding": "async",
+                                                                                            "alt": "{{profileField.label ?? ''}}"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "basic",
+                                                                                        "name": "A",
+                                                                                        "if": "{{profileFile.is_image !== true}}",
+                                                                                        "props": {
+                                                                                            "className": "mg-link",
+                                                                                            "href": "{{profileFile.url}}",
+                                                                                            "target": "_blank",
+                                                                                            "rel": "noopener noreferrer"
+                                                                                        },
+                                                                                        "text": "{{raw:profileFile.name ?? ''}}"
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    {
+                                                                        "type": "basic",
+                                                                        "name": "Span",
+                                                                        "if": "{{!((profileField.files ?? []).length > 0)}}",
+                                                                        "props": {
+                                                                            "className": "mg-kv-val mg-kv-text"
+                                                                        },
+                                                                        "text": "{{raw:profileField.value_display ?? ''}}"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
                                                     }
                                                 ]
                                             },
@@ -269,7 +413,7 @@
                                         "id": "user_profile_post_stats",
                                         "type": "basic",
                                         "name": "Div",
-                                        "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+                                        "if": "{{(_global.activeModules?.includes('sirsoft-board') ?? true) && profile.data?.is_private !== true}}",
                                         "props": {
                                             "className": "mg-stats mg-stats-2"
                                         },
@@ -359,7 +503,7 @@
                                         "id": "user_profile_recent_posts",
                                         "type": "basic",
                                         "name": "Div",
-                                        "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
+                                        "if": "{{(_global.activeModules?.includes('sirsoft-board') ?? true) && profile.data?.is_private !== true}}",
                                         "props": {
                                             "className": "mg-sec"
                                         },

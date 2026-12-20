@@ -84,7 +84,7 @@
                                 {
                                     "type": "basic",
                                     "name": "Span",
-                                    "if": "{{post?.category || post?.row_type === 'reply' || post?.is_secret}}",
+                                    "if": "{{(post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.is_secret}}",
                                     "props": {
                                         "className": "mg-kicker"
                                     },
@@ -98,7 +98,7 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "if": "{{post?.category}}",
+                                            "if": "{{post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))}}",
                                             "text": "{{post?.category}}"
                                         },
                                         {
@@ -110,7 +110,8 @@
                                                 "size": "xs"
                                             }
                                         }
-                                    ]
+                                    ],
+                                    "comment": "공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다"
                                 },
                                 {
                                     "type": "basic",

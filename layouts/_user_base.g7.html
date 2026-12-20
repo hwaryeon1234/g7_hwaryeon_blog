@@ -28,6 +28,15 @@
     <fallback>
       <field name="data" :value="[]"/>
     </fallback>
+    <success>
+      <!-- 추가 정보 입력 유도(그누보드7 7.2.0+) — 필수 항목이 비어 있는 회원(응답의 pending_required_fields 에 키가 있다)이 유도 제외 화면이 아닌 곳에 있으면 추가 정보 입력 화면으로 바꿔 보낸다(뒤로 가기 이력을 남기지 않는다).
+           돌아올 곳과 제외 여부는 화면에 들어올 때 init 이 _global.requiredInfoGate 에 적어 둔다. 성공 처리의 if 는 응답만 읽으므로 남은 항목 유무는 if 로, 제외 여부(전역 상태)는 switch 값으로 가른다. -->
+      <switch if="{{((response.data?.data?.pending_required_fields ?? response.data?.pending_required_fields) ?? []).length > 0}}" on="{{(!!_global.requiredInfoGate?.from &amp;&amp; _global.requiredInfoGate?.exempt === false) ? 'guide' : 'stay'}}">
+        <case when="guide">
+          <action handler="redirect" :replace="true" url="{{'/mypage/required-info?redirect=' + encodeURIComponent(_global.requiredInfoGate?.from ?? '/')}}"/>
+        </case>
+      </switch>
+    </success>
     <error-handling>
       <on-code code="401">
         <suppress/>
@@ -87,6 +96,9 @@
     <spinner component="PageLoading"/>
   </transition-overlay>
   <init>
+    <!-- 추가 정보 입력 유도의 기준값 — 지금 주소(from: 경로와 쿼리)와 이 화면이 유도 제외 화면인지(exempt). current_user 를 받은 뒤의 유도 판정과 「추가 정보 필요」 안내 창이 읽는다.
+         제외 화면: 추가 정보 입력 화면 자신, 문서 화면(/page/ 아래), 본인인증 화면 둘, 비밀번호 변경, 내 정보 보기(탈퇴 창이 있는 화면), 로그인 전 화면 넷. 내 정보 수정은 제외가 아니다. -->
+    <set-state target="global" requiredInfoGate="{{({ from: (route?.path ?? '') + (Object.keys(query ?? {}).length > 0 ? '?' + Object.entries(query ?? {}).flatMap(function(e) { return [].concat(e[1]).map(function(v) { return encodeURIComponent(e[0]) + '=' + encodeURIComponent(v); }); }).join('&amp;') : ''), exempt: ['/mypage/required-info', '/mypage/profile', '/mypage/change-password', '/identity/challenge', '/identity/verify', '/login', '/register', '/forgot-password', '/reset-password'].indexOf(route?.path ?? '') !== -1 || (route?.path ?? '').indexOf('/page/') === 0 })}}"/>
     <action handler="initTheme"/>
     <!-- 비밀글 열람 토큰 복원 — 탭 세션(sessionStorage)에 남은 토큰을 _global.secretViewToken 으로 되살린다. -->
     <action handler="initSecretViewToken"/>
@@ -540,4 +552,6 @@
   <modal src="partials/_identity_challenge_modal.g7.html"/>
   <!-- 알림 전체 삭제 확인 창 — 머리글 알림 창이 onDeleteAll 에서 연다. -->
   <modal src="partials/_modal_notification_delete_all_confirm.g7.html"/>
+  <!-- 추가 정보 필요 안내 창 — 쓰기 요청이 403 required_fields_pending 으로 막히면 template.json 의 템플릿 수준 오류 처리가 연다. 어느 화면에서든 열리게 상속원에 둔다. -->
+  <modal src="partials/_modal_required_info_pending.g7.html"/>
 </layout>

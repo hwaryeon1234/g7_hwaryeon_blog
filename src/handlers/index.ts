@@ -66,7 +66,7 @@ import { downloadAttachmentHandler } from './downloadAttachment';
 
 // 데이터소스 onSuccess 의 「한 번만」 가드 (onSuccess 컨텍스트에는 _local 이 없다)
 import { markLocalOnceHandler } from './markLocalOnce';
-import { rememberIdentityClaimHandler } from './identityLauncher';
+import { rememberIdentityClaimHandler, restoreIdentityTargetHandler, stashIdentityTargetHandler } from './identityLauncher';
 
 // 언어 관련 핸들러는 엔진 레벨(ActionDispatcher)에서 처리
 // setLocale 핸들러는 ActionDispatcher에 빌트인으로 등록되어 있음
@@ -119,6 +119,9 @@ export const handlers = {
   'hwaryeon-magazine.markLocalOnce': markLocalOnceHandler,
   // 본인인증 링크 방식 — [다시 보내기]가 받은 새 건의 일회용 비밀값을 처리기에 넘긴다(전역 상태에 두지 않는다).
   'hwaryeon-magazine.rememberIdentityClaim': rememberIdentityClaimHandler,
+  // 본인인증 대상 보관·복원(그누보드7 7.2.1) — 가입 직후 코드 입력 화면은 비회원이라 세션에서 대상을 얻지 못해, 넘어가기 전 화면이 보관한 대상을 [코드 다시 받기] 가 싣는다
+  'hwaryeon-magazine.stashIdentityTarget': stashIdentityTargetHandler,
+  'hwaryeon-magazine.restoreIdentityTarget': restoreIdentityTargetHandler,
 
   // 언어: setLocale은 엔진 레벨(ActionDispatcher)에서 빌트인으로 처리
 

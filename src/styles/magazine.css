@@ -32,7 +32,7 @@
   --mg-gutter: 24px;
   --mg-header-h: 68px;
 
-  --mg-font: 'Pretendard Variable', 'Pretendard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --mg-font: 'IBM Plex Sans KR', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
 }
 
 .dark {
@@ -4658,4 +4658,83 @@ a.mg-kicker-link:hover {
 
 .mg-postrow.is-notice:hover {
   background: color-mix(in srgb, var(--mg-sunken) 70%, var(--mg-line));
+}
+
+/* ───── 홈 매거진 큰 카드 옆 작은 카드 (1.8.0) ─────
+ * 큰 카드가 두 줄을 걸치면 작은 카드 두 장이 큰 카드 높이를 반씩 나눠 가져 사이가 크게 벌어졌다.
+ * 남는 높이는 맨 아래 빈 줄(1fr)이 받게 해 작은 카드를 위로 붙인다. */
+@media (min-width: 768px) {
+  .mg-feature {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .mg-feature > :first-child:not(:only-child) {
+    grid-row: 1 / 4;
+  }
+}
+
+/* ───── 홈 사진 모음 빈칸 (1.8.0) ─────
+ * 큰 사진 1장(2×2) + 작은 사진 4장이 꽉 차는 격자라, 사진이 2~4장이면 오른쪽 아래가 비었다.
+ * 장수에 맞춰 작은 사진을 세로로 늘려 빈칸을 메운다. */
+.mg-photos > :first-child:nth-last-child(4) + * {
+  grid-row: span 2;
+}
+
+.mg-photos > :first-child:nth-last-child(3) ~ * {
+  grid-row: span 2;
+}
+
+.mg-photos > :first-child:nth-last-child(2) + * {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.mg-photos > :first-child:nth-last-child(4) + *,
+.mg-photos > :first-child:nth-last-child(3) ~ * {
+  aspect-ratio: auto;
+}
+
+/* 세로로 늘린 칸은 사진 원래 높이가 줄 높이를 밀어 올리지 않게 칸에 맞춰 깐다 */
+.mg-photos > :first-child:nth-last-child(4) + * img,
+.mg-photos > :first-child:nth-last-child(3) ~ * img {
+  position: absolute;
+  inset: 0;
+}
+
+/* 공지만 남은 목록 아래 빈 화면 안내가 붙어 보이지 않게 띄운다 */
+.mg-postlist + * .mg-empty,
+.mg-grid + * .mg-empty,
+.mg-gallery + * .mg-empty {
+  margin-top: 16px;
+}
+
+/* 내 정보 보안 칸 — 설명 + 오른쪽 단추 한 줄(켜짐/꺼짐 줄과 같은 배치) (1.8.0) */
+.mg-kv-row-action {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+/* 공개 프로필의 「공개 프로필 노출」 항목(그누보드7 7.2.2) — 소개 아래 가는 선 목록 (1.8.0) */
+.mg-me-fields {
+  margin-top: 16px;
+}
+
+.mg-me-field-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mg-me-field-img {
+  max-width: 100%;
+  max-height: 12rem;
+  object-fit: contain;
+  border-radius: var(--mg-radius);
+}
+
+.mg-link {
+  color: var(--mg-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }

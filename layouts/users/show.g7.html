@@ -1,4 +1,6 @@
-<!-- 남의 프로필 — 글 목록 화면과 달리 프로필까지 비회원에게 열려 있다(공개 프로필). 요약 통계와 최근 글을 각각 따로 받아 한쪽이 늦어도 나머지가 먼저 보인다. -->
+<!-- 남의 프로필 — 글 목록 화면과 달리 프로필까지 비회원에게 열려 있다(공개 프로필). 요약 통계와 최근 글을 각각 따로 받아 한쪽이 늦어도 나머지가 먼저 보인다.
+     회원이 프로필을 비공개로 했으면(profile.data.is_private, 그누보드7 7.2.2+) 이름과 안내 한 줄만 보이고 숫자와 최근 글은 그리지 않는다 — 서버도 두 게시판 API 를 403(profile_private)으로 막는다.
+     공개면 소개 아래에 운영자가 「공개 프로필 노출」로 연 회원 항목(profile.data.fields)을 가는 선 목록으로 보인다. -->
 <layout name="users/show" version="1.0.0" extends="_user_base">
   <meta>
     <seo :enabled="true" :priority="0.4" changefreq="monthly">
@@ -11,8 +13,9 @@
       <structured-data @type="ProfilePage"/>
     </seo>
   </meta>
-  <!-- 프로필 본문 — 화면에 다시 들어올 때마다 새로 받는다(자기 프로필을 고치고 돌아오는 경우가 있다). -->
-  <data-source id="profile" label_key="$t:editor.data_source.profile" type="api" endpoint="/api/users/{{route.userId}}/profile" method="GET" :auto_fetch="true" :auth_required="false" :refetchOnMount="true" loading_strategy="progressive">
+  <!-- 프로필 본문 — 화면에 다시 들어올 때마다 새로 받는다(자기 프로필을 고치고 돌아오는 경우가 있다).
+       로그인했으면 토큰을 싣는다(auth_mode optional) — 비공개 프로필도 본인에게는 전부 보이는데, 토큰이 없으면 서버가 본인을 알아보지 못한다. -->
+  <data-source id="profile" label_key="$t:editor.data_source.profile" type="api" endpoint="/api/users/{{route.userId}}/profile" method="GET" :auto_fetch="true" auth_mode="optional" :refetchOnMount="true" loading_strategy="progressive">
     <error-handling>
       <on-code code="404">
         <show-error-page target="content"/>
@@ -25,7 +28,11 @@
       <on-code code="404">
         <suppress/>
       </on-code>
-    </error-handling>
+          <on-code code="403">
+        <!-- 비공개 회원(profile_private, 그누보드7 7.2.2+) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다 -->
+        <suppress/>
+      </on-code>
+</error-handling>
   </data-source>
   <!-- 최근 글 미리보기 — 프로필 아래에 몇 건만 보이고 전체는 작성글 화면으로 넘긴다. 위 숫자와 같은 기준이 되도록 로그인했으면 토큰을 싣는다. -->
   <data-source id="recentPosts" label_key="$t:editor.data_source.recentPosts" type="api" endpoint="/api/modules/sirsoft-board/users/{{route.userId}}/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
@@ -34,7 +41,11 @@
       <on-code code="404">
         <suppress/>
       </on-code>
-    </error-handling>
+          <on-code code="403">
+        <!-- 비공개 회원(profile_private, 그누보드7 7.2.2+) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다 -->
+        <suppress/>
+      </on-code>
+</error-handling>
   </data-source>
   <permissions/>
   <slot name="content">
@@ -57,20 +68,39 @@
             <avatar data-type="composite" author="{{profile.data}}" size="xl">
               <responsive on="portable" size="lg"/>
             </avatar>
-            <div data-if="{{profile.data?.status !== 'withdrawn'}}" class="mg-me-id">
+            <!-- 비공개 회원 — 이름과 안내 한 줄만 -->
+            <div data-if="{{profile.data?.status !== 'withdrawn' &amp;&amp; profile.data?.is_private === true}}" data-ref="user_profile_private_notice" class="mg-me-id">
+              <h2 class="mg-me-name">{{profile.data?.name ?? '-'}}</h2>
+              <p class="mg-me-meta"><span aria-hidden="true">🔒</span><span>$t:user.profile.private_notice</span></p>
+            </div>
+            <div data-if="{{profile.data?.status !== 'withdrawn' &amp;&amp; profile.data?.is_private !== true}}" class="mg-me-id">
               <h2 class="mg-me-name">{{profile.data?.name ?? '-'}}</h2>
               <p class="mg-me-meta">
                 <span>$t:user.profile.joined_at</span>
                 <span class="mg-me-meta-val">{{(profile.data?.created_at ?? '-').slice(0, 10)}}</span>
               </p>
               <p data-if="{{profile.data?.bio}}" class="mg-me-bio">{{profile.data?.bio}}</p>
+              <!-- 공개 회원 항목(7.2.2) — 운영자가 「공개 프로필 노출」을 켠 항목 중 값이 있는 것만 서버가 항목 순서대로 준다(value_display 는 표시용 글자).
+                   이미지 항목은 서버가 남이 열 수 있는 첨부를 files 로 준다 — 이미지는 그림으로, 그 밖의 첨부는 이름 링크로. -->
+              <div data-if="{{(profile.data?.fields ?? []).length > 0}}" data-ref="user_profile_fields" class="mg-kv mg-me-fields">
+                <div data-each="profileField in {{profile.data?.fields ?? []}}" data-key="{{profileField.key}}" data-ref="user_profile_field_{{profileField.key}}" class="mg-kv-row">
+                  <span class="mg-kv-key" title="{{profileField.label ?? ''}}">{{profileField.label ?? ''}}</span>
+                  <div data-if="{{(profileField.files ?? []).length > 0}}" data-ref="user_profile_field_files_{{profileField.key}}" class="mg-kv-val mg-me-field-files">
+                    <div data-each="profileFile in {{profileField.files ?? []}}" data-key="{{profileFile.url}}" class="mg-minw0">
+                      <img data-if="{{profileFile.is_image === true}}" src="{{profileFile.url}}" loading="lazy" decoding="async" alt="{{profileField.label ?? ''}}" class="mg-me-field-img"/>
+                      <a data-if="{{profileFile.is_image !== true}}" href="{{profileFile.url}}" target="_blank" rel="noopener noreferrer" class="mg-link">{{raw:profileFile.name ?? ''}}</a>
+                    </div>
+                  </div>
+                  <span data-if="{{!((profileField.files ?? []).length > 0)}}" class="mg-kv-val mg-kv-text">{{raw:profileField.value_display ?? ''}}</span>
+                </div>
+              </div>
             </div>
             <div data-if="{{profile.data?.status === 'withdrawn'}}" class="mg-me-id">
               <h2 class="mg-me-name is-gone">$t:userinfo.withdrawn_user</h2>
             </div>
           </div>
           <!-- 활동 숫자 — 게시판 모듈이 꺼져 있으면 숨긴다 -->
-          <div data-ref="user_profile_post_stats" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-stats mg-stats-2">
+          <div data-ref="user_profile_post_stats" data-if="{{(_global.activeModules?.includes('sirsoft-board') ?? true) &amp;&amp; profile.data?.is_private !== true}}" class="mg-stats mg-stats-2">
             <div class="mg-stat">
               <span class="mg-stat-num">{{postStats.data?.posts_count ?? 0 | number}}</span>
               <span class="mg-stat-label"><span aria-hidden="true">📝</span><span>$t:user.profile.posts_count</span></span>
@@ -81,7 +111,7 @@
             </div>
           </div>
           <!-- 최근 글 — 게시판 목록과 같은 가는 선 목록 -->
-          <div data-ref="user_profile_recent_posts" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-sec">
+          <div data-ref="user_profile_recent_posts" data-if="{{(_global.activeModules?.includes('sirsoft-board') ?? true) &amp;&amp; profile.data?.is_private !== true}}" class="mg-sec">
             <div class="mg-sec-head">
               <h3 class="mg-sec-title"><span aria-hidden="true">🗂️</span><span>$t:user.profile.recent_posts</span></h3>
               <a href="/users/{{route.userId}}/posts" class="mg-more">

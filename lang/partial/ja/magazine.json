@@ -61,5 +61,8 @@
   "footer_big": "今日もお立ち寄りいただき\nありがとうございます 🌿",
   "footer_about_cta": "ファリョンについて",
   "on": "オン",
-  "off": "オフ"
+  "off": "オフ",
+  "board_category_empty_title": "この分類にはまだ記事がありません",
+  "board_category_empty_desc": "別の分類を選ぶか、すべての記事をご覧ください。",
+  "board_category_show_all": "すべての記事を見る"
 }

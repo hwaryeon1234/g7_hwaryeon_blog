@@ -1,3 +1,4 @@
+import { sitePath } from '../support/apiUrl';
 /**
  * IDV Modal Launcher (hwaryeon-magazine)
  *
@@ -122,6 +123,29 @@ interface ChallengeResponseData {
   claim_secret?: string;
 }
 
+/** 외부 재확인에서 돌아올 때 붙는 일회용 결과 쿼리 — 돌아갈 경로에 다시 싣지 않는다(지난 왕복의 값이 따라가지 않게). */
+const RETURN_RESULT_QUERY_KEYS = ['verification_token', 'social_reauth', 'social_error'];
+
+/**
+ * 외부 수단이 확인을 마치고 돌려보낼 지금 화면 경로를 만듭니다.
+ *
+ * 같은 출처 경로+쿼리만 쓴다(절대 주소·해시 없음). 지난 왕복의 결과 쿼리는 뺀다.
+ *
+ * @returns 경로 (`/` 로 시작), 만들 수 없으면 null
+ */
+function currentReturnPath(): string | null {
+  const pathname = typeof window !== 'undefined' ? window.location?.pathname : undefined;
+  if (typeof pathname !== 'string' || !pathname.startsWith('/') || pathname.startsWith('//')) {
+    return null;
+  }
+  const params = new URLSearchParams(window.location?.search ?? '');
+  for (const key of RETURN_RESULT_QUERY_KEYS) {
+    params.delete(key);
+  }
+  const query = params.toString();
+  return query ? `${pathname}?${query}` : pathname;
+}
+
 /**
  * `POST /api/identity/challenges` 로 challenge 를 시작합니다.
  *
@@ -137,6 +161,10 @@ async function startChallenge(
   // 428 이 알려 준 정책 — 서버가 그 정책별 문구를 고른다(켜져 있고 목적이 같을 때만).
   if (payload.policy_key) body.policy_key = payload.policy_key;
   if (target) body.target = target;
+  // 외부 화면을 거치는 수단(회사 계정 다시 로그인·소셜 다시 로그인 등)이 확인을 마치고 돌려보낼 곳 — 지금 화면.
+  // 싣지 않으면 서버 기본값(마이페이지·첫 화면)으로 돌아가 하던 일을 이어 갈 수 없다. 서버는 같은 출처 경로만 받는다.
+  const returnPath = currentReturnPath();
+  if (returnPath) body.return_path = returnPath;
 
   // challenge 시작 주소는 428 응답 본문(`challenge_start_url`)에서 온다. 코어 `G7Core.api` 로 보내면
   // Bearer·XSRF 는 동일 출처 대상에만 실리고(교차 출처 서버가 428 을 흉내 내 자기 주소를 넣어도 토큰이
@@ -326,12 +354,20 @@ export async function sirsoftBasicIdentityLauncher(payload: VerificationPayload)
     unsubscribe?.();
     return identity.redirectExternally({
       ...payload,
+      // 해석한 대상을 함께 보관한다 — 전체화면은 페이지를 새로 읽어 전역 상태가 사라지고, 비회원은 로그인 세션에서
+      // 대상을 얻을 수 없다. 전체화면의 [코드 재전송] 이 이 값을 되살려 싣는다(restoreIdentityTargetHandler).
+      target: target ?? payload.target ?? null,
       render_hint: 'external_redirect',
       // 인증 화면은 `query.return_url` 을 읽는다 — 같은 출처 경로+쿼리만 넘긴다(절대 주소 아님). 해시는 빼는데,
       // 인증 화면의 복귀 이동(mergeQuery)이 쿼리를 덧붙일 때 해시 안으로 들어가지 않게 하기 위해서다.
-      redirect_url: `/identity/challenge?challenge_id=${encodeURIComponent(challenge.id)}&return_url=${encodeURIComponent(
-        `${window.location.pathname}${window.location.search}`,
-      )}`,
+      // 외부 인증기관이 그대로 여는 복귀 주소라 사이트 마운트 접두사를 붙인다 — 없으면 하위 폴더 사이트에서
+      // 인증을 마친 사용자가 사이트 밖으로 돌아온다(`return_url` 의 pathname 은 이미 접두사를 갖고 있고, 복귀 이동이 그대로 받는다).
+      redirect_url: sitePath(
+        `/identity/challenge?challenge_id=${encodeURIComponent(challenge.id)}&return_url=${encodeURIComponent(
+          // base-path:allow 복귀 주소는 브라우저가 그대로 열 값이라 접두사를 품은 원본을 쓴다(위 주석).
+          `${window.location.pathname}${window.location.search}`,
+        )}`,
+      ),
     });
   }
 
@@ -405,6 +441,90 @@ export function rememberIdentityClaimHandler(
     return false;
   }
   claimSecrets.set(id, secret);
+  return true;
+}
+
+/** 전체화면이 되살릴 수 있는 보관값의 수명 — 같은 탭에서 한참 전에 시작한 다른 인증의 대상이 섞이지 않게. */
+const TARGET_STASH_TTL_MS = 30 * 60 * 1000;
+
+/**
+ * 전체화면 본인인증 진입 때, 넘어오기 전 화면이 세션 보관함에 남긴 인증 대상을 화면 상태로 되살립니다.
+ *
+ * 모달을 열지 못해 전체화면으로 넘어가면 페이지를 새로 읽어 전역 상태(`_global.identityChallenge.target`)가 사라진다.
+ * 비회원은 로그인 세션에서 대상을 얻을 수 없어 [코드 재전송] 이 대상 없이 나가 422 로 거절됐다. launcher(와 코어
+ * 기본 launcher)가 넘어가기 전 코어 보관함(`G7Core.identity.redirectStashKey`)에 대상을 함께 넣으므로, 그 값의
+ * 이메일·전화번호만 꺼내 `_local.identity_target` 에 둔다. 30분이 지났거나 깨진 보관값은 쓰지 않는다.
+ *
+ * @param _action 액션 정의 (인자 없음)
+ * @param _context 실행 컨텍스트 (미사용 — 상태는 G7Core.state 로 쓴다)
+ * @return 되살린 대상, 없으면 null
+ */
+export function restoreIdentityTargetHandler(_action?: unknown, _context?: unknown): IdentityVerificationTarget | null {
+  const G7Core = (window as any).G7Core;
+  const key: string = G7Core?.identity?.redirectStashKey ?? 'g7.identity.redirectStash';
+
+  let stash: { payload?: { target?: Record<string, unknown> | null }; stashed_at?: number } | null = null;
+  try {
+    const raw = window.sessionStorage?.getItem(key);
+    stash = raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+
+  if (!stash || typeof stash.stashed_at !== 'number' || Date.now() - stash.stashed_at > TARGET_STASH_TTL_MS) {
+    return null;
+  }
+
+  const source = stash.payload?.target ?? null;
+  const target: IdentityVerificationTarget = {};
+  if (typeof source?.email === 'string' && source.email !== '') target.email = source.email;
+  if (typeof source?.phone === 'string' && source.phone !== '') target.phone = source.phone;
+
+  if (!target.email && !target.phone) {
+    return null;
+  }
+
+  G7Core?.state?.setLocal?.({ identity_target: target });
+
+  return target;
+}
+
+/**
+ * 전체화면 본인인증으로 넘어가기 전에 인증 대상을 세션 보관함에 남깁니다(7.2.1 가입 후 본인인증).
+ *
+ * 가입 폼은 가입 응답이 인증 건을 돌려주면 코드 입력 화면(`/identity/challenge`)으로 간다. 그 화면은 페이지를 새로 읽고
+ * 비회원이라 로그인 세션에서 대상을 얻을 수 없으므로, [코드 다시 받기] 가 가입 이메일을 싣도록 launcher 와 같은 보관함·모양
+ * (`{ payload: { purpose, target }, stashed_at }`)으로 남긴다. 이메일·전화번호만 보관하고, 둘 다 없으면 남기지 않는다.
+ *
+ * @param action 액션 정의 — `params.target`(email·phone) 또는 `params.email`·`params.phone`, 그리고 `params.purpose`
+ * @param _context 실행 컨텍스트 (미사용)
+ * @return 보관했으면 true
+ */
+export function stashIdentityTargetHandler(
+  action?: { params?: { target?: Record<string, unknown> | null; email?: string; phone?: string; purpose?: string } },
+  _context?: unknown,
+): boolean {
+  const G7Core = (window as any).G7Core;
+  const key: string = G7Core?.identity?.redirectStashKey ?? 'g7.identity.redirectStash';
+  // 대상은 `target` 객체 또는 평평한 `email`·`phone` 으로 받는다(레이아웃 속성은 평평한 쪽이 간단하다)
+  const source = action?.params?.target ?? { email: action?.params?.email, phone: action?.params?.phone };
+  const target: IdentityVerificationTarget = {};
+  if (typeof source?.email === 'string' && source.email.trim() !== '') target.email = source.email.trim();
+  if (typeof source?.phone === 'string' && source.phone.trim() !== '') target.phone = source.phone.trim();
+
+  if (!target.email && !target.phone) {
+    return false;
+  }
+
+  try {
+    window.sessionStorage?.setItem(
+      key,
+      JSON.stringify({ payload: { purpose: action?.params?.purpose ?? 'signup', target }, stashed_at: Date.now() }),
+    );
+  } catch {
+    return false;
+  }
+
   return true;
 }
 

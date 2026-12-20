@@ -161,6 +161,14 @@
       }
     },
     {
+      "path": "/mypage/required-info",
+      "layout": "mypage/required-info",
+      "auth_required": true,
+      "meta": {
+        "title": "$t:member.required_info.title"
+      }
+    },
+    {
       "path": "/mypage/profile/edit",
       "layout": "mypage/profile-edit",
       "auth_required": true,

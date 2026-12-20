@@ -67,5 +67,8 @@
   },
   "magazine": {
     "$partial": "partial/ja/magazine.json"
+  },
+  "member": {
+    "$partial": "partial/ja/member.json"
   }
 }

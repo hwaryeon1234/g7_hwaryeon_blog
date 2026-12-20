@@ -1192,6 +1192,8 @@
     "visitor_summary": "訪問者サマリー",
     "claimable": "クレーム申請可能商品",
     "claims": "クレーム申請履歴",
-    "claim": "クレーム申請書"
+    "claim": "クレーム申請書",
+    "profileFields": "会員情報の項目",
+    "registerFields": "登録項目"
   }
 }

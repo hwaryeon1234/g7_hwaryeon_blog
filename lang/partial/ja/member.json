@@ -1,0 +1,58 @@
+{
+  "display_name": {
+    "label": "表示名",
+    "option_default": "既定 ({{label}})",
+    "preview": "ほかの会員には「{{name}}」と表示されます。",
+    "preview_sample": "例: ほかの会員には「{{name}}」のように表示されます。",
+    "requires_nickname": "この種類を使うにはニックネームを入力してください。",
+    "reselect": "以前に選んだ種類(「{{kind}}」)は使えなくなりました。種類を選び直してください。それまでは既定の種類({{fallback}})で表示されます。"
+  },
+  "fields": {
+    "select_placeholder": "選択してください",
+    "other": "その他(直接入力)",
+    "other_input": "{{label}}を直接入力",
+    "other_placeholder": "直接入力してください",
+    "range_start": "{{label}} 開始日",
+    "range_end": "{{label}} 終了日",
+    "zipcode": "郵便番号",
+    "address": "住所",
+    "address_detail": "番地・建物名",
+    "zipcode_label": "{{label}} 郵便番号",
+    "address_label": "{{label}} 住所",
+    "address_detail_label": "{{label}} 番地・建物名",
+    "upload_after_signup": "登録後に会員情報からアップロードできます。",
+    "signup_fields_changed": "登録項目が変更されたため、画面を読み込み直しました。入力内容を確認してもう一度送信してください。",
+    "section_extra": "追加情報",
+    "locked_identity": "本人確認で確認された項目のため、直接変更できません。",
+    "locked_admin_only": "管理者のみ変更できる項目です。",
+    "locked_until": "次に変更できる日: {{date}}",
+    "locked_generic": "変更できない項目です。",
+    "file_add": "ファイルを追加",
+    "file_add_label": "{{label}} ファイルを追加",
+    "file_remove": "{{name}}を削除",
+    "file_rules": "許可される拡張子: {{extensions}} / 1ファイル最大 {{size}}MB / 最大 {{count}}個",
+    "agreement_required": "(必須)",
+    "agreement_optional": "(任意)"
+  },
+  "required_info": {
+    "title": "追加情報の入力",
+    "notice": "引き続きご利用いただくには、以下の項目を入力してください。({{count}}件)",
+    "loading": "入力する項目を読み込んでいます。",
+    "save": "保存して続ける",
+    "saving": "保存しています",
+    "saved": "追加情報を保存しました。",
+    "remaining": "まだ入力していない項目が{{count}}件あります。",
+    "logout": "ログアウト",
+    "pending_modal": {
+      "editor_label": "追加情報が必要な案内ウィンドウ",
+      "title": "追加情報が必要です",
+      "message": "この機能を使うには、先に追加情報を入力してください。今すぐ入力しますか?",
+      "close": "閉じる",
+      "go": "入力する"
+    },
+    "identity": {
+      "expired": "本人確認の有効期限が切れました。もう一度本人確認を行ってください。",
+      "invalid": "本人確認の情報を確認できません。もう一度本人確認を行ってください。"
+    }
+  }
+}
