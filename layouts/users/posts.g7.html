@@ -9,8 +9,9 @@
       <og type="profile"/>
     </seo>
   </meta>
-  <!-- 프로필 머리말(이름·아바타) — 회원만 볼 수 있다. 화면에 다시 들어올 때마다 새로 받아 프로필이 바뀐 뒤에도 옛 값이 남지 않게 한다. -->
-  <data-source id="userProfile" label_key="$t:editor.data_source.userProfile" type="api" endpoint="/api/users/{{route.userId}}/profile" method="GET" :auto_fetch="true" :auth_required="true" :refetchOnMount="true" loading_strategy="progressive">
+  <!-- 프로필 머리말(이름·비공개 여부) — 화면에 다시 들어올 때마다 새로 받아 프로필이 바뀐 뒤에도 옛 값이 남지 않게 한다.
+       비로그인 방문자도 받는다(auth_mode optional) — 비공개 여부(is_private, 7.2.2+)를 알아야 글 목록 403 을 안내로 바꿔 그린다. 로그인했으면 토큰을 실어 본인을 알아보게 한다. -->
+  <data-source id="userProfile" label_key="$t:editor.data_source.userProfile" type="api" endpoint="/api/users/{{route.userId}}/profile" method="GET" :auto_fetch="true" auth_mode="optional" :refetchOnMount="true" loading_strategy="progressive">
     <error-handling>
       <on-code code="404">
         <show-error-page target="content"/>
@@ -20,6 +21,12 @@
   <!-- 그 사람이 쓴 글 — 위 프로필과 달리 비회원도 읽는다(공개 게시판의 글이므로). 로그인했으면 토큰을 실어 보는 사람이 읽을 수 있는 게시판의 글까지 보인다. 페이지 번호는 URL 질의에서 온다. -->
   <data-source id="userPosts" label_key="$t:editor.data_source.userPosts" type="api" endpoint="/api/modules/sirsoft-board/users/{{route.userId}}/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive">
     <params page="{{query.page || 1}}" :per_page="20"/>
+    <error-handling>
+      <on-code code="403">
+        <!-- 비공개 회원(profile_private, 그누보드7 7.2.2+) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다 -->
+        <suppress/>
+      </on-code>
+    </error-handling>
   </data-source>
   <permissions/>
   <slot name="content">
@@ -27,8 +34,23 @@
       <container data-type="layout" class="py-8">
         <responsive on="portable" class="py-4"/>
         <!-- 로딩 상태 -->
-        <div data-if="{{userPosts === undefined}}" class="flex justify-center items-center py-20">
+        <div data-if="{{userPosts === undefined &amp;&amp; userProfile?.data?.is_private !== true}}" class="flex justify-center items-center py-20">
           <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white"/>
+        </div>
+        <!-- 비공개 회원 — 이름과 안내 한 줄만. 프로필로 돌아가는 길은 남긴다 -->
+        <div data-if="{{userProfile?.data?.is_private === true}}" data-ref="user_posts_private_notice" class="mg-me">
+          <div class="mg-page-head mg-page-head-sm">
+            <a href="/users/{{route.userId}}" class="mg-kicker mg-kicker-link">
+              <on type="click">
+                <navigate/>
+              </on>
+              {{userProfile.data?.name ?? ''}}
+            </a>
+            <h1 class="mg-page-title"><span class="mg-emoji" aria-hidden="true">🔒</span><span>{{userProfile.data?.name ?? '-'}}</span></h1>
+          </div>
+          <div class="mg-empty mg-empty-sm">
+            <p class="mg-empty-desc">$t:user.profile.private_notice</p>
+          </div>
         </div>
         <!-- 게시글 목록 -->
         <div data-if="{{userPosts.data}}">

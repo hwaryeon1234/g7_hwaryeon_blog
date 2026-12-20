@@ -25,7 +25,7 @@
             "endpoint": "/api/users/{{route.userId}}/profile",
             "method": "GET",
             "auto_fetch": true,
-            "auth_required": true,
+            "auth_mode": "optional",
             "refetchOnMount": true,
             "loading_strategy": "progressive",
             "errorHandling": {
@@ -51,7 +51,13 @@
                 "page": "{{query.page || 1}}",
                 "per_page": 20
             },
-            "comment": "그 사람이 쓴 글 — 위 프로필과 달리 비회원도 읽는다(공개 게시판의 글이므로). 로그인했으면 토큰을 실어 보는 사람이 읽을 수 있는 게시판의 글까지 보인다. 페이지 번호는 URL 질의에서 온다."
+            "comment": "그 사람이 쓴 글 — 위 프로필과 달리 비회원도 읽는다(공개 게시판의 글이므로). 로그인했으면 토큰을 실어 보는 사람이 읽을 수 있는 게시판의 글까지 보인다. 페이지 번호는 URL 질의에서 온다.",
+            "errorHandling": {
+                "403": {
+                    "comment": "비공개 회원(profile_private) — 예정된 거절이다. 화면은 프로필의 is_private 로 안내를 그리므로 알림을 띄우지 않는다",
+                    "handler": "suppress"
+                }
+            }
         }
     ],
     "permissions": [],
@@ -82,7 +88,7 @@
                                 "comment": "로딩 상태",
                                 "type": "basic",
                                 "name": "Div",
-                                "if": "{{userPosts === undefined}}",
+                                "if": "{{userPosts === undefined && userProfile?.data?.is_private !== true}}",
                                 "props": {
                                     "className": "flex justify-center items-center py-20"
                                 },
@@ -93,6 +99,82 @@
                                         "props": {
                                             "className": "animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white"
                                         }
+                                    }
+                                ]
+                            },
+                            {
+                                "comment": "비공개 회원 — 이름과 안내 한 줄만. 프로필로 돌아가는 길은 남긴다",
+                                "id": "user_posts_private_notice",
+                                "type": "basic",
+                                "name": "Div",
+                                "if": "{{userProfile?.data?.is_private === true}}",
+                                "props": {
+                                    "className": "mg-me"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-page-head mg-page-head-sm"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "props": {
+                                                    "className": "mg-kicker mg-kicker-link",
+                                                    "href": "/users/{{route.userId}}"
+                                                },
+                                                "text": "{{userProfile.data?.name ?? ''}}",
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "H1",
+                                                "props": {
+                                                    "className": "mg-page-title"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-emoji",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "🔒"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "{{userProfile.data?.name ?? '-'}}"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-empty mg-empty-sm"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "P",
+                                                "props": {
+                                                    "className": "mg-empty-desc"
+                                                },
+                                                "text": "$t:user.profile.private_notice"
+                                            }
+                                        ]
                                     }
                                 ]
                             },

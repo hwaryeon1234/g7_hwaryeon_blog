@@ -21,7 +21,8 @@
         "post_title": "Title",
         "post_views": "Views",
         "post_date": "Date",
-        "badge_blinded": "Blinded"
+        "badge_blinded": "Blinded",
+        "private_notice": "This member has chosen not to share their profile."
     },
     "nav": {
         "home": "Home",
@@ -195,7 +196,8 @@
             "modal_write_review": "Write Review"
         },
         "mypage_profile": {
-            "withdrawModal": "Withdraw Membership"
+            "withdrawModal": "Withdraw Membership",
+            "logoutAllDevicesModal": "Log out of all devices"
         },
         "identity_challenge_modal": "Identity Verification",
         "notification_delete_all_confirm_modal": "Delete All Notifications",

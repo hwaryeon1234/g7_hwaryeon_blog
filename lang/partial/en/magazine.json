@@ -61,5 +61,8 @@
   "footer_big": "Thanks for stopping by today.\nCome back anytime 🌿",
   "footer_about_cta": "More about Hwaryeon",
   "on": "On",
-  "off": "Off"
+  "off": "Off",
+  "board_category_empty_title": "No posts in this category yet",
+  "board_category_empty_desc": "Pick another category or browse all posts.",
+  "board_category_show_all": "See all posts"
 }

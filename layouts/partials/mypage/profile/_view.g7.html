@@ -61,6 +61,9 @@
           <span class="mg-dot" aria-hidden="true"/>
           <span>$t:mypage.profile.last_login</span>
           <span class="mg-me-meta-val" title="{{user.data?.last_login_at ?? ''}}">{{user.data?.last_login_human ?? '-'}}</span>
+          <!-- 프로필 공개 여부(7.2.0) — 수정 화면에서 바꾼다. 받은 값이 없으면(옛 서버) 공개로 본다 -->
+          <span class="mg-dot" aria-hidden="true"/>
+          <span data-ref="profile_view_public">{{user.data?.profile_public === false ? $t('mypage.profile.profile_public_off') : $t('mypage.profile.profile_public_on')}}</span>
         </p>
         <p data-if="{{user.data?.status === 'withdrawn' &amp;&amp; user.data?.withdrawn_at}}" class="mg-me-meta">
           <span>$t:mypage.profile.withdrawn_at</span>
@@ -83,93 +86,66 @@
         </a>
       </div>
     </div>
-    <!-- 소개 — 서명·자기소개를 글처럼 -->
-    <div data-ref="profile_view_bio_card" class="mg-sec">
+    <!-- 아래 칸들은 그누보드7 7.2.0+ 항목 계약(데이터소스 profileFields)대로 그린다 — 운영자가 환경설정 > 회원에서 켠 항목만, 정한 순서로 보인다.
+         묶음 계산은 화면의 computed profileFieldGroups(basic·contact·location·profile·extra)와 profileExtensionGroups(모듈·플러그인 항목을 확장마다)다. -->
+    <!-- 소개 — 서명·자기소개를 글처럼. 확장(소셜 로그인·개인정보 등)이 이 칸 뒤에 자기 카드를 붙이므로 노드와 이름은 그대로 둔다 -->
+    <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'profile'; })}}" data-ref="profile_view_bio_card" class="mg-sec">
       <h3 class="mg-sec-title"><span aria-hidden="true">✍️</span><span>$t:mypage.profile.section_signature_bio</span></h3>
-      <div class="mg-kv">
-        <div class="mg-kv-row">
-          <span class="mg-kv-key">$t:mypage.profile.bio</span>
-          <span class="mg-kv-val mg-kv-text">{{user.data?.bio || '-'}}</span>
-        </div>
-        <div class="mg-kv-row">
-          <span class="mg-kv-key">$t:mypage.profile.signature</span>
-          <span class="mg-kv-val mg-kv-text">{{user.data?.signature || '-'}}</span>
-        </div>
+      <div data-each="memberFieldGroup in {{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'profile'; })}}">
+        <include src="partials/member/_member_fields_view.g7.html"/>
       </div>
     </div>
-    <!-- 연락처 · 지역 — 두 단 목록. 상자 없이 가는 선만 -->
-    <div class="mg-sec-cols">
-      <div class="mg-sec">
+    <!-- 연락처 · 지역 — 둘 다 있으면 두 단, 하나면 한 단. 상자 없이 가는 선만 -->
+    <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; }) || ($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; })}}" class="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; }) &amp;&amp; ($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; }) ? 'mg-sec-cols' : ''}}">
+      <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; })}}" data-ref="profile_view_contact_card" class="mg-sec">
         <h3 class="mg-sec-title"><span aria-hidden="true">📇</span><span>$t:mypage.profile.contact_info</span></h3>
-        <div class="mg-kv">
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.mobile</span>
-            <span class="mg-kv-val">{{user.data?.mobile || '-'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.phone</span>
-            <span class="mg-kv-val">{{user.data?.phone || '-'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.homepage</span>
-            <span class="mg-kv-val">{{user.data?.homepage || '-'}}</span>
-          </div>
+        <div data-each="memberFieldGroup in {{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'contact'; })}}">
+          <include src="partials/member/_member_fields_view.g7.html"/>
         </div>
       </div>
-      <div class="mg-sec">
+      <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; })}}" data-ref="profile_view_location_card" class="mg-sec">
         <h3 class="mg-sec-title"><span aria-hidden="true">🌏</span><span>$t:mypage.profile.location_info</span></h3>
-        <div class="mg-kv">
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.language</span>
-            <span class="mg-kv-val">{{user.data?.language_label ?? user.data?.language ?? '-'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.timezone</span>
-            <span class="mg-kv-val">{{user.data?.timezone ?? '-'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.country</span>
-            <span class="mg-kv-val">{{user.data?.country_name ?? user.data?.country ?? '-'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key">$t:mypage.profile.address</span>
-            <span class="mg-kv-val">{{user.data?.zipcode || user.data?.address || user.data?.address_detail ? ((user.data?.zipcode ? '(' + user.data.zipcode + ') ' : '') + (user.data?.address ?? '') + (user.data?.address_detail ? ' ' + user.data.address_detail : '')) : '-'}}</span>
-          </div>
+        <div data-each="memberFieldGroup in {{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'location'; })}}">
+          <include src="partials/member/_member_fields_view.g7.html"/>
         </div>
       </div>
     </div>
-    <!-- 알림 설정 — 보기 화면이라 체크칸 대신 켜짐/꺼짐 표시. 바꾸기는 정보 수정에서 -->
-    <div data-if="{{user.data?.notify_comment !== undefined}}" class="mg-sec">
-      <h3 class="mg-sec-title"><span aria-hidden="true">🔔</span><span>$t:mypage.notification_settings.title</span></h3>
-      <div class="mg-kv">
-          <div class="mg-kv-row">
-            <span class="mg-kv-key mg-kv-key-wide">
-              <span class="mg-kv-strong">$t:mypage.notification_settings.post_complete</span>
-              <span class="mg-kv-hint">$t:mypage.notification_settings.post_complete_desc</span>
-            </span>
-            <span class="mg-onoff {{user.data?.notify_post_complete ? 'is-on' : ''}}">{{user.data?.notify_post_complete ? '$t:magazine.on' : '$t:magazine.off'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key mg-kv-key-wide">
-              <span class="mg-kv-strong">$t:mypage.notification_settings.post_reply</span>
-              <span class="mg-kv-hint">$t:mypage.notification_settings.post_reply_desc</span>
-            </span>
-            <span class="mg-onoff {{user.data?.notify_post_reply ? 'is-on' : ''}}">{{user.data?.notify_post_reply ? '$t:magazine.on' : '$t:magazine.off'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key mg-kv-key-wide">
-              <span class="mg-kv-strong">$t:mypage.notification_settings.comment</span>
-              <span class="mg-kv-hint">$t:mypage.notification_settings.comment_desc</span>
-            </span>
-            <span class="mg-onoff {{user.data?.notify_comment ? 'is-on' : ''}}">{{user.data?.notify_comment ? '$t:magazine.on' : '$t:magazine.off'}}</span>
-          </div>
-          <div class="mg-kv-row">
-            <span class="mg-kv-key mg-kv-key-wide">
-              <span class="mg-kv-strong">$t:mypage.notification_settings.reply_comment</span>
-              <span class="mg-kv-hint">$t:mypage.notification_settings.reply_comment_desc</span>
-            </span>
-            <span class="mg-onoff {{user.data?.notify_reply_comment ? 'is-on' : ''}}">{{user.data?.notify_reply_comment ? '$t:magazine.on' : '$t:magazine.off'}}</span>
-          </div>
+    <!-- 추가 정보 — 운영자가 환경설정에서 추가한 항목(파일 항목 포함). 항목이 없으면 그리지 않는다 -->
+    <div data-if="{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'extra'; })}}" data-ref="profile_view_extra_card" class="mg-sec">
+      <h3 class="mg-sec-title"><span aria-hidden="true">🗒️</span><span>$t:member.fields.section_extra</span></h3>
+      <div data-each="memberFieldGroup in {{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'extra'; })}}">
+        <include src="partials/member/_member_fields_view.g7.html"/>
+      </div>
+    </div>
+    <!-- 확장별 칸 — 모듈과 플러그인이 회원 항목으로 선언한 값(게시판 알림 등)을 확장마다 한 칸으로. 제목은 그 확장의 이름이다 -->
+    <div data-each="memberFieldGroup in {{$computed.profileExtensionGroups ?? []}}" data-ref="profile_view_extension_card_{{memberFieldGroup.key}}" class="mg-sec">
+      <h3 class="mg-sec-title"><span>{{memberFieldGroup.title}}</span></h3>
+      <include src="partials/member/_member_fields_view.g7.html"/>
+    </div>
+    <!-- 보안 — 모든 기기에서 로그아웃. 2단계 인증 플러그인이 이 칸 안에 등록·해제 칸을 끼워 넣는 자리이기도 하다(data-ref 앵커) -->
+    <div data-ref="profile_security_card" data-if="{{user.data?.status !== 'withdrawn'}}" class="mg-sec">
+      <h3 class="mg-sec-title"><span aria-hidden="true">🔐</span><span>$t:mypage.security.title</span></h3>
+      <div data-ref="profile_security_logout_all" class="mg-kv">
+        <div class="mg-kv-row mg-kv-row-action">
+          <span class="mg-kv-key mg-kv-key-wide">
+            <span class="mg-kv-strong">$t:mypage.security.logout_all.label</span>
+            <span class="mg-kv-hint">$t:mypage.security.logout_all.description</span>
+          </span>
+          <!-- [모든 기기에서 로그아웃] — 바로 로그아웃하지 않고 확인 창부터 연다(이 기기 토큰까지 지워지므로) -->
+          <button data-ref="logout_all_devices_button" type="button" class="mg-btn mg-btn-line">
+            <on type="click">
+              <!-- 확인 창 상태(처리 중)는 창 고유 전역 이름 공간에 두고 열 때마다 비운다(탈퇴 창과 같은 방식) -->
+              <set-state target="global" :logoutAllDevicesModal="null"/>
+              <set-state target="global">
+                <field name="logoutAllDevicesModal">
+                  <field name="isProcessing" :value="false"/>
+                </field>
+              </set-state>
+              <open-modal target="logoutAllDevicesModal"/>
+            </on>
+            <span>$t:mypage.security.logout_all.button</span>
+          </button>
+        </div>
       </div>
     </div>
     <!-- 회원 탈퇴 — 맨 아래 조용한 칸. 빨간 상자 대신 선 하나와 설명 -->

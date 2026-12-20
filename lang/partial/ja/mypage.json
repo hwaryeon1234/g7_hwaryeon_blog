@@ -163,7 +163,27 @@
       "expired": "期限切れ",
       "other_devices_logged_out": "他の端末ではログアウトされました。この端末はログイン状態が維持されます。",
       "changed_toast": "パスワードが変更されました。他の端末ではログアウトされました。"
-    }
+    },
+    "locked_by_company": "会社アカウントで管理されている項目です",
+    "profile_public_description": "オフにすると、ほかの人は私のプロフィールと投稿一覧を見られません。自分が書いた記事の名前はそのまま表示されます。",
+    "profile_public_label": "プロフィールを公開",
+    "profile_public_locked_until": "{{date}}以降に変更できます。",
+    "profile_public_off": "非公開",
+    "profile_public_on": "公開",
+    "reauth_code_label": "認証コード",
+    "reauth_code_placeholder": "6桁の認証コード",
+    "reauth_code_sent": "認証コードをメールで送信しました。",
+    "reauth_code_sent_generic": "認証コードを送信しました。",
+    "reauth_confirm": "確認",
+    "reauth_continue": "本人確認を続ける",
+    "reauth_external_failed": "本人確認画面に移動できません。しばらくしてからもう一度お試しいただくか、管理者にお問い合わせください。",
+    "reauth_notice": "パスワードのないアカウントです。登録したメールアドレスに届く認証コードで本人確認をしてください。パスワードを設定すると、パスワードで確認できます。",
+    "reauth_request_code": "認証コードを受け取る",
+    "reauth_resend_code": "認証コードを再送する",
+    "reauth_unavailable": "このアカウントは登録メールアドレスで認証コードを受け取れません。「本人確認を続ける」でも確認できない場合は、管理者にお問い合わせください。",
+    "reauth_valid_until": "{{until}}まで有効です",
+    "verify_identity_message": "会員情報を変更するには本人確認が必要です。",
+    "verify_identity_title": "本人確認"
   },
   "orders": {
     "title": "注文履歴",
@@ -562,5 +582,18 @@
     "confirm_checkbox": "上記の内容を確認し、退会に同意します。",
     "confirm_button": "退会する",
     "success": "会員退会が完了しました。"
+  },
+  "security": {
+    "title": "セキュリティ",
+    "logout_all": {
+      "label": "すべての端末からログアウト",
+      "description": "この端末を含め、ログインしているすべての端末からログアウトします。",
+      "button": "すべての端末からログアウト",
+      "modal_title": "すべての端末からログアウト",
+      "confirm_message": "この端末を含め、ログインしているすべての端末からログアウトします。続けますか?",
+      "confirm_button": "ログアウト",
+      "success": "すべての端末からログアウトしました。",
+      "failed": "ログアウトできませんでした。しばらくしてからもう一度お試しください。"
+    }
   }
 }

@@ -18,9 +18,10 @@
           <span data-if="{{post?.row_type !== 'notice'}}">{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
         </span>
         <div class="mg-row-body">
-          <span data-if="{{post?.category || post?.row_type === 'reply' || post?.is_secret}}" class="mg-kicker">
+          <!-- 공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다 -->
+          <span data-if="{{(post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.is_secret}}" class="mg-kicker">
             <span data-if="{{post?.row_type === 'reply'}}">$t:magazine.reply</span>
-            <span data-if="{{post?.category}}">{{post?.category}}</span>
+            <span data-if="{{post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; post?.category === $t('magazine.notice'))}}">{{post?.category}}</span>
             <icon data-if="{{post?.is_secret}}" name="lock" size="xs"/>
           </span>
           <h2 class="mg-row-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>

@@ -87,10 +87,10 @@
             ]
         },
         {
-            "comment": "검색·분류 결과 없음",
+            "comment": "검색 결과 없음 — 공지는 검색과 상관없이 함께 오므로 공지를 뺀 글 수로 판단한다",
             "type": "basic",
             "name": "Div",
-            "if": "{{posts?.data?.board?.slug && (query.search || query.category) && posts?.data?.pagination?.total === 0 && (posts?.data?.data ?? []).length === 0}}",
+            "if": "{{posts?.data?.board?.slug && query.search && posts?.data?.pagination?.total === 0 && (posts?.data?.data ?? []).filter(p => p?.row_type !== 'notice').length === 0}}",
             "props": {
                 "className": "mg-empty"
             },
@@ -145,6 +145,74 @@
                                 "className": "mg-btn mg-btn-line"
                             },
                             "text": "$t:board.clear_search"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "comment": "분류에 글 없음 (검색어 없이 분류만 고름) — «다른 낱말로 찾아보세요» 대신 전체 글로 돌아가는 길을 준다",
+            "type": "basic",
+            "name": "Div",
+            "if": "{{posts?.data?.board?.slug && query.category && !query.search && posts?.data?.pagination?.total === 0 && (posts?.data?.data ?? []).filter(p => p?.row_type !== 'notice').length === 0}}",
+            "props": {
+                "className": "mg-empty"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
+                        "className": "mg-empty-emoji",
+                        "aria-hidden": "true"
+                    },
+                    "text": "🗂️"
+                },
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
+                        "className": "mg-empty-title"
+                    },
+                    "text": "$t:magazine.board_category_empty_title"
+                },
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "props": {
+                        "className": "mg-empty-desc"
+                    },
+                    "text": "$t:magazine.board_category_empty_desc"
+                },
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-btn-row"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate",
+                                    "params": {
+                                        "mergeQuery": true,
+                                        "query": {
+                                            "category": "",
+                                            "page": 1
+                                        }
+                                    }
+                                }
+                            ],
+                            "props": {
+                                "href": "/board/{{route.slug}}?category=&page=1",
+                                "mergeQuery": true,
+                                "className": "mg-btn mg-btn-line"
+                            },
+                            "text": "$t:magazine.board_category_show_all"
                         }
                     ]
                 }

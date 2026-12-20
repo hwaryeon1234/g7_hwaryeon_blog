@@ -126,6 +126,11 @@
     <div data-ref="home_root" class="mg-home">
       <!-- 사이트 이름 — 머리글에 이미 보이므로 화면에는 숨기고, 검색엔진·화면 읽기를 위한 문서 제목으로만 둔다 -->
       <h1 class="mg-sr">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</h1>
+      <!-- 홈 본문 맨 위 자리(그누보드7 7.2.2) — 다른 확장이 콘텐츠를 올리는 자리다. 페이지 모듈의 「화면 노출」이 운영자가 고른 페이지 본문을 여기에 붙인다.
+           붙인 확장이 없으면 아무것도 그리지 않는다(여백도 없다). 자리 이름은 다른 템플릿도 따르는 공개 계약이라 바꾸지 않는다 -->
+      <extension-point name="home_content_top" data-ref="home_content_top_slot">
+        <default/>
+      </extension-point>
       <!-- ① 커버 — 화면 폭 가득한 표지 사진 위에 제목을 얹는다. 사진이 없으면 주제 색 바탕에 글자 표지(is-text). -->
       <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover2 {{_computed.cover.thumbnail ? '' : 'is-text'}} mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
         <on type="click">
@@ -366,6 +371,10 @@
           </a>
         </div>
       </div>
+      <!-- 홈 본문 맨 아래 자리 — 홈의 섹션들 뒤. 맨 위 자리(home_content_top)와 같은 계약이고 놓이는 곳만 다르다 -->
+      <extension-point name="home_content_bottom" data-ref="home_content_bottom_slot">
+        <default/>
+      </extension-point>
     </div>
   </slot>
 </layout>

@@ -78,12 +78,12 @@
 @source inline("text-[2rem] text-[2.5rem] text-[4rem] text-[10px]");
 
 /**
- * 기본 sans-serif 폰트
- * 동봉본은 Variable 1종이라 패밀리명이 `Pretendard Variable` 이다. 구 static 배포본을
- * 따로 설치한 환경을 위해 `Pretendard` 도 뒤에 남겨 둔다.
+ * 기본 sans-serif 폰트 — IBM Plex Sans KR (1.8.0 에서 Pretendard 대신).
+ * 동봉본(dist/vendor/ibm-plex-sans-kr)은 굵기 400·500·600·700 이라 800(extrabold)은 브라우저가 700 으로 그린다.
+ * 동봉 글꼴을 받기 전·못 받았을 때는 운영체제 한글 글꼴로 이어진다.
  */
 @theme {
-  --font-sans: 'Pretendard Variable', 'Pretendard', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'IBM Plex Sans KR', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans KR', 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
 /**
@@ -213,7 +213,7 @@
   }
 
   /* 기본 body 스타일 */
-  /* font-family 를 여기서 다시 선언하지 않는다 — 선언하면 `--font-sans`(동봉 Pretendard)를
+  /* font-family 를 여기서 다시 선언하지 않는다 — 선언하면 `--font-sans`(동봉 IBM Plex Sans KR)를
      덮어써 글꼴이 적용되지 않는다. 시스템 폰트는 `--font-sans` 스택 뒤쪽에 그대로 있다. */
   body {
     @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-white;
@@ -328,6 +328,24 @@
   .btn-danger {
     @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
     @apply dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-400;
+  }
+
+  /* 회원 항목 조각(partials/member/_member_fields — 그누보드7 7.2.0+ 기준 구현에서 가져옴)이 쓰는 의미 클래스 */
+  .btn-outline {
+    @apply px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50;
+    @apply dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700;
+  }
+
+  .text-muted {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+  }
+
+  .form-error {
+    @apply block mt-1 text-xs text-red-600 dark:text-red-400;
   }
 
   /* 입력 필드 기본 스타일 */

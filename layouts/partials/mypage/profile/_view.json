@@ -231,6 +231,21 @@
                                         "title": "{{user.data?.last_login_at ?? ''}}"
                                     },
                                     "text": "{{user.data?.last_login_human ?? '-'}}"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-dot",
+                                        "aria-hidden": "true"
+                                    }
+                                },
+                                {
+                                    "comment": "프로필 공개 여부(7.2.0) — 수정 화면에서 바꾼다. 받은 값이 없으면(옛 서버) 공개로 본다",
+                                    "id": "profile_view_public",
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "{{user.data?.profile_public === false ? $t('mypage.profile.profile_public_off') : $t('mypage.profile.profile_public_on')}}"
                                 }
                             ]
                         },
@@ -314,10 +329,11 @@
             ]
         },
         {
-            "comment": "소개 — 서명·자기소개를 글처럼",
+            "comment": "소개 — 서명·자기소개(항목 계약 profile 묶음). 확장이 이 칸 뒤에 자기 카드를 붙이므로 노드와 이름은 그대로 둔다",
             "id": "profile_view_bio_card",
             "type": "basic",
             "name": "Div",
+            "if": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'profile'; })}}",
             "props": {
                 "className": "mg-sec"
             },
@@ -347,75 +363,32 @@
                 {
                     "type": "basic",
                     "name": "Div",
-                    "props": {
-                        "className": "mg-kv"
+                    "iteration": {
+                        "source": "{{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'profile'; })}}",
+                        "item_var": "memberFieldGroup"
                     },
                     "children": [
                         {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "mg-kv-row"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-key"
-                                    },
-                                    "text": "$t:mypage.profile.bio"
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-val mg-kv-text"
-                                    },
-                                    "text": "{{user.data?.bio || '-'}}"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "mg-kv-row"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-key"
-                                    },
-                                    "text": "$t:mypage.profile.signature"
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-val mg-kv-text"
-                                    },
-                                    "text": "{{user.data?.signature || '-'}}"
-                                }
-                            ]
+                            "partial": "partials/member/_member_fields_view.json"
                         }
                     ]
                 }
             ]
         },
         {
-            "comment": "연락처 · 지역 — 두 단 목록. 상자 없이 가는 선만",
+            "comment": "연락처 · 지역 — 둘 다 있으면 두 단, 하나면 한 단",
             "type": "basic",
             "name": "Div",
+            "if": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; }) || ($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; })}}",
             "props": {
-                "className": "mg-sec-cols"
+                "className": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; }) && ($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; }) ? 'mg-sec-cols' : ''}}"
             },
             "children": [
                 {
+                    "id": "profile_view_contact_card",
                     "type": "basic",
                     "name": "Div",
+                    "if": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'contact'; })}}",
                     "props": {
                         "className": "mg-sec"
                     },
@@ -445,92 +418,23 @@
                         {
                             "type": "basic",
                             "name": "Div",
-                            "props": {
-                                "className": "mg-kv"
+                            "iteration": {
+                                "source": "{{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'contact'; })}}",
+                                "item_var": "memberFieldGroup"
                             },
                             "children": [
                                 {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.mobile"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.mobile || '-'}}"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.phone"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.phone || '-'}}"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.homepage"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.homepage || '-'}}"
-                                        }
-                                    ]
+                                    "partial": "partials/member/_member_fields_view.json"
                                 }
                             ]
                         }
                     ]
                 },
                 {
+                    "id": "profile_view_location_card",
                     "type": "basic",
                     "name": "Div",
+                    "if": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'location'; })}}",
                     "props": {
                         "className": "mg-sec"
                     },
@@ -560,109 +464,13 @@
                         {
                             "type": "basic",
                             "name": "Div",
-                            "props": {
-                                "className": "mg-kv"
+                            "iteration": {
+                                "source": "{{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'location'; })}}",
+                                "item_var": "memberFieldGroup"
                             },
                             "children": [
                                 {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.language"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.language_label ?? user.data?.language ?? '-'}}"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.timezone"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.timezone ?? '-'}}"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.country"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.country_name ?? user.data?.country ?? '-'}}"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-kv-row"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-key"
-                                            },
-                                            "text": "$t:mypage.profile.address"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-val"
-                                            },
-                                            "text": "{{user.data?.zipcode || user.data?.address || user.data?.address_detail ? ((user.data?.zipcode ? '(' + user.data.zipcode + ') ' : '') + (user.data?.address ?? '') + (user.data?.address_detail ? ' ' + user.data.address_detail : '')) : '-'}}"
-                                        }
-                                    ]
+                                    "partial": "partials/member/_member_fields_view.json"
                                 }
                             ]
                         }
@@ -671,10 +479,11 @@
             ]
         },
         {
-            "comment": "알림 설정 — 보기 화면이라 체크칸 대신 켜짐/꺼짐 표시. 바꾸기는 정보 수정에서",
+            "comment": "추가 정보 — 운영자가 환경설정에서 추가한 항목(파일 항목 포함)",
+            "id": "profile_view_extra_card",
             "type": "basic",
             "name": "Div",
-            "if": "{{user.data?.notify_comment !== undefined}}",
+            "if": "{{($computed.profileFieldGroups ?? []).some(function(g) { return g.key === 'extra'; })}}",
             "props": {
                 "className": "mg-sec"
             },
@@ -692,16 +501,96 @@
                             "props": {
                                 "aria-hidden": "true"
                             },
-                            "text": "🔔"
+                            "text": "🗒️"
                         },
                         {
                             "type": "basic",
                             "name": "Span",
-                            "text": "$t:mypage.notification_settings.title"
+                            "text": "$t:member.fields.section_extra"
                         }
                     ]
                 },
                 {
+                    "type": "basic",
+                    "name": "Div",
+                    "iteration": {
+                        "source": "{{($computed.profileFieldGroups ?? []).filter(function(g) { return g.key === 'extra'; })}}",
+                        "item_var": "memberFieldGroup"
+                    },
+                    "children": [
+                        {
+                            "partial": "partials/member/_member_fields_view.json"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "comment": "확장별 칸 — 모듈과 플러그인이 회원 항목으로 선언한 값(게시판 알림 등)을 확장마다 한 칸으로",
+            "id": "profile_view_extension_card_{{memberFieldGroup.key}}",
+            "type": "basic",
+            "name": "Div",
+            "iteration": {
+                "source": "{{$computed.profileExtensionGroups ?? []}}",
+                "item_var": "memberFieldGroup"
+            },
+            "props": {
+                "className": "mg-sec"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "H3",
+                    "props": {
+                        "className": "mg-sec-title"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "{{memberFieldGroup.title}}"
+                        }
+                    ]
+                },
+                {
+                    "partial": "partials/member/_member_fields_view.json"
+                }
+            ]
+        },
+        {
+            "comment": "보안 — 모든 기기에서 로그아웃. 2단계 인증 플러그인이 이 칸 안에 등록·해제 칸을 끼워 넣는 자리이기도 하다(id 앵커)",
+            "id": "profile_security_card",
+            "type": "basic",
+            "name": "Div",
+            "if": "{{user.data?.status !== 'withdrawn'}}",
+            "props": {
+                "className": "mg-sec"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "H3",
+                    "props": {
+                        "className": "mg-sec-title"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "aria-hidden": "true"
+                            },
+                            "text": "🔐"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "$t:mypage.security.title"
+                        }
+                    ]
+                },
+                {
+                    "id": "profile_security_logout_all",
                     "type": "basic",
                     "name": "Div",
                     "props": {
@@ -712,7 +601,7 @@
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-kv-row"
+                                "className": "mg-kv-row mg-kv-row-action"
                             },
                             "children": [
                                 {
@@ -728,7 +617,7 @@
                                             "props": {
                                                 "className": "mg-kv-strong"
                                             },
-                                            "text": "$t:mypage.notification_settings.post_complete"
+                                            "text": "$t:mypage.security.logout_all.label"
                                         },
                                         {
                                             "type": "basic",
@@ -736,143 +625,55 @@
                                             "props": {
                                                 "className": "mg-kv-hint"
                                             },
-                                            "text": "$t:mypage.notification_settings.post_complete_desc"
+                                            "text": "$t:mypage.security.logout_all.description"
                                         }
                                     ]
                                 },
                                 {
+                                    "comment": "[모든 기기에서 로그아웃] — 바로 로그아웃하지 않고 확인 창부터 연다(이 기기 토큰까지 지워지므로)",
+                                    "id": "logout_all_devices_button",
                                     "type": "basic",
-                                    "name": "Span",
+                                    "name": "Button",
+                                    "actions": [
+                                        {
+                                            "type": "click",
+                                            "handler": "sequence",
+                                            "actions": [
+                                                {
+                                                    "comment": "확인 창 상태(처리 중)는 창 고유 전역 이름 공간에 두고 열 때마다 비운다(탈퇴 창과 같은 방식)",
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "logoutAllDevicesModal": null
+                                                    }
+                                                },
+                                                {
+                                                    "handler": "setState",
+                                                    "params": {
+                                                        "target": "global",
+                                                        "logoutAllDevicesModal": {
+                                                            "isProcessing": false
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "handler": "openModal",
+                                                    "target": "logoutAllDevicesModal"
+                                                }
+                                            ]
+                                        }
+                                    ],
                                     "props": {
-                                        "className": "mg-onoff {{user.data?.notify_post_complete ? 'is-on' : ''}}"
-                                    },
-                                    "text": "{{user.data?.notify_post_complete ? '$t:magazine.on' : '$t:magazine.off'}}"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "mg-kv-row"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-key mg-kv-key-wide"
+                                        "type": "button",
+                                        "className": "mg-btn mg-btn-line"
                                     },
                                     "children": [
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-strong"
-                                            },
-                                            "text": "$t:mypage.notification_settings.post_reply"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-hint"
-                                            },
-                                            "text": "$t:mypage.notification_settings.post_reply_desc"
+                                            "text": "$t:mypage.security.logout_all.button"
                                         }
                                     ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-onoff {{user.data?.notify_post_reply ? 'is-on' : ''}}"
-                                    },
-                                    "text": "{{user.data?.notify_post_reply ? '$t:magazine.on' : '$t:magazine.off'}}"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "mg-kv-row"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-key mg-kv-key-wide"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-strong"
-                                            },
-                                            "text": "$t:mypage.notification_settings.comment"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-hint"
-                                            },
-                                            "text": "$t:mypage.notification_settings.comment_desc"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-onoff {{user.data?.notify_comment ? 'is-on' : ''}}"
-                                    },
-                                    "text": "{{user.data?.notify_comment ? '$t:magazine.on' : '$t:magazine.off'}}"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Div",
-                            "props": {
-                                "className": "mg-kv-row"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-kv-key mg-kv-key-wide"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-strong"
-                                            },
-                                            "text": "$t:mypage.notification_settings.reply_comment"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kv-hint"
-                                            },
-                                            "text": "$t:mypage.notification_settings.reply_comment_desc"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "props": {
-                                        "className": "mg-onoff {{user.data?.notify_reply_comment ? 'is-on' : ''}}"
-                                    },
-                                    "text": "{{user.data?.notify_reply_comment ? '$t:magazine.on' : '$t:magazine.off'}}"
                                 }
                             ]
                         }

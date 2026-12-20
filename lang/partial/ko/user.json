@@ -20,7 +20,8 @@
         "post_title": "제목",
         "post_views": "조회",
         "post_date": "작성일",
-        "badge_blinded": "블라인드"
+        "badge_blinded": "블라인드",
+        "private_notice": "이 회원은 프로필을 공개하지 않았어요."
     },
     "nav": {
         "home": "홈",
@@ -194,7 +195,8 @@
             "modal_write_review": "리뷰 작성"
         },
         "mypage_profile": {
-            "withdrawModal": "회원 탈퇴 확인"
+            "withdrawModal": "회원 탈퇴 확인",
+            "logoutAllDevicesModal": "모든 기기 로그아웃 확인"
         },
         "identity_challenge_modal": "본인인증",
         "notification_delete_all_confirm_modal": "알림 전체 삭제 확인",

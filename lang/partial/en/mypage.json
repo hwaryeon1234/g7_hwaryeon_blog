@@ -163,7 +163,27 @@
             "expired": "Expired",
             "other_devices_logged_out": "You have been logged out on other devices. This device stays logged in.",
             "changed_toast": "Your password has been changed. You have been logged out on other devices."
-        }
+        },
+        "locked_by_company": "Managed by your company account",
+        "profile_public_description": "When off, others cannot see your profile or the list of your posts. Your name on posts you wrote stays visible.",
+        "profile_public_label": "Show my profile",
+        "profile_public_locked_until": "You can change this after {{date}}.",
+        "profile_public_off": "Private",
+        "profile_public_on": "Public",
+        "reauth_code_label": "Verification code",
+        "reauth_code_placeholder": "6-digit code",
+        "reauth_code_sent": "We sent a verification code to your email.",
+        "reauth_code_sent_generic": "We sent you a verification code.",
+        "reauth_confirm": "Verify",
+        "reauth_continue": "Continue verification",
+        "reauth_external_failed": "We could not open the verification page. Please try again later or contact the administrator.",
+        "reauth_notice": "This account has no password. Verify yourself with a code sent to your sign-up email. Once you set a password, you can verify with it instead.",
+        "reauth_request_code": "Get code",
+        "reauth_resend_code": "Resend code",
+        "reauth_unavailable": "This account cannot receive a verification code at its sign-up email. If Continue verification does not work either, please contact the administrator.",
+        "reauth_valid_until": "Valid until {{until}}",
+        "verify_identity_message": "Please verify your identity to edit your profile.",
+        "verify_identity_title": "Verify It's You"
     },
     "orders": {
         "title": "Order History",
@@ -569,5 +589,18 @@
         "confirm_checkbox": "I understand and agree to delete my account.",
         "confirm_button": "Delete Account",
         "success": "Account has been deleted."
+    },
+    "security": {
+        "title": "Security",
+        "logout_all": {
+            "label": "Log out of all devices",
+            "description": "Log out of every device where you are signed in, including this one.",
+            "button": "Log out of all devices",
+            "modal_title": "Log out of all devices",
+            "confirm_message": "You will be logged out of every device, including this one. Continue?",
+            "confirm_button": "Log out",
+            "success": "Logged out of all devices.",
+            "failed": "Could not log out. Please try again later."
+        }
     }
 }
