@@ -4738,3 +4738,66 @@ a.mg-kicker-link:hover {
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+
+/* ───── 주제 메뉴 현재 위치 밑줄 (1.8.2) ─────
+ * 밑줄을 «글자 상자 아래 19px» 로 두었더니 글꼴이 바뀌어 글자 상자 높이가 달라지자 머리글 선 밑으로 3px 빠져 보이지 않았다.
+ * 메뉴는 머리글 높이(--mg-header-h)의 가운데에 서므로, 글자 상자 가운데에서 머리글 높이의 절반만큼 내려가 머리글 선에 겹치게 한다 —
+ * 글꼴·글자 크기가 바뀌어도 늘 선 위에 앉는다. */
+.mg-nav-link.is-active::after {
+  top: calc(50% + var(--mg-header-h) / 2 - 1px);
+  bottom: auto;
+}
+
+/* ───── 바닥글 아래 사업자 정보 (1.8.2) ─────
+ * 쇼핑몰 모듈이 user_global_footer 자리에 붙이는 사업자 정보 줄은 모듈 자체 모양(회색 판, 화면 폭 끝까지 선, 좁은 여백)이라
+ * 블로그 바닥글 밑에 다른 색 띠가 한 겹 더 붙어 보였다. 바닥글과 같은 바탕·같은 폭·같은 가는 선·같은 작은 회색 글자로 맞춰
+ * 바닥글의 마지막 줄처럼 이어지게 한다(다크 모드도 블로그 색을 따른다). 모듈이 꺼져 있으면 이 규칙은 아무것도 고르지 않는다. */
+#user_global_footer_slot {
+  background: var(--mg-paper);
+}
+
+#user_global_footer_slot > [role='contentinfo'] {
+  border-top: 0;
+  background: transparent;
+}
+
+#user_global_footer_slot > [role='contentinfo'] > div {
+  position: relative;
+  max-width: calc(var(--mg-max) + var(--mg-gutter) * 2);
+  margin: 0 auto;
+  padding: 18px var(--mg-gutter) 36px;
+  gap: 4px 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--mg-muted);
+}
+
+/* 바닥글 저작권 줄과 같은 안쪽 가는 선 — 화면 끝까지 긋지 않고 본문 폭 안에서만 */
+#user_global_footer_slot > [role='contentinfo'] > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--mg-gutter);
+  right: var(--mg-gutter);
+  height: 1px;
+  background: var(--mg-line);
+}
+
+#user_global_footer_slot > [role='contentinfo'] > div > span > span:not(:first-child) {
+  color: var(--mg-ink-2);
+}
+
+#user_global_footer_slot > [role='contentinfo'] a {
+  color: var(--mg-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#user_global_footer_slot > [role='contentinfo'] a:hover {
+  color: var(--mg-accent);
+}
+
+/* 사업자 정보가 붙으면 바닥글 저작권 줄의 아래 여백을 줄여 두 줄이 한 덩어리로 읽히게 한다 */
+.mg-root:has(#user_global_footer_slot > [role='contentinfo']) .mg-footer-bottom {
+  padding-bottom: 18px;
+}

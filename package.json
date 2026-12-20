@@ -1,6 +1,6 @@
 {
     "name": "hwaryeon-magazine",
-    "version": "1.8.1",
+    "version": "1.8.2",
     "description": "Hwaryeon Magazine - Gnuboard7 blog template",
     "type": "module",
     "main": "dist/components.js",
