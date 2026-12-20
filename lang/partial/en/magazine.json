@@ -64,5 +64,6 @@
   "off": "Off",
   "board_category_empty_title": "No posts in this category yet",
   "board_category_empty_desc": "Pick another category or browse all posts.",
-  "board_category_show_all": "See all posts"
+  "board_category_show_all": "See all posts",
+  "weekdays_short": "Sun,Mon,Tue,Wed,Thu,Fri,Sat"
 }
