@@ -4641,3 +4641,21 @@ a.mg-kicker-link:hover {
     width: 100%;
   }
 }
+
+/* ───── 공지 줄 (1.7.1) ─────
+ * 공지 줄이 각진 회색 판으로 목록 폭을 꽉 채워, 아래 회색 빈 화면 상자와 붙어 한 덩어리로 보였다.
+ * 공지는 모서리를 둥글린 옅은 면으로 띄우고, 아래 줄과 살짝 떨어뜨린다. 공지 뒤 일반 글 앞의 선은 지운다. */
+.mg-postrow.is-notice {
+  border-bottom: 0;
+  border-radius: var(--mg-radius);
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.mg-postrow.is-notice .mg-postrow-date {
+  padding-top: 0;
+}
+
+.mg-postrow.is-notice:hover {
+  background: color-mix(in srgb, var(--mg-sunken) 70%, var(--mg-line));
+}
