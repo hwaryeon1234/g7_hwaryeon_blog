@@ -36,7 +36,7 @@
             <user-info data-type="composite" author="{{post?.data?.author}}"/>
           </div>
           <div class="mg-meta">
-            <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+            <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') + ' (' + ($t('magazine.weekdays_short').split(',')[new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00').getDay()] ?? '') + ') ' + (post?.data?.created_at ?? '').slice(11, 16) : ''}}</span>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}" class="mg-dot"/>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}">$t:magazine.views|count={{post.data.view_count}}</span>
             <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}" class="mg-dot"/>

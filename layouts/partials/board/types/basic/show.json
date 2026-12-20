@@ -228,7 +228,7 @@
                                             "props": {
                                                 "title": "{{post?.data?.created_at ?? ''}}"
                                             },
-                                            "text": "{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                            "text": "{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') + ' (' + ($t('magazine.weekdays_short').split(',')[new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00').getDay()] ?? '') + ') ' + (post?.data?.created_at ?? '').slice(11, 16) : ''}}"
                                         },
                                         {
                                             "type": "basic",
