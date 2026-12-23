@@ -65,5 +65,9 @@
   "board_category_empty_title": "이 분류에는 아직 글이 없어요",
   "board_category_empty_desc": "다른 분류를 골라 보거나 전체 글을 둘러보세요.",
   "board_category_show_all": "전체 글 보기",
-  "weekdays_short": "일,월,화,수,목,금,토"
+  "weekdays_short": "일,월,화,수,목,금,토",
+  "back_to_board": "{{name}} 목록으로",
+  "more_in_board": "이 주제의 다른 글",
+  "comment_login": "댓글을 쓰려면 로그인해 주세요.",
+  "all_topics": "모든 주제"
 }

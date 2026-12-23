@@ -71,7 +71,7 @@
                     "handler": "suppress"
                 }
             },
-            "comment": "표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 중 3편이 카드가 된다."
+            "comment": "표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 5편이 카드(큰 것 1 + 작은 것 4)가 된다."
         },
         {
             "id": "photo_posts",
@@ -185,7 +185,7 @@
     ],
     "computed": {
         "cover": "{{(cover_posts?.data?.data ?? []).find(p => p.thumbnail) ?? (cover_posts?.data?.data ?? [])[0] ?? null}}",
-        "magazineCards": "{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3).sort((x, y) => (y.thumbnail ? 1 : 0) - (x.thumbnail ? 1 : 0))}}"
+        "magazineCards": "{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 5).sort((x, y) => (y.thumbnail ? 1 : 0) - (x.thumbnail ? 1 : 0))}}"
     },
     "permissions": [],
     "slots": {
@@ -537,14 +537,14 @@
                                             }
                                         ],
                                         "props": {
-                                            "href": "/boards/popular",
+                                            "href": "/boards",
                                             "className": "mg-more"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
                                                 "name": "Span",
-                                                "text": "$t:magazine.popular"
+                                                "text": "$t:magazine.all_topics"
                                             },
                                             {
                                                 "type": "basic",
@@ -692,7 +692,7 @@
                                             {
                                                 "type": "basic",
                                                 "name": "P",
-                                                "if": "{{cover_posts.data.board?.description}}",
+                                                "if": "{{cover_posts.data.board?.description && cover_posts.data.board.description !== cover_posts.data.board.name + ' 게시판'}}",
                                                 "props": {
                                                     "className": "mg-section-desc"
                                                 },
@@ -885,7 +885,7 @@
                                             {
                                                 "type": "basic",
                                                 "name": "P",
-                                                "if": "{{photo_posts.data.board?.description}}",
+                                                "if": "{{photo_posts.data.board?.description && photo_posts.data.board.description !== photo_posts.data.board.name + ' 게시판'}}",
                                                 "props": {
                                                     "className": "mg-section-desc"
                                                 },

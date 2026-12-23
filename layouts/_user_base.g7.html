@@ -150,7 +150,7 @@
             </on>
             {{board.name}}
           </a>
-          <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-nav-link">
+          <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}">
             <on type="click">
               <navigate/>
             </on>
@@ -460,6 +460,21 @@
         </div>
       </div>
     </div>
+    <!-- 좁은 화면의 주제 막대 — 머리글 메뉴가 서랍으로 숨는 폭에서, 서랍을 열지 않고 옆으로 밀어 게시판을 옮긴다. 넓은 화면에서는 CSS 가 숨긴다. -->
+    <nav data-ref="topic_bar" data-if="{{(boards?.data ?? []).length > 0}}" class="mg-topicbar" aria-label="$t:magazine.topics">
+      <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-topicbar-link {{route?.slug === board.slug ? 'is-active' : ''}}">
+        <on type="click">
+          <navigate/>
+        </on>
+        {{board.name}}
+      </a>
+      <a href="/boards/popular" class="mg-topicbar-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}">
+        <on type="click">
+          <navigate/>
+        </on>
+        $t:magazine.popular
+      </a>
+    </nav>
     <!-- ================= 본문 ================= -->
     <div data-ref="main_content_area" class="mg-main">
       <container data-type="layout" data-ref="main_content" data-slot="content" class="mg-wrap"/>

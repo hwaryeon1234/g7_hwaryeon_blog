@@ -5,7 +5,7 @@
         "ko": "화련 매거진",
         "en": "Hwaryeon Magazine"
     },
-    "version": "1.8.5",
+    "version": "1.9.0",
     "license": "MIT",
     "description": {
         "ko": "사진과 글을 매거진처럼 보여주는 개인 블로그 템플릿",
@@ -22,7 +22,7 @@
         "email": "",
         "url": "https://blog.hwaryeon.net"
     },
-    "release_date": "2026-12-21",
+    "release_date": "2026-12-23",
     "g7_version": ">=7.2.2",
     "dependencies": {
         "modules": {},

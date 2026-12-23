@@ -7,9 +7,8 @@
         <div class="mg-band-main">
           <span class="mg-band-icon" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span>
           <div class="mg-minw0">
-            <span class="mg-kicker">$t:magazine.topics</span>
             <h1 class="mg-page-title"><span>{{posts?.data?.board?.name ?? ''}}</span></h1>
-            <p data-if="{{posts?.data?.board?.description}}" class="mg-page-desc">{{posts?.data?.board?.description}}</p>
+            <p data-if="{{posts?.data?.board?.description &amp;&amp; posts.data.board.description !== posts.data.board.name + ' 게시판'}}" class="mg-page-desc">{{posts?.data?.board?.description}}</p>
           </div>
         </div>
         <div class="mg-page-tools">

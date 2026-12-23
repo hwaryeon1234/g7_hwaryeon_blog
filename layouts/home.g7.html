@@ -28,7 +28,7 @@
       </on-code>
     </error-handling>
   </data-source>
-  <!-- 표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 중 3편이 카드가 된다. -->
+  <!-- 표지·매거진 카드 — 매거진 게시판의 최신 6편. 사진이 있는 가장 새 글이 표지가 되고, 나머지 5편이 카드(큰 것 1 + 작은 것 4)가 된다. -->
   <data-source id="cover_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/magazine/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive" if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}">
     <params :per_page="6"/>
     <fallback>
@@ -120,7 +120,7 @@
     </error-handling>
   </data-source>
   <computed name="cover">{{(cover_posts?.data?.data ?? []).find(p => p.thumbnail) ?? (cover_posts?.data?.data ?? [])[0] ?? null}}</computed>
-  <computed name="magazineCards">{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 3).sort((x, y) => (y.thumbnail ? 1 : 0) - (x.thumbnail ? 1 : 0))}}</computed>
+  <computed name="magazineCards">{{(cover_posts?.data?.data ?? []).filter(p => p.id !== _computed.cover?.id).slice(0, 5).sort((x, y) => (y.thumbnail ? 1 : 0) - (x.thumbnail ? 1 : 0))}}</computed>
   <permissions/>
   <slot name="content">
     <div data-ref="home_root" class="mg-home">
@@ -189,11 +189,11 @@
       <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-strip">
         <div class="mg-strip-head">
           <span class="mg-latest-label">$t:magazine.latest_emoji</span>
-          <a href="/boards/popular" class="mg-more">
+          <a href="/boards" class="mg-more">
             <on type="click">
               <navigate/>
             </on>
-            <span>$t:magazine.popular</span>
+            <span>$t:magazine.all_topics</span>
             <icon name="arrow-right"/>
           </a>
         </div>
@@ -219,7 +219,7 @@
         <div class="mg-section-head">
           <div>
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[cover_posts.data.board?.slug ?? 'magazine'] ?? '📝'}}</span><span>{{cover_posts.data.board?.name ?? ''}}</span></h2>
-            <p data-if="{{cover_posts.data.board?.description}}" class="mg-section-desc">{{cover_posts.data.board.description}}</p>
+            <p data-if="{{cover_posts.data.board?.description &amp;&amp; cover_posts.data.board.description !== cover_posts.data.board.name + ' 게시판'}}" class="mg-section-desc">{{cover_posts.data.board.description}}</p>
           </div>
           <a href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}" class="mg-more">
             <on type="click">
@@ -255,7 +255,7 @@
         <div class="mg-section-head">
           <div>
             <h2 class="mg-section-title"><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[photo_posts.data.board?.slug ?? 'photo'] ?? '📝'}}</span><span>{{photo_posts.data.board?.name ?? ''}}</span></h2>
-            <p data-if="{{photo_posts.data.board?.description}}" class="mg-section-desc">{{photo_posts.data.board.description}}</p>
+            <p data-if="{{photo_posts.data.board?.description &amp;&amp; photo_posts.data.board.description !== photo_posts.data.board.name + ' 게시판'}}" class="mg-section-desc">{{photo_posts.data.board.description}}</p>
           </div>
           <a href="/board/{{photo_posts.data.board?.slug ?? 'photo'}}" class="mg-more">
             <on type="click">

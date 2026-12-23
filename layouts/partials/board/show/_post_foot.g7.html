@@ -1,0 +1,60 @@
+<!-- 글 아래쪽 이동 — 긴 글을 다 읽은 자리에서 바로 이전·다음 글, 목록, 같은 주제의 다른 글로 이어 간다. 위쪽 막대(_navigation)와 같은 데이터를 쓴다. -->
+<partial description="게시글 하단 이동. 이전글/다음글 + 목록 + 같은 주제의 다른 글">
+  <div data-if="{{post?.data?.id}}" class="mg-foot">
+    <div data-if="{{navigation?.data?.prev?.id || navigation?.data?.next?.id}}" class="mg-foot-pair">
+      <a href="/board/{{route.slug}}/{{navigation.data.prev.id}}" :mergeQuery="true" data-if="{{navigation?.data?.prev?.id}}" class="mg-foot-link is-prev">
+        <on type="click">
+          <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+          <navigate path="/board/{{route.slug}}/{{navigation.data.prev.id}}" :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <span class="mg-foot-label">$t:board.prev</span>
+        <span class="mg-foot-title mg-clamp-2">{{navigation.data.prev.title ?? ''}}</span>
+      </a>
+      <a href="/board/{{route.slug}}/{{navigation.data.next.id}}" :mergeQuery="true" data-if="{{navigation?.data?.next?.id}}" class="mg-foot-link is-next">
+        <on type="click">
+          <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+          <navigate path="/board/{{route.slug}}/{{navigation.data.next.id}}" :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <span class="mg-foot-label">$t:board.next</span>
+        <span class="mg-foot-title mg-clamp-2">{{navigation.data.next.title ?? ''}}</span>
+      </a>
+    </div>
+    <div class="mg-foot-list">
+      <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-btn mg-btn-line">
+        <on type="click">
+          <navigate :mergeQuery="true">
+            <query/>
+          </navigate>
+        </on>
+        <span>$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}</span>
+      </a>
+    </div>
+    <div data-if="{{($computed.morePosts ?? []).length > 0}}" data-ref="post_more" class="mg-foot-more">
+      <h2 class="mg-foot-head">$t:magazine.more_in_board</h2>
+      <div class="mg-list">
+        <a data-each="more in {{$computed.morePosts ?? []}}" href="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true" class="mg-row">
+          <on type="click">
+            <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+            <navigate path="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true">
+              <query/>
+            </navigate>
+          </on>
+          <span class="mg-row-body">
+            <span data-if="{{more.category}}" class="mg-kicker">{{more.category}}</span>
+            <span class="mg-row-title mg-clamp-2">{{more.title}}</span>
+            <span class="mg-meta">
+              <span>{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+            </span>
+          </span>
+          <span data-if="{{more.thumbnail}}" class="mg-row-thumb">
+            <img src="{{more.thumbnail}}" alt="" loading="lazy"/>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</partial>
