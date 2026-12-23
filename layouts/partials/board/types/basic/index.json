@@ -1,5 +1,5 @@
 {
-    "comment": "일반형 게시판 목록 — 매거진의 목차처럼 날짜·제목·요약·작은 사진을 한 줄에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.\n     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다.",
+    "comment": "일반형 게시판 목록 — 제목·요약·글쓴이와 날짜를 왼쪽에, 작은 사진을 오른쪽에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.\n     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다.",
     "meta": {
         "is_partial": true,
         "description": "게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록"
@@ -52,30 +52,6 @@
                         },
                         {
                             "type": "basic",
-                            "name": "Span",
-                            "props": {
-                                "className": "mg-postrow-date"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "if": "{{post?.row_type === 'notice'}}",
-                                    "props": {
-                                        "className": "mg-tag"
-                                    },
-                                    "text": "$t:magazine.notice"
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "if": "{{post?.row_type !== 'notice'}}",
-                                    "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
-                                }
-                            ]
-                        },
-                        {
-                            "type": "basic",
                             "name": "Div",
                             "props": {
                                 "className": "mg-row-body"
@@ -84,11 +60,20 @@
                                 {
                                     "type": "basic",
                                     "name": "Span",
-                                    "if": "{{(post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.is_secret}}",
+                                    "if": "{{(post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret}}",
                                     "props": {
                                         "className": "mg-kicker"
                                     },
                                     "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.row_type === 'notice'}}",
+                                            "props": {
+                                                "className": "mg-tag"
+                                            },
+                                            "text": "$t:magazine.notice"
+                                        },
                                         {
                                             "type": "basic",
                                             "name": "Span",
@@ -111,7 +96,7 @@
                                             }
                                         }
                                     ],
-                                    "comment": "공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다"
+                                    "comment": "공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다. 공지 표식도 여기에 단다"
                                 },
                                 {
                                     "type": "basic",
@@ -139,7 +124,7 @@
                                 {
                                     "type": "basic",
                                     "name": "P",
-                                    "if": "{{post?.content_preview && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
+                                    "if": "{{(post?.content_preview ?? '').trim() && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                                     "props": {
                                         "className": "mg-row-excerpt mg-clamp-2"
                                     },
@@ -156,6 +141,21 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "text": "{{post?.author?.name ?? ''}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "title": "{{post?.created_at ?? ''}}"
+                                            },
+                                            "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
                                         },
                                         {
                                             "type": "basic",

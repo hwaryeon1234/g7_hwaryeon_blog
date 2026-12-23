@@ -42,6 +42,9 @@
                     "partial": "partials/board/types/basic/show.json"
                 }
             ]
+        },
+        {
+            "partial": "partials/board/show/_post_foot.json"
         }
     ]
 }

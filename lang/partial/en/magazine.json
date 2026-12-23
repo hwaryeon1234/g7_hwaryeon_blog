@@ -65,5 +65,9 @@
   "board_category_empty_title": "No posts in this category yet",
   "board_category_empty_desc": "Pick another category or browse all posts.",
   "board_category_show_all": "See all posts",
-  "weekdays_short": "Sun,Mon,Tue,Wed,Thu,Fri,Sat"
+  "weekdays_short": "Sun,Mon,Tue,Wed,Thu,Fri,Sat",
+  "back_to_board": "Back to {{name}}",
+  "more_in_board": "More in this topic",
+  "comment_login": "Please log in to leave a comment.",
+  "all_topics": "All topics"
 }

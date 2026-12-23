@@ -4817,3 +4817,236 @@ a.mg-kicker-link:hover {
   white-space: normal;
   word-break: keep-all;
 }
+
+/* ═════════════ 동선 정리 (1.9.0) ═════════════ */
+
+/* 좁은 화면 주제 막대 — 메뉴가 서랍으로 숨는 폭(1023px 이하)에서만. 옆으로 밀어 고른다 */
+.mg-topicbar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mg-topicbar {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 calc(var(--mg-gutter) - 10px);
+    border-bottom: 1px solid var(--mg-line);
+    background: var(--mg-paper);
+  }
+
+  .mg-topicbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mg-topicbar-link {
+    flex: none;
+    padding: 12px 10px 10px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--mg-ink-2) !important;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mg-topicbar-link.is-active {
+    border-bottom-color: var(--mg-accent);
+    font-weight: 700;
+    color: var(--mg-accent) !important;
+  }
+}
+
+/* 게시판 머리 띠 — 첫 화면에 글이 더 보이도록 낮게 */
+.mg-band {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  padding: 18px 24px;
+}
+
+.mg-band .mg-page-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.25;
+}
+
+.mg-band .mg-page-desc {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.mg-band-main {
+  gap: 14px;
+}
+
+.mg-band-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  box-shadow: none;
+}
+
+/* 일반형 목록 — 날짜 칸을 없애고 제목을 왼쪽 끝에 붙인다. 날짜는 글쓴이 옆에 있다 */
+.mg-postrow,
+.mg-postrow.is-notice {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.mg-postrow .mg-row-title {
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .mg-postrow,
+  .mg-postrow.is-notice {
+    padding: 18px 12px;
+  }
+
+  .mg-postrow .mg-row-thumb {
+    width: 124px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mg-band {
+    margin-top: 14px;
+    padding: 14px 16px;
+  }
+
+  .mg-band-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .mg-postrow,
+  .mg-postrow.is-notice {
+    gap: 14px;
+  }
+
+  .mg-postrow {
+    padding: 16px 0;
+  }
+
+  .mg-postrow .mg-row-title {
+    font-size: 16px;
+  }
+}
+
+/* 홈 커버 — 새 글 줄이 첫 화면에 걸리도록 높이를 줄인다 */
+.mg-cover2 {
+  min-height: clamp(320px, 34vw, 440px);
+}
+
+@media (max-width: 767px) {
+  .mg-cover2 {
+    min-height: 360px;
+  }
+}
+
+/* 홈 매거진 — 작은 카드 네 장까지 큰 카드 옆을 채운다. 남는 높이는 마지막 줄이 받는다 */
+@media (min-width: 768px) {
+  .mg-feature {
+    grid-template-rows: repeat(4, auto) 1fr;
+  }
+
+  .mg-feature > :first-child:not(:only-child) {
+    grid-row: 1 / 6;
+  }
+}
+
+/* 글 아래 이동 */
+.mg-foot {
+  margin-top: 40px;
+}
+
+.mg-foot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mg-foot-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--mg-card-line);
+  border-radius: var(--mg-radius);
+  color: var(--mg-ink) !important;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.mg-foot-link:hover {
+  background: var(--mg-sunken);
+}
+
+.mg-foot-link.is-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.mg-foot-label {
+  font-size: 13px;
+  color: var(--mg-muted);
+}
+
+.mg-foot-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mg-foot-list {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.mg-foot-more {
+  margin-top: 48px;
+}
+
+.mg-foot-head {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--mg-line-strong);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mg-ink);
+}
+
+.mg-foot-more .mg-list > .mg-row:first-child {
+  padding-top: 20px;
+}
+
+.mg-comment-login {
+  margin-top: 16px;
+}
+
+@media (max-width: 599px) {
+  .mg-foot-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mg-foot-link.is-next {
+    grid-column: auto;
+    text-align: left;
+  }
+}
+
+/* 공지 줄 바탕이 머리말 알약과 같은 색이라 표식만 들여 쓴 듯 보였다 */
+.mg-postrow.is-notice .mg-kicker {
+  padding-left: 0;
+}
+
+/* 휴대폰 새 글 카드 줄 — 첫 카드가 화면 왼쪽 끝에 붙지 않게 본문 여백에 맞춘다 */
+@media (max-width: 1023px) {
+  .mg-strip-row {
+    scroll-padding-left: var(--mg-gutter);
+  }
+}

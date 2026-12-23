@@ -89,9 +89,39 @@
                 "del": "{{query.del ?? ''}}"
             },
             "comment": "이전글·다음글 — 본문과 따로 받는다. 목록에서 삭제글을 보고 있었다면(del) 그 조건이 이어져야 앞뒤 순서가 목록과 어긋나지 않는다."
+        },
+        {
+            "id": "more_posts",
+            "type": "api",
+            "endpoint": "/api/modules/sirsoft-board/boards/{{route.slug}}/posts",
+            "method": "GET",
+            "auto_fetch": true,
+            "auth_mode": "optional",
+            "loading_strategy": "progressive",
+            "params": {
+                "per_page": 8
+            },
+            "fallback": {
+                "data": {
+                    "data": []
+                }
+            },
+            "errorHandling": {
+                "401": {
+                    "handler": "suppress"
+                },
+                "403": {
+                    "handler": "suppress"
+                },
+                "404": {
+                    "handler": "suppress"
+                }
+            },
+            "comment": "같은 주제의 다른 글 — 글 아래에 네 편을 보인다. 지금 글·이전다음 글·공지·비밀글을 빼고 고르므로 넉넉히 받는다. 볼 수 없는 게시판이면 본문이 이미 안내하므로 실패는 삼킨다."
         }
     ],
     "computed": {
+        "morePosts": "{{(more_posts?.data?.data ?? []).filter(p => p.row_type !== 'notice' && !p.is_secret && !p.deleted_at && String(p.id) !== String(route.id) && p.id !== navigation?.data?.prev?.id && p.id !== navigation?.data?.next?.id).slice(0, 4)}}",
         "commentRootMap": "{{(post?.data?.comments ?? []).reduce((map, c) => ({...map, [c.id]: c.depth === 0 ? c.id : (map[c.parent_id] ?? c.parent_id)}), {})}}"
     },
     "permissions": [],

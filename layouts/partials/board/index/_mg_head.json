@@ -46,14 +46,6 @@
                                     "children": [
                                         {
                                             "type": "basic",
-                                            "name": "Span",
-                                            "props": {
-                                                "className": "mg-kicker"
-                                            },
-                                            "text": "$t:magazine.topics"
-                                        },
-                                        {
-                                            "type": "basic",
                                             "name": "H1",
                                             "props": {
                                                 "className": "mg-page-title"
@@ -69,7 +61,7 @@
                                         {
                                             "type": "basic",
                                             "name": "P",
-                                            "if": "{{posts?.data?.board?.description}}",
+                                            "if": "{{posts?.data?.board?.description && posts.data.board.description !== posts.data.board.name + ' 게시판'}}",
                                             "props": {
                                                 "className": "mg-page-desc"
                                             },

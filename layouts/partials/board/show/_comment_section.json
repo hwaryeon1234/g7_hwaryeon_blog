@@ -227,10 +227,36 @@
                 {
                     "type": "basic",
                     "name": "P",
+                    "if": "{{_global.currentUser?.uuid}}",
                     "props": {
                         "className": "text-gray-500 dark:text-gray-400"
                     },
                     "text": "$t:board.no_comment_write_permission"
+                },
+                {
+                    "type": "basic",
+                    "name": "P",
+                    "if": "{{!_global.currentUser?.uuid}}",
+                    "props": {
+                        "className": "text-gray-500 dark:text-gray-400"
+                    },
+                    "text": "$t:magazine.comment_login"
+                },
+                {
+                    "type": "basic",
+                    "name": "Button",
+                    "if": "{{!_global.currentUser?.uuid}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "redirectToLoginWithReturn"
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-btn mg-btn-line mg-comment-login",
+                        "type": "button"
+                    },
+                    "text": "$t:common.login"
                 }
             ]
         },

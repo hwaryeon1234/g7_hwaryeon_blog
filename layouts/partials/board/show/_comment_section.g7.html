@@ -44,7 +44,14 @@
     <!-- 작성 권한 없음 안내 (조회 권한 O, 작성 권한 X, 블라인드 아님) -->
     <div data-if="{{post?.data?.abilities?.can_read_comments &amp;&amp; !post?.data?.abilities?.can_write_comments &amp;&amp; post?.data?.status !== 'blinded'}}" class="px-6 py-8 text-center border-t border-gray-200 dark:border-gray-700">
       <span class="mg-empty-emoji" aria-hidden="true">🔒</span>
-      <p class="text-gray-500 dark:text-gray-400">$t:board.no_comment_write_permission</p>
+      <p data-if="{{_global.currentUser?.uuid}}" class="text-gray-500 dark:text-gray-400">$t:board.no_comment_write_permission</p>
+      <p data-if="{{!_global.currentUser?.uuid}}" class="text-gray-500 dark:text-gray-400">$t:magazine.comment_login</p>
+      <button type="button" data-if="{{!_global.currentUser?.uuid}}" class="mg-btn mg-btn-line mg-comment-login">
+        <on type="click">
+          <action handler="redirectToLoginWithReturn"/>
+        </on>
+        $t:common.login
+      </button>
     </div>
     <include src="partials/board/show/_comment_input.g7.html"/>
   </div>

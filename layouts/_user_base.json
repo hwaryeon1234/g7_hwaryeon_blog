@@ -375,7 +375,7 @@
                                             ],
                                             "props": {
                                                 "href": "/boards/popular",
-                                                "className": "mg-nav-link"
+                                                "className": "mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}"
                                             },
                                             "text": "$t:magazine.popular"
                                         }
@@ -1596,6 +1596,53 @@
                                     ]
                                 }
                             ]
+                        }
+                    ]
+                },
+                {
+                    "comment": "좁은 화면의 주제 막대 — 머리글 메뉴가 서랍으로 숨는 폭에서, 서랍을 열지 않고 옆으로 밀어 게시판을 옮긴다. 넓은 화면에서는 CSS 가 숨긴다.",
+                    "id": "topic_bar",
+                    "type": "basic",
+                    "name": "Nav",
+                    "if": "{{(boards?.data ?? []).length > 0}}",
+                    "props": {
+                        "className": "mg-topicbar",
+                        "aria-label": "$t:magazine.topics"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "iteration": {
+                                "source": "{{boards?.data ?? []}}",
+                                "item_var": "board"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate"
+                                }
+                            ],
+                            "props": {
+                                "className": "mg-topicbar-link {{route?.slug === board.slug ? 'is-active' : ''}}",
+                                "href": "/board/{{board.slug}}"
+                            },
+                            "text": "{{board.name}}"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "navigate"
+                                }
+                            ],
+                            "props": {
+                                "className": "mg-topicbar-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}",
+                                "href": "/boards/popular"
+                            },
+                            "text": "$t:magazine.popular"
                         }
                     ]
                 },

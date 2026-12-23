@@ -33,6 +33,27 @@
   <data-source id="navigation" label_key="$t:editor.data_source.navigation" type="api" endpoint="/api/modules/sirsoft-board/boards/{{route.slug}}/posts/{{route.id}}/navigation" method="GET" :auto_fetch="true" auth_mode="optional" :refetchOnMount="true">
     <params del="{{query.del ?? ''}}"/>
   </data-source>
+  <!-- 같은 주제의 다른 글 — 글 아래에 네 편을 보인다. 지금 글·이전다음 글·공지·비밀글을 빼고 고르므로 넉넉히 받는다. 볼 수 없는 게시판이면 본문이 이미 안내하므로 실패는 삼킨다. -->
+  <data-source id="more_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/{{route.slug}}/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive">
+    <params :per_page="8"/>
+    <fallback>
+      <field name="data">
+        <field name="data" :value="[]"/>
+      </field>
+    </fallback>
+    <error-handling>
+      <on-code code="401">
+        <suppress/>
+      </on-code>
+      <on-code code="403">
+        <suppress/>
+      </on-code>
+      <on-code code="404">
+        <suppress/>
+      </on-code>
+    </error-handling>
+  </data-source>
+  <computed name="morePosts">{{(more_posts?.data?.data ?? []).filter(p => p.row_type !== 'notice' &amp;&amp; !p.is_secret &amp;&amp; !p.deleted_at &amp;&amp; String(p.id) !== String(route.id) &amp;&amp; p.id !== navigation?.data?.prev?.id &amp;&amp; p.id !== navigation?.data?.next?.id).slice(0, 4)}}</computed>
   <computed name="commentRootMap">{{(post?.data?.comments ?? []).reduce((map, c) => ({...map, [c.id]: c.depth === 0 ? c.id : (map[c.parent_id] ?? c.parent_id)}), {})}}</computed>
   <permissions/>
   <slot name="content">

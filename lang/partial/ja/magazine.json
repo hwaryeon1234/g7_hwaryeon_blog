@@ -65,5 +65,9 @@
   "board_category_empty_title": "この分類にはまだ記事がありません",
   "board_category_empty_desc": "別の分類を選ぶか、すべての記事をご覧ください。",
   "board_category_show_all": "すべての記事を見る",
-  "weekdays_short": "日,月,火,水,木,金,土"
+  "weekdays_short": "日,月,火,水,木,金,土",
+  "back_to_board": "{{name}}の一覧へ",
+  "more_in_board": "このトピックのほかの記事",
+  "comment_login": "コメントするにはログインしてください。",
+  "all_topics": "すべてのトピック"
 }

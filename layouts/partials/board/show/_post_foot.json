@@ -1,0 +1,317 @@
+{
+    "comment": "글 아래쪽 이동 — 긴 글을 다 읽은 자리에서 바로 이전·다음 글, 목록, 같은 주제의 다른 글로 이어 간다. 위쪽 막대(_navigation)와 같은 데이터를 쓴다.",
+    "meta": {
+        "is_partial": true,
+        "description": "게시글 하단 이동. 이전글/다음글 + 목록 + 같은 주제의 다른 글"
+    },
+    "type": "basic",
+    "name": "Div",
+    "if": "{{post?.data?.id}}",
+    "props": {
+        "className": "mg-foot"
+    },
+    "children": [
+        {
+            "type": "basic",
+            "name": "Div",
+            "if": "{{navigation?.data?.prev?.id || navigation?.data?.next?.id}}",
+            "props": {
+                "className": "mg-foot-pair"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "A",
+                    "if": "{{navigation?.data?.prev?.id}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "sequence",
+                            "actions": [
+                                {
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "isScraped": null,
+                                        "scrapCount": null,
+                                        "scrapLoading": null,
+                                        "reactingTypeId": null,
+                                        "reactionApplied": null,
+                                        "myReactionTypeId": null,
+                                        "reactionCounts": null,
+                                        "commentReacting": null,
+                                        "commentReactionApplied": null,
+                                        "commentMyReaction": null,
+                                        "commentReactionCounts": null
+                                    }
+                                },
+                                {
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/board/{{route.slug}}/{{navigation.data.prev.id}}",
+                                        "mergeQuery": true,
+                                        "query": {}
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-foot-link is-prev",
+                        "href": "/board/{{route.slug}}/{{navigation.data.prev.id}}",
+                        "mergeQuery": true
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-foot-label"
+                            },
+                            "text": "$t:board.prev"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-foot-title mg-clamp-2"
+                            },
+                            "text": "{{navigation.data.prev.title ?? ''}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "basic",
+                    "name": "A",
+                    "if": "{{navigation?.data?.next?.id}}",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "sequence",
+                            "actions": [
+                                {
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "isScraped": null,
+                                        "scrapCount": null,
+                                        "scrapLoading": null,
+                                        "reactingTypeId": null,
+                                        "reactionApplied": null,
+                                        "myReactionTypeId": null,
+                                        "reactionCounts": null,
+                                        "commentReacting": null,
+                                        "commentReactionApplied": null,
+                                        "commentMyReaction": null,
+                                        "commentReactionCounts": null
+                                    }
+                                },
+                                {
+                                    "handler": "navigate",
+                                    "params": {
+                                        "path": "/board/{{route.slug}}/{{navigation.data.next.id}}",
+                                        "mergeQuery": true,
+                                        "query": {}
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-foot-link is-next",
+                        "href": "/board/{{route.slug}}/{{navigation.data.next.id}}",
+                        "mergeQuery": true
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-foot-label"
+                            },
+                            "text": "$t:board.next"
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-foot-title mg-clamp-2"
+                            },
+                            "text": "{{navigation.data.next.title ?? ''}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "basic",
+            "name": "Div",
+            "props": {
+                "className": "mg-foot-list"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "A",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "handler": "navigate",
+                            "params": {
+                                "mergeQuery": true,
+                                "query": {}
+                            }
+                        }
+                    ],
+                    "props": {
+                        "className": "mg-btn mg-btn-line",
+                        "href": "/board/{{route.slug}}",
+                        "mergeQuery": true
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "text": "$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "post_more",
+            "type": "basic",
+            "name": "Div",
+            "if": "{{($computed.morePosts ?? []).length > 0}}",
+            "props": {
+                "className": "mg-foot-more"
+            },
+            "children": [
+                {
+                    "type": "basic",
+                    "name": "H2",
+                    "props": {
+                        "className": "mg-foot-head"
+                    },
+                    "text": "$t:magazine.more_in_board"
+                },
+                {
+                    "type": "basic",
+                    "name": "Div",
+                    "props": {
+                        "className": "mg-list"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "iteration": {
+                                "source": "{{$computed.morePosts ?? []}}",
+                                "item_var": "more"
+                            },
+                            "actions": [
+                                {
+                                    "type": "click",
+                                    "handler": "sequence",
+                                    "actions": [
+                                        {
+                                            "handler": "setState",
+                                            "params": {
+                                                "target": "local",
+                                                "isScraped": null,
+                                                "scrapCount": null,
+                                                "scrapLoading": null,
+                                                "reactingTypeId": null,
+                                                "reactionApplied": null,
+                                                "myReactionTypeId": null,
+                                                "reactionCounts": null,
+                                                "commentReacting": null,
+                                                "commentReactionApplied": null,
+                                                "commentMyReaction": null,
+                                                "commentReactionCounts": null
+                                            }
+                                        },
+                                        {
+                                            "handler": "navigate",
+                                            "params": {
+                                                "path": "/board/{{route.slug}}/{{more.id}}",
+                                                "mergeQuery": true,
+                                                "query": {}
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "props": {
+                                "className": "mg-row",
+                                "href": "/board/{{route.slug}}/{{more.id}}",
+                                "mergeQuery": true
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "props": {
+                                        "className": "mg-row-body"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{more.category}}",
+                                            "props": {
+                                                "className": "mg-kicker"
+                                            },
+                                            "text": "{{more.category}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-row-title mg-clamp-2"
+                                            },
+                                            "text": "{{more.title}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-meta"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "if": "{{more.thumbnail}}",
+                                    "props": {
+                                        "className": "mg-row-thumb"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Img",
+                                            "props": {
+                                                "src": "{{more.thumbnail}}",
+                                                "alt": "",
+                                                "loading": "lazy"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
