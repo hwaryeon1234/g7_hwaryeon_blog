@@ -3,99 +3,57 @@
 [blog.hwaryeon.net](https://blog.hwaryeon.net)을 위한 그누보드7 사용자 템플릿입니다.
 사진이 먼저 보이고 글은 편하게 읽히는 **사진 매거진형 개인 블로그**를 목표로 만들었습니다.
 
-- 그누보드7 `>= 7.1.1`
+- 그누보드7 `>= 7.2.2`
 - 함께 쓰는 모듈: 게시판(`sirsoft-board`), 페이지(`sirsoft-page`) — 둘 다 선택
 - 쇼핑몰 기능은 넣지 않았습니다(블로그 전용)
+- 한국어·영어·일본어, 어두운 모드 지원
 
 ## 디자인
 
 | 항목 | 내용 |
 |---|---|
-| 바탕 | 따뜻한 종이색 `#faf8f5` / 어두운 모드는 먹색 `#141210` |
+| 바탕 | 흰색 `#ffffff` / 어두운 모드 `#121113`. 회색에 라벤더 기를 옅게 |
 | 글자 | IBM Plex Sans KR. 제목은 굵고 자간을 좁게, 본문은 17.5px · 행간 1.9 |
-| 포인트 색 | 로즈 `#b8325f`(어두운 모드 `#f29ab5`) 한 가지 — 분류 머리말, 링크, 선택 상태에만 |
-| 구분 | 그림자·이모지·그라데이션 없이 여백과 가는 선으로 |
-| 사진 없는 글 | 빈 회색 칸 대신 분류 이름을 크게 얹은 종이 표지 |
+| 포인트 색 | 로즈 `#b8325f`(어두운 모드 `#f29ab5`) 한 가지 — 메뉴 현재 위치, 링크, 주 단추에만 |
+| 구분 | 네모 상자 대신 여백과 가는 선. 입력칸은 옅은 면, 단추는 알약 |
+| 사진 없는 글 | 빈 회색 칸 대신 분류 이름을 크게 얹은 표지 |
 
 ### 화면 구성
 
-- **머리글** — 로고, 주제(게시판) 메뉴, 검색, 밝게/어둡게, 알림, 계정. 휴대폰에서는 오른쪽 서랍 메뉴
-- **홈** — 표지 이야기(매거진에서 사진이 있는 최신 글) + 새 글 5편 → 매거진 카드 → 포토로그 사진 모음 → 테크노트·일상기록 두 단 목록 → 주제 목록
-- **게시판 목록** — 큰 제목·설명, 분류 칩, 검색. 게시판 유형별로
-  - 일반형(basic): 날짜 · 제목 · 요약 · 작은 사진이 있는 목차형 줄
+- **머리글** — 로고, 주제(게시판) 메뉴, 검색, 언어, 밝게/어둡게, 알림, 계정. 좁은 화면에서는 옆으로 미는 주제 막대와 서랍 메뉴
+- **홈** — 커버(매거진에서 사진이 있는 최신 글) → 새 글 5편 → 매거진 → 포토로그 → 테크노트·일상기록 → 주제 목록
+- **게시판 목록** — 큰 제목, 해시태그 분류, 검색. 게시판 유형별로
+  - 일반형(basic): 첫 글은 큰 사진 표지, 나머지는 제목 · 요약 · 글쓴이와 날짜 · 작은 사진
   - 카드형(card): 매거진 지면 같은 3단 카드
   - 갤러리형(gallery): 정사각 사진 격자
-- **글 보기** — 720px 읽기 폭, 게시판·분류 머리말, 큰 제목, 글쓴이 줄, 본문 서식(인용·코드·사진)
-- **많이 읽은 글**, **모든 주제**, **오류 화면(401·403·404·500·503·점검)**
-- 로그인·회원가입·마이페이지 등 나머지 화면은 기본 템플릿의 동작을 그대로 쓰고, 색만 새 팔레트를 따릅니다
+- **글 보기** — 720px 읽기 폭. 글 아래에 이전·다음 글, 목록, 이 주제의 다른 글
+- **많이 읽은 글**, **모든 주제**, **통합 검색**, **오류 화면(401·403·404·500·503·점검)**
+- **로그인·가입·마이페이지·댓글** — 그누보드7 7.2.x 회원 항목 계약을 따르고 모양은 블로그에 맞춤
 
 ## 설치
 
-운영 서버: aaPanel, 사이트 폴더 `/www/wwwroot/blog.hwaryeon.net`, 웹서버 계정 `www`.
-아래 명령은 서버 SSH(또는 aaPanel 터미널)에서 실행합니다.
+아래에서 `<그누보드7 폴더>` 는 그누보드7 이 설치된 폴더, `<웹서버 계정>` 은 웹서버가 도는 계정입니다.
 
-### 1. 템플릿 받기
+1. 릴리스의 소스 ZIP 을 받아 `<그누보드7 폴더>/templates/hwaryeon-magazine` 으로 풉니다.
+2. 파일 소유자를 웹서버 계정으로 맞춥니다.
 
-이 저장소는 **비공개**라 `git clone` 이 GitHub 아이디와 비밀번호를 묻습니다. 비밀번호 자리에는 GitHub 비밀번호가 아니라 **토큰**을 넣습니다.
+   ```bash
+   chown -R <웹서버 계정>:<웹서버 계정> <그누보드7 폴더>/templates/hwaryeon-magazine
+   ```
+3. 관리자 화면 → 템플릿 관리에서 설치하고 활성화합니다.
 
-- GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens 에서 만듭니다.
-- Repository access 는 이 저장소만, 권한은 Contents: Read-only 면 됩니다.
-
-```bash
-cd /www/wwwroot/blog.hwaryeon.net/templates
-```
-
-```bash
-git clone https://github.com/hwaryeon1234/g7_hwaryeon_blog.git hwaryeon-magazine
-```
-
-git 을 쓰기 어려우면 GitHub 저장소 화면의 **Code → Download ZIP** 으로 받아 aaPanel 파일 관리자에서
-`templates/` 안에 올리고 압축을 푼 뒤, 폴더 이름을 `hwaryeon-magazine` 으로 바꿉니다.
-
-### 2. 파일 소유자를 웹서버 계정으로
-
-root 소유로 두면 웹 요청이 파일을 못 읽어 화면이 깨질 수 있습니다.
-
-```bash
-chown -R www:www /www/wwwroot/blog.hwaryeon.net/templates/hwaryeon-magazine
-```
-
-### 3. 설치하고 켜기
-
-```bash
-cd /www/wwwroot/blog.hwaryeon.net
-```
-
-```bash
-sudo -u www php artisan template:install hwaryeon-magazine
-```
-
-```bash
-sudo -u www php artisan template:activate hwaryeon-magazine
-```
-
-```bash
-sudo -u www php artisan cache:clear
-```
-
-`php` 를 찾지 못하면 aaPanel 의 PHP 경로를 직접 씁니다(PHP 8.3 이면 `/www/server/php/83/bin/php`).
-관리자 화면 → 템플릿 관리에서 설치·활성화해도 됩니다.
-
-빌드된 파일(`dist/`)이 저장소에 들어 있어서 서버에서 따로 빌드하지 않아도 됩니다.
+빌드된 파일(`dist/`)이 함께 들어 있어서 서버에서 따로 빌드하지 않아도 됩니다.
 
 ### 업데이트
 
-```bash
-cd /www/wwwroot/blog.hwaryeon.net/templates/hwaryeon-magazine && sudo -u www git pull
-```
+관리자 화면 → 템플릿 관리에서 업데이트를 확인하고, 미리보기를 본 뒤 적용합니다. 그누보드7 은 이 저장소의 **최신 GitHub 릴리스**를 봅니다.
+«HTTP 403» 이나 «릴리스가 없습니다» 가 나오면 서버의 GitHub 조회 한도(토큰 없이 1시간 60번)를 넘긴 경우가 많습니다. `.env` 에 `G7_UPDATE_GITHUB_TOKEN` 을 넣으면 한도가 늘어납니다.
 
-```bash
-cd /www/wwwroot/blog.hwaryeon.net && sudo -u www php artisan template:refresh-layout hwaryeon-magazine && sudo -u www php artisan cache:clear
-```
+### 새 버전 내기
 
-### 되돌리기
-
-관리자 화면 → 템플릿 관리에서 예전 템플릿(`hwaryeon-journal`)을 다시 켜면 바로 돌아갑니다.
+1. `template.json`·`package.json` 의 `version` 을 올리고 `CHANGELOG.md` 맨 위에 바뀐 내용을 씁니다.
+2. `npm run build` 로 `dist/` 를 다시 만들고 `main` 에 합칩니다.
+3. `main` 에서 같은 버전 이름으로 릴리스를 만들고 «Set as the latest release» 를 켭니다.
 
 ## 홈에 보일 게시판 바꾸기
 
@@ -118,10 +76,11 @@ cd /www/wwwroot/blog.hwaryeon.net && sudo -u www php artisan template:refresh-la
 
 | 하고 싶은 것 | 고칠 곳 |
 |---|---|
-| 색·글자 크기·간격 | `src/styles/magazine.css` 맨 위 `:root`, `.dark` 토큰 |
+| 색 | `src/styles/magazine.css` 의 «색감 (1.9.1)» 절 `:root`, `.dark` 토큰 |
+| 글자 크기·간격 | `src/styles/magazine.css` — 뒤쪽 절이 앞쪽을 덮어쓴다 |
 | 기능 화면(로그인 등)의 색 | `src/styles/main.css` 의 `--color-gray-*`, `--color-blue-*` |
 | 화면 구조 | `layouts/**/*.g7.html` |
-| 문구 | `lang/partial/ko/magazine.json`, `lang/partial/en/magazine.json` |
+| 문구 | `lang/partial/{ko,en,ja}/magazine.json` |
 
 CSS나 컴포넌트를 고친 뒤에는 다시 빌드합니다.
 
@@ -133,14 +92,14 @@ npm ci
 npm run build
 ```
 
-레이아웃(`.g7.html`)을 고친 뒤에는 그누보드7 폴더(`/www/wwwroot/blog.hwaryeon.net`)에서 검사하고 짝 `.json` 을 갱신한 다음 레이아웃을 다시 읽힙니다.
+레이아웃(`.g7.html`)을 고친 뒤에는 그누보드7 폴더에서 검사하고 짝 `.json` 을 갱신한 다음 레이아웃을 다시 읽힙니다.
 
 ```bash
-sudo -u www php artisan layout:decompile templates/hwaryeon-magazine/layouts/home.g7.html --sync
+php artisan layout:decompile templates/hwaryeon-magazine/layouts/home.g7.html --sync
 ```
 
 ```bash
-sudo -u www php artisan template:refresh-layout hwaryeon-magazine
+php artisan template:refresh-layout hwaryeon-magazine
 ```
 
 ## 라이선스
