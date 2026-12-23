@@ -9,7 +9,7 @@
         <item>posts</item>
       </data-sources>
       <vars site_name="$core_settings:general.site_name" board_name="{{posts.data.board.name ?? ''}}" board_description="{{posts.data.board.description ?? ''}}"/>
-      <og type="website" description="{{_seo.board.description ?? posts.data.board.description ?? ''}}"/>
+      <og type="website" description="{{_seo.board.description || posts.data.board.description || ''}}"/>
       <structured-data @type="ItemList"/>
     </seo>
   </meta>

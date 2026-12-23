@@ -27,8 +27,8 @@
             },
             "og": {
                 "type": "article",
-                "title": "{{_seo.post.title ?? post.data.title ?? ''}}",
-                "description": "{{_seo.post.description ?? post.data.content ?? ''}}"
+                "title": "{{_seo.post.title || post.data.title || ''}}",
+                "description": "{{_seo.post.description || (post.data.content ?? '').slice(0, 500)}}"
             }
         }
     },
