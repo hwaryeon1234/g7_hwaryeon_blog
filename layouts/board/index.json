@@ -26,7 +26,7 @@
             },
             "og": {
                 "type": "website",
-                "description": "{{_seo.board.description ?? posts.data.board.description ?? ''}}"
+                "description": "{{_seo.board.description || posts.data.board.description || ''}}"
             },
             "structured_data": {
                 "@type": "ItemList"
