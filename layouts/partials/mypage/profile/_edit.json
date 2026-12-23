@@ -124,130 +124,6 @@
             ]
         },
         {
-            "comment": "섹션 헤더 - 프로필 수정 + 취소/저장 버튼 (카드 외부)",
-            "type": "basic",
-            "name": "Div",
-            "responsive": {
-                "portable": {
-                    "props": {
-                        "className": "flex flex-col gap-3"
-                    }
-                }
-            },
-            "props": {
-                "className": "flex items-center justify-between"
-            },
-            "children": [
-                {
-                    "type": "basic",
-                    "name": "H2",
-                    "responsive": {
-                        "portable": {
-                            "props": {
-                                "className": "text-lg font-semibold text-gray-900 dark:text-white"
-                            }
-                        }
-                    },
-                    "props": {
-                        "className": "text-xl font-semibold text-gray-900 dark:text-white"
-                    },
-                    "text": "$t:mypage.profile.edit_title"
-                },
-                {
-                    "comment": "버튼 그룹",
-                    "type": "basic",
-                    "name": "Div",
-                    "responsive": {
-                        "portable": {
-                            "classMerge": "w-full"
-                        }
-                    },
-                    "props": {
-                        "className": "flex items-center gap-2"
-                    },
-                    "children": [
-                        {
-                            "comment": "취소 버튼",
-                            "type": "basic",
-                            "name": "A",
-                            "responsive": {
-                                "portable": {
-                                    "classMerge": "flex-1"
-                                }
-                            },
-                            "actions": [
-                                {
-                                    "type": "click",
-                                    "handler": "navigate"
-                                }
-                            ],
-                            "props": {
-                                "href": "/mypage/profile",
-                                "className": "btn btn-outline gap-2 text-sm"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "props": {
-                                        "name": "x",
-                                        "size": "sm"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "text": "$t:common.cancel"
-                                }
-                            ]
-                        },
-                        {
-                            "comment": "저장 버튼",
-                            "type": "basic",
-                            "name": "Button",
-                            "responsive": {
-                                "portable": {
-                                    "classMerge": "flex-1"
-                                }
-                            },
-                            "props": {
-                                "type": "submit",
-                                "form": "profileEditForm",
-                                "disabled": "{{_local.isSavingProfile}}",
-                                "className": "btn btn-primary gap-2 text-sm"
-                            },
-                            "children": [
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "if": "{{_local.isSavingProfile}}",
-                                    "props": {
-                                        "name": "spinner",
-                                        "size": "sm",
-                                        "className": "animate-spin"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "if": "{{!_local.isSavingProfile}}",
-                                    "props": {
-                                        "name": "save",
-                                        "size": "sm"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Span",
-                                    "text": "$t:common.save"
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "comment": "어느 칸에도 속하지 않는 오류만 모으는 상자 — 칸에 속한 오류는 그 칸 아래에 뜬다. 가르는 계산은 화면의 computed profileOrphanErrors.",
             "id": "profile_orphan_errors",
             "type": "basic",
@@ -556,9 +432,9 @@
                                                                     "type": "basic",
                                                                     "name": "Span",
                                                                     "props": {
-                                                                        "className": "ml-2 text-purple-600 dark:text-purple-400 font-mono"
+                                                                        "className": "ml-2 text-purple-600 dark:text-purple-400"
                                                                     },
-                                                                    "text": "{{user.data?.created_at ?? '-'}}"
+                                                                    "text": "{{(user.data?.created_at ?? '-').slice(0, 10)}}"
                                                                 }
                                                             ]
                                                         },
@@ -1141,14 +1017,6 @@
                             "children": [
                                 {
                                     "type": "basic",
-                                    "name": "Icon",
-                                    "props": {
-                                        "name": "x",
-                                        "size": "md"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
                                     "name": "Span",
                                     "text": "$t:common.cancel"
                                 }
@@ -1181,15 +1049,6 @@
                                         "name": "spinner",
                                         "size": "md",
                                         "className": "animate-spin"
-                                    }
-                                },
-                                {
-                                    "type": "basic",
-                                    "name": "Icon",
-                                    "if": "{{!_local.isSavingProfile}}",
-                                    "props": {
-                                        "name": "save",
-                                        "size": "md"
                                     }
                                 },
                                 {

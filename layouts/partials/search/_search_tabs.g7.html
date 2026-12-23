@@ -24,7 +24,7 @@
       <span>$t:search.tabs.posts</span>
       <span class="ml-1.5 {{query?.type === 'posts' ? 'text-blue-600 dark:text-blue-300' : 'text-gray-600 dark:text-gray-300'}}">{{(searchResults.data.posts_count ?? 0) | number}}{{(searchResults.data.counts_are_exact?.posts ?? true) ? '' : '+'}}</span>
     </a>
-    <a href="/search?type=products&board_slug=&page=&cursor=" :mergeQuery="true" data-if="{{_global.activeModules?.includes('sirsoft-ecommerce') ?? true}}" class="inline-flex items-center justify-center {{query?.type === 'products' ? 'px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-full font-medium' : 'px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-full'}}">
+    <a href="/search?type=products&board_slug=&page=&cursor=" :mergeQuery="true" data-if="{{(_global.activeModules?.includes('sirsoft-ecommerce') ?? true) &amp;&amp; ((searchResults?.data?.products_count ?? 0) > 0 || query?.type === 'products')}}" class="inline-flex items-center justify-center {{query?.type === 'products' ? 'px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white rounded-full font-medium' : 'px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-full'}}">
       <on type="click">
         <!-- 같은 검색어 안에서 보는 대상만 바꾸는 이동이라 mergeQuery 로 q 를 승계한다. 탭마다 결과 집합이 달라지므로 게시판필터·페이지·커서는 빈 값으로 지운다 -->
         <navigate :mergeQuery="true">

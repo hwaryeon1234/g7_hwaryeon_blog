@@ -5141,3 +5141,552 @@ a.mg-kicker-link:hover {
   background: var(--mg-surface);
   border-color: var(--mg-card-line);
 }
+
+/* ═════════════ 기본 템플릿 모양 벗기 (2.0.0) ═════════════
+ * 물려받은 화면은 «얇은 테두리 네모 상자 + 네모 단추 + 표» 로 관리 화면처럼 보였다. 화면마다 클래스를 갈아 끼우는 대신
+ * 본문(.mg-main)과 창(role=dialog) 안에서 그 유틸리티 조합을 블로그 모양으로 다시 그린다. */
+
+/* ── 게시판 머리: 상자 없이 큰 제목 ── */
+.mg-band {
+  margin: 44px 0 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.mg-band .mg-page-title {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.mg-band-icon {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.mg-band .mg-page-desc {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* ── 분류: 알약 단추 → 해시태그 ── */
+.mg-filter {
+  padding: 18px 0 6px;
+}
+
+.mg-filter .mg-chips {
+  gap: 2px 18px;
+}
+
+.mg-filter .mg-chip {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mg-muted) !important;
+}
+
+.mg-filter .mg-chips .mg-chip:not(:first-child)::before {
+  content: '#';
+  margin-right: 1px;
+  opacity: 0.55;
+}
+
+.mg-filter .mg-chip:hover {
+  background: none;
+  color: var(--mg-ink) !important;
+}
+
+.mg-filter .mg-chip.is-active {
+  background: none;
+  font-weight: 700;
+  color: var(--mg-accent) !important;
+  box-shadow: inset 0 -2px 0 var(--mg-accent);
+}
+
+.mg-filter-search {
+  width: 240px;
+}
+
+.mg-filter-search > :last-child {
+  width: 100%;
+}
+
+.mg-filter-search input {
+  height: 40px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--mg-sunken) !important;
+}
+
+/* ── 목록: 첫 글은 표지로 ── */
+@media (min-width: 768px) {
+  .mg-postrow.is-lead {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 40px;
+    margin: 20px 0 12px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .mg-postrow.is-lead:hover {
+    background: none;
+  }
+
+  .mg-postrow.is-lead .mg-row-body {
+    flex: 1 1 0;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .mg-postrow.is-lead .mg-row-thumb {
+    flex: 0 0 56%;
+    width: 56%;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
+  }
+
+  .mg-postrow.is-lead .mg-row-title {
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.035em;
+    -webkit-line-clamp: 4;
+  }
+
+  .mg-postrow:not(.is-lead):not(.is-notice) {
+    padding: 24px 0;
+  }
+
+  .mg-postrow:not(.is-lead):hover {
+    background: none;
+  }
+
+  .mg-postrow:not(.is-lead) .mg-row-thumb {
+    width: 160px;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mg-band {
+    margin-top: 26px;
+    padding: 0;
+  }
+
+  .mg-filter-search {
+    width: 100%;
+  }
+
+  .mg-postrow.is-lead {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+    padding: 8px 0 22px;
+  }
+
+  .mg-postrow.is-lead .mg-row-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+  }
+
+  .mg-postrow.is-lead .mg-row-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.36;
+    letter-spacing: -0.03em;
+    -webkit-line-clamp: 4;
+  }
+
+  .mg-postrow:not(.is-lead) .mg-row-thumb {
+    border-radius: 12px;
+  }
+}
+
+/* ── 쪽 번호: 테두리 없이 숫자만 ── */
+.mg-main :is([role='navigation'], nav, .mg-pager, div.max-w-full.flex-wrap) :is(a, button, span)[class*='px-3'][class*='py-1'] {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 999px;
+  background: none;
+  font-size: 15px;
+  color: var(--mg-ink-2);
+}
+
+.mg-main :is([role='navigation'], nav, .mg-pager, div.max-w-full.flex-wrap) :is(a, button)[class*='px-3'][class*='py-1']:hover {
+  background: var(--mg-sunken);
+}
+
+.mg-main :is([role='navigation'], nav, .mg-pager, div.max-w-full.flex-wrap) [aria-current='page'][class*='px-3'] {
+  background: var(--mg-ink) !important;
+  color: var(--mg-paper) !important;
+}
+
+/* ── 입력칸: 테두리 네모 → 옅은 면 ── */
+.mg-main :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']), textarea, select)[class*='border'],
+[role='dialog'] :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='file']), textarea, select)[class*='border'] {
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background-color: var(--mg-sunken);
+  color: var(--mg-ink);
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mg-main :is(input:not([type='checkbox']):not([type='radio']), textarea, select)[class*='border']:focus,
+[role='dialog'] :is(input:not([type='checkbox']):not([type='radio']), textarea, select)[class*='border']:focus {
+  border-color: var(--mg-accent);
+  background-color: var(--mg-paper);
+  outline: none;
+  box-shadow: none;
+}
+
+.mg-main :is(input, textarea, select)[class*='border-red'],
+[role='dialog'] :is(input, textarea, select)[class*='border-red'] {
+  border-color: #dc2626 !important;
+}
+
+.mg-main input[readonly][class*='border'] {
+  background-color: transparent;
+  border-color: var(--mg-card-line);
+  border-style: dashed;
+  color: var(--mg-muted);
+}
+
+/* ── 단추: 네모 → 알약 ── */
+.mg-main :is(button, a)[class*='rounded-lg'][class*='px-'],
+.mg-main :is(button, a)[class*='rounded-md'][class*='px-'],
+.mg-main .btn,
+.mg-main button[type='submit'][class*='rounded-lg'],
+[role='dialog'] :is(button, a)[class*='rounded-lg'][class*='px-'],
+[role='dialog'] .btn {
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.mg-main :is(button, a)[class*='rounded-lg'][class*='border-gray-300'],
+.mg-main :is(button, a)[class*='rounded-md'][class*='border-gray-300'],
+.mg-main .btn-outline,
+[role='dialog'] :is(button, a)[class*='rounded-lg'][class*='border-gray-300'] {
+  border-color: transparent;
+  background-color: var(--mg-sunken);
+  color: var(--mg-ink-2);
+}
+
+/* ── 로그인·가입·비밀번호: 상자 없이 열린 화면 ── */
+.mg-auth {
+  max-width: 400px;
+  padding: 24px 0 8px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.mg-auth-head {
+  margin: 0 0 36px;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+
+.mg-auth-emoji {
+  margin-bottom: 16px;
+  font-size: 48px;
+}
+
+.mg-auth-title {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.mg-auth-desc {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--mg-muted);
+}
+
+.mg-auth :is(input:not([type='checkbox']):not([type='radio'])) {
+  height: 52px;
+}
+
+.mg-auth button[type='submit'] {
+  height: 52px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+/* 비밀번호 변경·확인 — 상자만 걷는다 */
+.mg-main .max-w-md > [class*='bg-white'][class*='border'],
+.mg-main [class*='p-8'][class*='rounded-xl'][class*='bg-white'] {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ── 물려받은 상자: 그림자·테두리·둥근 네모를 걷고 가는 선으로 가른다 ── */
+.mg-main [class*='bg-white'][class*='rounded-lg'][class*='shadow-sm'],
+.mg-main [class*='bg-white'][class*='rounded-xl'][class*='shadow-sm'] {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ── 내 정보 수정: 카드 묶음 → 왼쪽 제목·오른쪽 칸의 한 장 ── */
+#profileEditForm {
+  max-width: 880px;
+}
+
+#profileEditForm > * + *,
+#profileEditForm .grid-cols-2:has(> [id$='_card']) > * + * {
+  margin-top: 0;
+}
+
+#profileEditForm .grid:has(> [id$='_card']) {
+  display: block;
+}
+
+#profileEditForm [class*='bg-white'][class*='shadow-sm'] {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 12px 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--mg-line);
+}
+
+#profileEditForm > [class*='bg-white']:first-child {
+  border-top: 0;
+  padding-top: 8px;
+}
+
+#profileEditForm [class*='bg-white'] > h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#profileEditForm [class*='bg-white'] > :not(h3) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+#profileEditForm [class*='border-b'][class*='pb-4'],
+#profileEditForm [class*='border-t'][class*='pt-4'] {
+  border-color: transparent;
+}
+
+#profileEditForm > .flex.justify-end {
+  padding-top: 28px;
+  border-top: 1px solid var(--mg-line);
+}
+
+@media (max-width: 767px) {
+  #profileEditForm [class*='bg-white'][class*='shadow-sm'] {
+    display: block;
+    padding: 28px 0;
+  }
+
+  #profileEditForm [class*='bg-white'] > h3 {
+    margin-bottom: 18px;
+  }
+}
+
+/* ── 스크랩: 표 → 글 목록 ── */
+@media (min-width: 768px) {
+  .mg-main #scrap_bulk_bar > label.hidden {
+    display: inline-flex;
+  }
+
+  .mg-main table:has([data-testid^='scrap-card-']) {
+    display: block;
+    border-top: 1px solid var(--mg-line-strong);
+  }
+
+  .mg-main table:has([data-testid^='scrap-card-']) thead {
+    display: none;
+  }
+
+  .mg-main table:has([data-testid^='scrap-card-']) tbody {
+    display: block;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-areas: 'pick title act' 'pick meta act';
+    align-items: center;
+    gap: 4px 16px;
+    padding: 18px 0;
+    border-color: var(--mg-line);
+  }
+
+  .mg-main tr[data-testid^='scrap-card-']:hover {
+    background: none;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td {
+    padding: 0;
+    text-align: left;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(1) {
+    grid-area: pick;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(2) {
+    grid-area: meta;
+    font-size: 13px;
+    color: var(--mg-muted);
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(3) {
+    grid-area: title;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(4),
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(5) {
+    display: none;
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(6) {
+    grid-area: meta;
+    margin-left: 110px;
+    font-size: 13px;
+    color: var(--mg-muted);
+  }
+
+  .mg-main tr[data-testid^='scrap-card-'] > td:nth-child(7) {
+    grid-area: act;
+  }
+}
+
+/* ── 댓글: 말풍선 ── */
+.mg-comments .space-y-4 > [class*='border-b'] {
+  border-bottom: 0;
+}
+
+.mg-comments .space-y-4 > [class*='hover:bg-gray-50']:hover {
+  background: none;
+}
+
+.mg-comments .space-y-4 .flex.gap-3.p-4 {
+  padding: 10px 0;
+}
+
+.mg-comments .space-y-4 .flex.gap-3.p-4 > .flex-1 {
+  padding: 14px 18px;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--mg-sunken);
+}
+
+.mg-comments > [class*='border-t'][class*='p-4'] {
+  padding: 24px 0 0;
+  border-top: 0;
+}
+
+.mg-comments textarea[class*='border'] {
+  border-radius: 20px;
+  padding: 14px 18px;
+}
+
+/* 말풍선 안의 입력칸은 말풍선과 같은 색이라 묻힌다 — 종이색으로 */
+.mg-comments .space-y-4 :is(textarea, input)[class*='border'] {
+  background-color: var(--mg-paper);
+}
+
+/* ── 검색: 한 덩어리 알약 검색창 ── */
+.mg-main .flex.gap-2:has(> .flex-1 > input[name='q']) {
+  gap: 0;
+  max-width: 680px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--mg-sunken);
+}
+
+.mg-main .flex-1 > input[name='q'][class*='border'] {
+  height: 48px;
+  border-color: transparent !important;
+  background: none !important;
+  font-size: 17px;
+}
+
+.mg-main a[href*='/search?'][href*='type='] {
+  padding: 8px 0;
+  margin-right: 14px;
+  border-radius: 0;
+  background: none !important;
+  color: var(--mg-muted);
+  font-weight: 500;
+}
+
+.mg-main a[href*='/search?'][href*='type='] > i {
+  display: none;
+}
+
+.mg-main a[href*='/search?'][href*='type='][class*='bg-gray-100'] {
+  color: var(--mg-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--mg-accent);
+}
+
+/* ── 창·알림 ── */
+[role='dialog'] > [class*='bg-white'][class*='shadow-xl'],
+[role='dialog'][class*='bg-white'][class*='shadow-xl'] {
+  border-radius: 24px;
+  background-color: var(--mg-surface);
+}
+
+/* 비밀번호 변경 — 상자를 걷고 취소도 알약으로 */
+.mg-main .max-w-md > [class*='bg-white'][class*='shadow-'] {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mg-main .max-w-md > [class*='bg-white'][class*='shadow-'] {
+  border: 0;
+}
+
+.mg-main :is(button, a)[class*='rounded-lg'][class*='py-3'] {
+  border-radius: 999px;
+}
+
+/* 스크랩 — 휴대폰 카드도 가는 선 목록으로, 검색 대상 선택칸은 감춘다(제목+내용으로 찾는다) */
+.mg-main div[data-testid^='scrap-card-'][class*='bg-white'] {
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--mg-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mg-main #scrap_search_field_select {
+  display: none;
+}
