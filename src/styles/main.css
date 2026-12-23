@@ -95,32 +95,33 @@
  * `--mg-*` 토큰을 쓰고, 그 토큰도 아래 값과 같은 색에서 나온다.
  *
  * 1.6.2 — 단색 정리에 맞춰 gray 를 무채색으로, blue(포인트) 의 가장 옅은 세 단계(50·100·200)를 무채색으로 바꿨다(분홍빛 파스텔 바탕 제거).
- * 대비: blue-600(#a8452f) 은 흰 바탕 5.4:1, gray-500(#71716d) 은 흰 바탕 4.9:1 — 본문 크기 글자에도 4.5:1 이상.
+ * 1.9.1 — 포인트를 테라코타에서 로고와 같은 결의 로즈로, 회색은 라벤더 기가 아주 옅게 도는 회색으로.
+ * 대비: blue-600(#b8325f) 은 흰 바탕 5.7:1, gray-500(#6f6a71) 은 흰 바탕 5.3:1 — 본문 크기 글자에도 4.5:1 이상.
  */
 @theme {
-  --color-gray-50: #f7f7f6;
-  --color-gray-100: #f0f0ee;
-  --color-gray-200: #e4e4e1;
-  --color-gray-300: #d1d1cd;
-  --color-gray-400: #a3a39e;
-  --color-gray-500: #71716d;
-  --color-gray-600: #575754;
-  --color-gray-700: #3f3f3d;
-  --color-gray-800: #262626;
-  --color-gray-900: #1a1a1a;
-  --color-gray-950: #111111;
+  --color-gray-50: #f8f7f8;
+  --color-gray-100: #f1f0f2;
+  --color-gray-200: #e5e3e7;
+  --color-gray-300: #d2cfd5;
+  --color-gray-400: #a5a0a8;
+  --color-gray-500: #6f6a71;
+  --color-gray-600: #565159;
+  --color-gray-700: #3f3b42;
+  --color-gray-800: #272429;
+  --color-gray-900: #1b191c;
+  --color-gray-950: #121113;
 
   --color-blue-50: #f4f4f3;
   --color-blue-100: #ececea;
   --color-blue-200: #dcdcd8;
-  --color-blue-300: #e19f8b;
-  --color-blue-400: #dc8a72;
-  --color-blue-500: #c65f45;
-  --color-blue-600: #a8452f;
-  --color-blue-700: #8c3826;
-  --color-blue-800: #722f21;
-  --color-blue-900: #5a281d;
-  --color-blue-950: #33140f;
+  --color-blue-300: #eda3bb;
+  --color-blue-400: #e67f9f;
+  --color-blue-500: #d0507c;
+  --color-blue-600: #b8325f;
+  --color-blue-700: #96264c;
+  --color-blue-800: #78203e;
+  --color-blue-900: #5c1c32;
+  --color-blue-950: #330d1b;
 
   /* 보라·남색도 같은 포인트 색으로 — 기본 템플릿의 날짜·답글 배지·프로필 그림이 보라로 튀지 않게 */
   --color-purple-50: var(--color-blue-50);
