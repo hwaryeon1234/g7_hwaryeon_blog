@@ -189,50 +189,13 @@
                     "text": "$t:board.filter.include_deleted"
                 },
                 {
-                    "comment": "검색 — 대상은 담아 두었다가 제출할 때 URL 의 search_field 로 옮긴다",
+                    "comment": "검색 — 제목과 내용에서 찾는다(주소에 search_field 가 있으면 그것을 따른다)",
                     "type": "basic",
                     "name": "Div",
                     "props": {
                         "className": "mg-filter-search"
                     },
                     "children": [
-                        {
-                            "id": "board_search_field_select",
-                            "type": "basic",
-                            "name": "Select",
-                            "actions": [
-                                {
-                                    "type": "change",
-                                    "handler": "setState",
-                                    "params": {
-                                        "target": "local",
-                                        "boardSearchField": "{{$event.target.value}}"
-                                    }
-                                }
-                            ],
-                            "props": {
-                                "aria-label": "$t:common.search_field",
-                                "value": "{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}",
-                                "options": [
-                                    {
-                                        "value": "title_content",
-                                        "label": "$t:board.search_fields.title_content"
-                                    },
-                                    {
-                                        "value": "title",
-                                        "label": "$t:board.search_fields.title"
-                                    },
-                                    {
-                                        "value": "content",
-                                        "label": "$t:board.search_fields.content"
-                                    },
-                                    {
-                                        "value": "author",
-                                        "label": "$t:board.search_fields.author"
-                                    }
-                                ]
-                            }
-                        },
                         {
                             "type": "composite",
                             "name": "SearchBar",
@@ -245,7 +208,7 @@
                                         "mergeQuery": true,
                                         "query": {
                                             "search": "{{$event.target.search.value}}",
-                                            "search_field": "{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}",
+                                            "search_field": "{{query.search_field ?? 'title_content'}}",
                                             "page": 1
                                         }
                                     }

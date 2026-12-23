@@ -1,5 +1,5 @@
 {
-    "comment": "일반형 게시판 목록 — 제목·요약·글쓴이와 날짜를 왼쪽에, 작은 사진을 오른쪽에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.\n     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다.",
+    "comment": "일반형 게시판 목록 — 첫 글은 큰 사진의 표지(is-lead)로, 나머지는 제목·요약·글쓴이와 날짜를 왼쪽에, 작은 사진을 오른쪽에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.\n     머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다.",
     "meta": {
         "is_partial": true,
         "description": "게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록"
@@ -26,7 +26,7 @@
                         "item_var": "post"
                     },
                     "props": {
-                        "className": "mg-postrow {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
+                        "className": "mg-postrow {{(query.page ?? 1) == 1 && !query.search && !query.category && post?.thumbnail && !post?.is_secret && post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
                     },
                     "children": [
                         {
@@ -156,20 +156,6 @@
                                                 "title": "{{post?.created_at ?? ''}}"
                                             },
                                             "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "if": "{{posts?.data?.board?.settings?.show_view_count !== false}}",
-                                            "props": {
-                                                "className": "mg-dot"
-                                            }
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "if": "{{posts?.data?.board?.settings?.show_view_count !== false}}",
-                                            "text": "$t:magazine.views|count={{post?.view_count ?? 0}}"
                                         },
                                         {
                                             "type": "basic",

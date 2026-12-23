@@ -113,7 +113,7 @@
         {
             "type": "basic",
             "name": "A",
-            "if": "{{_global.activeModules?.includes('sirsoft-ecommerce') ?? true}}",
+            "if": "{{(_global.activeModules?.includes('sirsoft-ecommerce') ?? true) && ((searchResults?.data?.products_count ?? 0) > 0 || query?.type === 'products')}}",
             "actions": [
                 {
                     "comment": "같은 검색어 안에서 보는 대상만 바꾸는 이동이라 mergeQuery 로 q 를 승계한다. 탭마다 결과 집합이 달라지므로 게시판필터·페이지·커서는 빈 값으로 지운다",

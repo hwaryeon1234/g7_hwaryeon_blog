@@ -48,23 +48,12 @@
         </on>
         $t:board.filter.include_deleted
       </a>
-      <!-- 검색 — 대상은 담아 두었다가 제출할 때 URL 의 search_field 로 옮긴다 -->
+      <!-- 검색 — 제목과 내용에서 찾는다(주소에 search_field 가 있으면 그것을 따른다) -->
       <div class="mg-filter-search">
-        <select data-ref="board_search_field_select" aria-label="$t:common.search_field" value="{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}">
-          <options>
-            <option value="title_content">$t:board.search_fields.title_content</option>
-            <option value="title">$t:board.search_fields.title</option>
-            <option value="content">$t:board.search_fields.content</option>
-            <option value="author">$t:board.search_fields.author</option>
-          </options>
-          <on type="change">
-            <set-state target="local" boardSearchField="{{$event.target.value}}"/>
-          </on>
-        </select>
         <search-bar data-type="composite" name="search" placeholder="$t:board.search_placeholder" value="{{query.search || ''}}" :showButton="false">
           <on type="submit">
             <navigate path="/board/{{route.slug}}" :mergeQuery="true">
-              <query search="{{$event.target.search.value}}" search_field="{{_local.boardSearchField ?? query.search_field ?? 'title_content'}}" :page="1"/>
+              <query search="{{$event.target.search.value}}" search_field="{{query.search_field ?? 'title_content'}}" :page="1"/>
             </navigate>
           </on>
         </search-bar>

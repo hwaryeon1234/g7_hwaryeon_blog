@@ -29,34 +29,6 @@
         <p data-if="{{user.data?.withdrawn_at}}" class="text-xs text-yellow-700 dark:text-yellow-300">$t:mypage.profile.withdrawn_at: {{user.data?.withdrawn_at}}</p>
       </div>
     </div>
-    <!-- 섹션 헤더 - 프로필 수정 + 취소/저장 버튼 (카드 외부) -->
-    <div class="flex items-center justify-between">
-      <responsive on="portable" class="flex flex-col gap-3"/>
-      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">
-        <responsive on="portable" class="text-lg font-semibold text-gray-900 dark:text-white"/>
-        $t:mypage.profile.edit_title
-      </h2>
-      <!-- 버튼 그룹 -->
-      <div class="flex items-center gap-2">
-        <responsive on="portable" class-merge="w-full"/>
-        <!-- 취소 버튼 -->
-        <a href="/mypage/profile" class="btn btn-outline gap-2 text-sm">
-          <responsive on="portable" class-merge="flex-1"/>
-          <on type="click">
-            <navigate/>
-          </on>
-          <icon name="x" size="sm"/>
-          <span>$t:common.cancel</span>
-        </a>
-        <!-- 저장 버튼 -->
-        <button type="submit" form="profileEditForm" disabled="{{_local.isSavingProfile}}" class="btn btn-primary gap-2 text-sm">
-          <responsive on="portable" class-merge="flex-1"/>
-          <icon data-if="{{_local.isSavingProfile}}" name="spinner" size="sm" class="animate-spin"/>
-          <icon data-if="{{!_local.isSavingProfile}}" name="save" size="sm"/>
-          <span>$t:common.save</span>
-        </button>
-      </div>
-    </div>
     <!-- 어느 칸에도 속하지 않는 오류만 모으는 상자 — 칸에 속한 오류는 그 칸 아래에 뜬다. 가르는 계산은 화면의 computed profileOrphanErrors. -->
     <div data-if="{{($computed.profileOrphanErrors ?? []).length > 0}}" data-ref="profile_orphan_errors" class="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
       <div class="flex items-start gap-3">
@@ -146,7 +118,7 @@
                 <responsive on="portable" class="flex flex-col gap-1 text-sm text-muted"/>
                 <div>
                   <span class="text-muted">$t:mypage.profile.joined_at</span>
-                  <span class="ml-2 text-purple-600 dark:text-purple-400 font-mono">{{user.data?.created_at ?? '-'}}</span>
+                  <span class="ml-2 text-purple-600 dark:text-purple-400 ">{{(user.data?.created_at ?? '-').slice(0, 10)}}</span>
                 </div>
                 <div>
                   <span class="text-muted">$t:mypage.profile.last_login</span>
@@ -272,14 +244,12 @@
           <on type="click">
             <navigate/>
           </on>
-          <icon name="x" size="md"/>
           <span>$t:common.cancel</span>
         </a>
         <!-- 저장 버튼 -->
         <button type="submit" disabled="{{_local.isSavingProfile}}" class="btn btn-primary gap-2 px-6 py-2.5 text-sm">
           <responsive on="portable" type="submit" disabled="{{_local.isSavingProfile}}" class="w-full btn btn-primary gap-2 px-6 py-3 text-base"/>
           <icon data-if="{{_local.isSavingProfile}}" name="spinner" size="md" class="animate-spin"/>
-          <icon data-if="{{!_local.isSavingProfile}}" name="save" size="md"/>
           <span>$t:common.save</span>
         </button>
       </div>

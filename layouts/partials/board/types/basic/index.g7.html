@@ -1,10 +1,10 @@
-<!-- 일반형 게시판 목록 — 제목·요약·글쓴이와 날짜를 왼쪽에, 작은 사진을 오른쪽에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.
+<!-- 일반형 게시판 목록 — 첫 글은 큰 사진의 표지(is-lead)로, 나머지는 제목·요약·글쓴이와 날짜를 왼쪽에, 작은 사진을 오른쪽에 놓는다. 공지는 맨 위에 옅은 바탕으로 구분한다.
      머리(제목·분류·검색)와 아래(빈 화면·쪽 번호)는 세 유형이 함께 쓰는 조각이다. -->
 <partial description="게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록">
   <div>
     <include src="partials/board/index/_mg_head.g7.html"/>
     <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-postlist">
-      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-postrow {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-postrow {{(query.page ?? 1) == 1 &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; post?.thumbnail &amp;&amp; !post?.is_secret &amp;&amp; post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
         <!-- 행 전체가 링크 — 목록 상태(분류·검색·쪽)를 상세 주소에 붙여 돌아올 때 그대로 복원한다 -->
         <a href="/board/{{route?.slug}}/{{post?.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
           <on type="click">
@@ -27,8 +27,6 @@
             <span>{{post?.author?.name ?? ''}}</span>
             <span class="mg-dot"/>
             <span title="{{post?.created_at ?? ''}}">{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
-            <span data-if="{{posts?.data?.board?.settings?.show_view_count !== false}}" class="mg-dot"/>
-            <span data-if="{{posts?.data?.board?.settings?.show_view_count !== false}}">$t:magazine.views|count={{post?.view_count ?? 0}}</span>
             <span data-if="{{post?.comment_count > 0}}" class="mg-dot"/>
             <span data-if="{{post?.comment_count > 0}}">$t:magazine.comments|count={{post?.comment_count}}</span>
             <span data-if="{{post?.deleted_at}}" class="mg-tag mg-tag-muted">$t:board.post.deleted_badge</span>
