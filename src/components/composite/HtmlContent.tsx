@@ -153,7 +153,15 @@ export const HtmlContent: React.FC<HtmlContentProps> = ({
           FORBID_ATTR: [...defaultConfig.FORBID_ATTR, ...(purifyConfig.FORBID_ATTR || [])],
         }
       : defaultConfig;
-    const cleaned = DOMPurify.sanitize(actualContent, config) as unknown as string;
+    // 코어 「본문 콘텐츠」 규칙(G7Core.contentPolicy)이 있으면 그 규칙으로 정화한다 — 관리자가 허용한 외부 영상(유튜브 등)은 플레이어로,
+    // 업로드 동영상·오디오는 재생기로 살아난다. 규칙이 없으면(옛 코어) 기본 정화만 한다.
+    const byPolicy = (window as any)?.G7Core?.contentPolicy?.sanitize?.(DOMPurify, actualContent, {
+      ...config,
+      FORBID_TAGS: [...defaultConfig.FORBID_TAGS],
+      G7_KEEP_FORBID_TAGS: purifyConfig?.FORBID_TAGS || [],
+    });
+    const cleaned =
+      typeof byPolicy === 'string' ? byPolicy : (DOMPurify.sanitize(actualContent, config) as unknown as string);
 
     // target="_blank" 링크에 rel 속성 추가 (보안)
     return cleaned.replace(
