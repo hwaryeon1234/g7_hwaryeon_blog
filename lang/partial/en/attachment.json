@@ -21,5 +21,6 @@
   "set_as_primary": "Set as primary image",
   "empty_file": "[{{name}}] Empty (0-byte) files cannot be uploaded.",
   "invalid_file_type": "This file type is not allowed.",
-  "delete_failed": "Failed to delete the file."
+  "delete_failed": "Failed to delete the file.",
+  "upload_failed_save_stopped": "Some attachments failed to upload, so nothing was saved. Retry or remove the failed files, then save again."
 }
