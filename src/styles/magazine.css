@@ -5763,3 +5763,14 @@ a.mg-kicker-link:hover {
     overflow-x: auto;
   }
 }
+
+/* ═════════════ 이전·다음 글이 하나뿐일 때 (2.0.5) ═════════════
+ * 한쪽에 치우치지 않게 가운데 둔다 */
+.mg-foot-pair > .mg-foot-link:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
