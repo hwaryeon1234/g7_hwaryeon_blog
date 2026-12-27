@@ -5774,3 +5774,211 @@ a.mg-kicker-link:hover {
   max-width: 520px;
   text-align: center;
 }
+
+/* ═════════════════════════ 2.0.6 ═════════════════════════
+ * 홈 새 글 줄의 겹치는 카드 테두리를 가는 편집 구분선으로 정리하고,
+ * 고정 쿠키 안내가 읽을 거리와 화면 하단 단추를 덮지 않게 문서 흐름에 둔다. */
+.mg-strip-row {
+  gap: 0;
+  border-top: 1px solid var(--mg-card-line);
+  border-bottom: 1px solid var(--mg-card-line);
+}
+
+.mg-strip-card {
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.mg-strip-card + .mg-strip-card {
+  border-inline-start: 1px solid var(--mg-line);
+}
+
+.mg-strip-card:hover {
+  transform: none;
+  border-color: var(--mg-line);
+  background: var(--mg-sunken);
+  box-shadow: none;
+}
+
+.mg-strip-card:focus-visible {
+  outline: 2px solid var(--mg-accent);
+  outline-offset: -2px;
+}
+
+.mg-root #gdpr_cookie_banner {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto;
+  width: calc(100% - var(--mg-gutter) * 2);
+  max-width: var(--mg-max);
+  margin: 12px auto 0;
+  border-color: var(--mg-line);
+  border-radius: var(--mg-radius-lg);
+  background: var(--mg-surface);
+  box-shadow: 0 4px 16px rgba(27, 25, 28, 0.08);
+}
+
+.mg-root #gdpr_cookie_banner > div {
+  padding: 14px 18px;
+}
+
+.mg-root #gdpr_cookie_banner > div > div {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.mg-root #gdpr_cookie_banner h3 {
+  color: var(--mg-ink);
+}
+
+.mg-root #gdpr_cookie_banner p {
+  color: var(--mg-muted) !important;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.mg-root #gdpr_cookie_banner > div > div > div:last-child {
+  flex: none;
+}
+
+.mg-root #gdpr_cookie_banner button {
+  min-height: 44px;
+  border-radius: 999px;
+}
+
+.mg-root #gdpr_cookie_banner button:focus-visible {
+  outline: 2px solid var(--mg-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .mg-strip-card {
+    flex: 0 0 72%;
+    padding: 16px;
+  }
+
+  .mg-root #gdpr_cookie_banner > div > div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .mg-root #gdpr_cookie_banner > div > div > div:last-child {
+    justify-content: flex-start;
+  }
+}
+
+/* 머리글 — 로고와 현재 주제를 먼저 읽고, 보조 도구는 한 묶음으로 보이게 한다. */
+.mg-header-inner {
+  gap: 24px;
+}
+
+.mg-brand-logo {
+  height: 40px;
+  max-width: 200px;
+  padding: 3px 7px;
+  border-radius: 9px;
+  background: var(--mg-accent-soft);
+}
+
+.mg-nav {
+  gap: 2px;
+}
+
+.mg-nav-link {
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mg-nav-link.is-active {
+  color: var(--mg-accent) !important;
+  background: var(--mg-accent-soft);
+}
+
+.mg-actions {
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--mg-line);
+}
+
+.mg-actions .mg-icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+}
+
+.mg-actions .mg-icon-btn:hover {
+  border-color: var(--mg-line);
+  background: var(--mg-accent-soft);
+  color: var(--mg-accent) !important;
+}
+
+.mg-actions .mg-lang-btn {
+  height: 44px;
+  padding: 0 14px;
+}
+
+.mg-actions .mg-lang-btn:hover,
+.mg-actions .mg-lang-btn[aria-expanded='true'] {
+  background: var(--mg-accent-soft);
+}
+
+.mg-actions theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mg-ink-2) !important;
+}
+
+.mg-actions theme-toggle button:hover {
+  border-color: var(--mg-line);
+  background: var(--mg-accent-soft);
+  color: var(--mg-accent) !important;
+}
+
+.mg-login {
+  min-height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--mg-accent);
+  background: var(--mg-accent);
+  color: var(--mg-paper) !important;
+}
+
+.mg-login:hover {
+  border-color: var(--mg-accent-strong);
+  background: var(--mg-accent-strong);
+  color: var(--mg-paper) !important;
+}
+
+@media (max-width: 1023px) {
+  .mg-header-inner {
+    gap: 8px;
+  }
+
+  .mg-actions {
+    gap: 2px;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .mg-brand-logo {
+    height: 34px;
+    max-width: min(160px, 40vw);
+  }
+}
