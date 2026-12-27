@@ -144,7 +144,7 @@
         </prop>
         <prop name="apiEndpoints">
           <field name="upload" value="/api/modules/sirsoft-board/boards/{{route.slug}}/attachments"/>
-          <field name="delete" value="/api/modules/sirsoft-board/boards/{{route.slug}}/attachments/:id"/>
+          <field name="delete" value="/api/modules/sirsoft-board/{{(_global.currentUser?.is_admin &amp;&amp; form_meta?.data?.board?.user_abilities?.can_access_admin) ? 'admin/board' : 'boards'}}/{{route.slug}}/attachments/:id"/>
           <field name="reorder" value="/api/modules/sirsoft-board/boards/{{route.slug}}/attachments/reorder"/>
         </prop>
         <on type="change" event="onFilesChange">
