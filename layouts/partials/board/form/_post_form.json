@@ -731,7 +731,7 @@
                         },
                         "apiEndpoints": {
                             "upload": "/api/modules/sirsoft-board/boards/{{route.slug}}/attachments",
-                            "delete": "/api/modules/sirsoft-board/boards/{{route.slug}}/attachments/:id",
+                            "delete": "/api/modules/sirsoft-board/{{(_global.currentUser?.is_admin && form_meta?.data?.board?.user_abilities?.can_access_admin) ? 'admin/board' : 'boards'}}/{{route.slug}}/attachments/:id",
                             "reorder": "/api/modules/sirsoft-board/boards/{{route.slug}}/attachments/reorder"
                         }
                     }

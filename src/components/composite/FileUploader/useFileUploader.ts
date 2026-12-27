@@ -629,8 +629,11 @@ export function useFileUploader(options: UseFileUploaderOptions): UseFileUploade
         onRemove?.(item.hash || item.id);
         setConfirmDialogOpen(false);
         setItemToDelete(null);
-      } catch {
-        console.error('첨부파일 삭제 실패');
+      } catch (error) {
+        // 거절 이유(올린 사람만 삭제 가능 등)를 알린다 — 종전에는 콘솔에만 남아 단추가 안 먹는 것처럼 보였다
+        setConfirmDialogOpen(false);
+        setItemToDelete(null);
+        G7Core?.toast?.error?.(extractErrorMessage(error) || t('attachment.delete_failed'));
       } finally {
         setIsDeleting(false);
       }
