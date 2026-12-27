@@ -806,8 +806,33 @@
                                     }
                                 },
                                 {
+                                    "handler": "setState",
+                                    "params": {
+                                        "target": "local",
+                                        "uploadFailedCount": "{{[].concat(_local._eventResult?.data ?? []).reduce((n, r) => n + (r?.failedCount ?? 0), 0)}}"
+                                    }
+                                },
+                                {
+                                    "comment": "하나라도 올라가지 못했으면 저장하지 않는다 — 파일이 빠진 채 저장된 줄 모르게 된다. 실패 문구는 업로더가 파일마다 알린다",
+                                    "handler": "setState",
+                                    "if": "{{(_local.uploadFailedCount ?? 0) > 0}}",
+                                    "params": {
+                                        "target": "local",
+                                        "isSaving": false
+                                    }
+                                },
+                                {
+                                    "handler": "toast",
+                                    "if": "{{(_local.uploadFailedCount ?? 0) > 0}}",
+                                    "params": {
+                                        "type": "error",
+                                        "message": "$t:attachment.upload_failed_save_stopped"
+                                    }
+                                },
+                                {
                                     "handler": "apiCall",
                                     "target": "{{route.id ? '/api/modules/sirsoft-board/boards/' + route.slug + '/posts/' + route.id : '/api/modules/sirsoft-board/boards/' + route.slug + '/posts'}}",
+                                    "if": "{{(_local.uploadFailedCount ?? 0) === 0}}",
                                     "auth_required": true,
                                     "params": {
                                         "method": "{{route.id ? 'PUT' : 'POST'}}",

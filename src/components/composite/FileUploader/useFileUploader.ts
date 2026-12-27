@@ -430,6 +430,9 @@ export function useFileUploader(options: UseFileUploaderOptions): UseFileUploade
     [attachmentableType, attachmentableId, collection, roleIds, endpoints.upload]
   );
 
+  // 마지막 올리기에서 올라가지 못한 파일 수 — 업로드 신호 결과에 실어, 저장 흐름이 이 값을 보고 멈춘다.
+  const lastUploadFailedRef = useRef<number>(0);
+
   // 모든 파일 업로드
   const handleUploadAll = useCallback(async (): Promise<Attachment[]> => {
     // 화면 순서(고른 순서, 드래그했으면 드래그 순서)대로 올린다.
@@ -447,6 +450,10 @@ export function useFileUploader(options: UseFileUploaderOptions): UseFileUploade
       .map(({ f }) => f);
     // 대기 파일 → 고른 순서 위치. 동시 업로드에서 먼저 끝난 파일이 앞에 서지 않게 결과를 이 위치로 정렬한다.
     const selectionPosition = new Map(filesToUpload.map((f, idx) => [String(f.id), idx]));
+
+    // 아직 압축 중인 사진은 이번에 올라가지 않는다 — 빠진 채 저장되지 않게 못 올린 수에 넣는다
+    const compressingCount = pendingFiles.filter((f) => f.status === 'compressing').length;
+    lastUploadFailedRef.current = compressingCount;
 
     if (filesToUpload.length === 0) {
       return [];
@@ -547,6 +554,7 @@ export function useFileUploader(options: UseFileUploaderOptions): UseFileUploade
     await Promise.all(workers);
 
     const uploadedAttachments = uploadedByPosition.filter((item): item is Attachment => Boolean(item));
+    lastUploadFailedRef.current = compressingCount + filesToUpload.length - uploadedAttachments.length;
 
     if (uploadedAttachments.length > 0) {
       onUploadComplete?.(uploadedAttachments);
@@ -591,6 +599,7 @@ export function useFileUploader(options: UseFileUploaderOptions): UseFileUploade
         uploadedAttachments,
         existingFiles,
         allFiles: [...existingFiles, ...uploadedAttachments],
+        failedCount: lastUploadFailedRef.current,
       };
     });
 

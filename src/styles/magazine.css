@@ -28,7 +28,7 @@
   --mg-radius: 6px;
   --mg-radius-lg: 10px;
   --mg-max: 1200px;
-  --mg-read: 720px;
+  --mg-read: 920px;
   --mg-gutter: 24px;
   --mg-header-h: 68px;
 
@@ -5739,4 +5739,27 @@ a.mg-kicker-link:hover {
 .mg-root .mg-prose audio {
   display: block;
   width: 100%;
+}
+
+/* ═════════════ 글 폭 (2.0.4) ═════════════
+ * 글 보기와 글쓰기가 같은 폭(--mg-read)을 쓴다 */
+.mg-write-page {
+  max-width: var(--mg-read);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .mg-prose {
+    font-size: 18px !important;
+  }
+}
+
+/* 좁은 화면의 넓은 표 — 표만 옆으로 민다. CKEditor 플러그인이 나중에 끼우는 display:table 을 이기려고 html 을 붙인다 */
+@media (max-width: 767px) {
+  html .mg-root .mg-prose figure.table {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
