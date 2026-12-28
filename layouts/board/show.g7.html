@@ -76,8 +76,8 @@
               </div>
             </div>
             <div class="mg-sidebar-stats">
-              <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}"><icon name="eye" size="xs"/>$t:magazine.views|count={{post?.data?.view_count}}</span>
-              <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}"><icon name="comments" size="xs"/>$t:magazine.comments|count={{post?.data?.comment_count}}</span>
+              <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}"><icon name="eye" size="xs"/><span>$t:magazine.views|count={{post?.data?.view_count}}</span></span>
+              <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}"><icon name="comments" size="xs"/><span>$t:magazine.comments|count={{post?.data?.comment_count}}</span></span>
             </div>
             <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-sidebar-board-link">
               <on type="click"><navigate path="/board/{{route.slug}}" :mergeQuery="true"><query/></navigate></on>
