@@ -3,19 +3,18 @@
        e2e:allow 3차 병합 후속 — 병합이 떨군 다크 전용 색(`dark:bg-red-600`) 복원만이라 동작 변화가 없다. 렌더 회귀는 hwaryeon-magazine 레이아웃 테스트가, 굽기 동일성은 layout:decompile --check 가 커버한다. -->
   <div>
     <blur-until-loaded sources="post"/>
-    <!-- 관리자 진입 크로스링크 (게시판 관리 권한 보유 시) — 관리자 게시물 조회 + 게시판 관리, 새 탭 -->
-    <div data-if="{{post?.data?.abilities?.can_access_admin}}" class="mg-article-admin">
-      <a href="/admin/board/{{route.slug}}/post/{{post?.data?.id ?? route.id}}" target="_blank" rel="noopener noreferrer" title="$t:board.admin_links.posts" class="mg-btn mg-btn-line">
-        <icon name="external-link" size="sm"/>
-        <span>$t:board.admin_links.posts</span>
-      </a>
-      <a href="/admin/boards/{{route.slug}}/edit" target="_blank" rel="noopener noreferrer" title="$t:board.admin_links.manage" class="mg-btn mg-btn-line">
-        <icon name="settings" size="sm"/>
-        <span>$t:board.admin_links.manage</span>
-      </a>
-    </div>
     <!-- 글 본문 — 머리말(게시판·분류 / 제목 / 글쓴이·날짜·조회) 아래에 본문을 읽기 폭으로 놓는다 -->
     <div class="mg-article-card">
+      <div data-if="{{post?.data?.abilities?.can_access_admin}}" class="mg-article-admin">
+        <a href="/admin/board/{{route.slug}}/post/{{post?.data?.id ?? route.id}}" target="_blank" rel="noopener noreferrer" title="$t:board.admin_links.posts" class="mg-btn mg-btn-line">
+          <icon name="external-link" size="sm"/>
+          <span>$t:board.admin_links.posts</span>
+        </a>
+        <a href="/admin/boards/{{route.slug}}/edit" target="_blank" rel="noopener noreferrer" title="$t:board.admin_links.manage" class="mg-btn mg-btn-line">
+          <icon name="settings" size="sm"/>
+          <span>$t:board.admin_links.manage</span>
+        </a>
+      </div>
       <div class="mg-article-head">
         <span class="mg-kicker">
           <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span>

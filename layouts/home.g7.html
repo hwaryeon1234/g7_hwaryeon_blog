@@ -245,12 +245,10 @@
               </div>
             </div>
             <div class="mg-card-body">
-              <div class="mg-card-topline">
-                <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
-                <span class="mg-card-board">{{cover_posts.data.board?.name ?? ''}}</span>
+              <div data-if="{{post.category}}" class="mg-card-topline">
+                <span class="mg-kicker">{{post.category}}</span>
               </div>
-              <h3 class="mg-card-title mg-clamp-2">{{post.title}}</h3>
-              <p data-if="{{post.content_preview}}" class="mg-card-excerpt mg-clamp-2">{{post.content_preview}}</p>
+              <h3 class="mg-card-title mg-clamp-3">{{post.title}}</h3>
               <div class="mg-meta mg-card-meta">
                 <span data-if="{{post.author?.name}}">{{post.author.name}}</span>
                 <span>{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>

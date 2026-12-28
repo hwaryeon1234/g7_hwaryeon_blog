@@ -230,63 +230,11 @@
                                                         },
                                                         "children": [
                                                             {
-                                                                "type": "basic",
-                                                                "name": "Strong",
-                                                                "text": "{{post?.data?.author?.name ?? ''}}"
-                                                            },
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "text": "{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
-                                                            }
-                                                        ]
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "type": "basic",
-                                                "name": "Div",
-                                                "props": {
-                                                    "className": "mg-sidebar-stats"
-                                                },
-                                                "children": [
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Span",
-                                                        "if": "{{post?.data?.board?.show_view_count !== false && post?.data?.view_count !== undefined}}",
-                                                        "children": [
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Icon",
+                                                                "type": "composite",
+                                                                "name": "UserInfo",
                                                                 "props": {
-                                                                    "name": "eye",
-                                                                    "size": "xs"
+                                                                    "author": "{{post?.data?.author}}"
                                                                 }
-                                                            },
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "text": "$t:magazine.views|count={{post?.data?.view_count}}"
-                                                            }
-                                                        ]
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Span",
-                                                        "if": "{{post?.data?.board?.use_comment && post?.data?.comment_count > 0}}",
-                                                        "children": [
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Icon",
-                                                                "props": {
-                                                                    "name": "comments",
-                                                                    "size": "xs"
-                                                                }
-                                                            },
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "text": "$t:magazine.comments|count={{post?.data?.comment_count}}"
                                                             }
                                                         ]
                                                     }
@@ -421,7 +369,7 @@
                                                                 "type": "basic",
                                                                 "name": "Span",
                                                                 "props": {
-                                                                    "className": "mg-sidebar-item-title mg-clamp-2"
+                                                                    "className": "mg-sidebar-item-title mg-clamp-3"
                                                                 },
                                                                 "text": "{{more.title}}"
                                                             },
