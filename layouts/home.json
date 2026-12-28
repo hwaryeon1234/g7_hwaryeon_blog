@@ -839,38 +839,21 @@
                                                             {
                                                                 "type": "basic",
                                                                 "name": "Span",
-                                                                "if": "{{post.category}}",
                                                                 "props": {
                                                                     "className": "mg-kicker"
                                                                 },
                                                                 "text": "{{post.category}}"
-                                                            },
-                                                            {
-                                                                "type": "basic",
-                                                                "name": "Span",
-                                                                "props": {
-                                                                    "className": "mg-card-board"
-                                                                },
-                                                                "text": "{{cover_posts.data.board?.name ?? ''}}"
                                                             }
-                                                        ]
+                                                        ],
+                                                        "if": "{{post.category}}"
                                                     },
                                                     {
                                                         "type": "basic",
                                                         "name": "H3",
                                                         "props": {
-                                                            "className": "mg-card-title mg-clamp-2"
+                                                            "className": "mg-card-title mg-clamp-3"
                                                         },
                                                         "text": "{{post.title}}"
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "P",
-                                                        "if": "{{post.content_preview}}",
-                                                        "props": {
-                                                            "className": "mg-card-excerpt mg-clamp-2"
-                                                        },
-                                                        "text": "{{post.content_preview}}"
                                                     },
                                                     {
                                                         "type": "basic",

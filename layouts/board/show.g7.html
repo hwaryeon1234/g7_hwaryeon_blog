@@ -71,13 +71,8 @@
             <div class="mg-sidebar-byline">
               <avatar data-type="composite" author="{{post?.data?.author}}" size="sm" :decorative="true"/>
               <div class="mg-sidebar-author-copy">
-                <strong>{{post?.data?.author?.name ?? ''}}</strong>
-                <span>{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+                <user-info data-type="composite" author="{{post?.data?.author}}"/>
               </div>
-            </div>
-            <div class="mg-sidebar-stats">
-              <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}"><icon name="eye" size="xs"/><span>$t:magazine.views|count={{post?.data?.view_count}}</span></span>
-              <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}"><icon name="comments" size="xs"/><span>$t:magazine.comments|count={{post?.data?.comment_count}}</span></span>
             </div>
             <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-sidebar-board-link">
               <on type="click"><navigate path="/board/{{route.slug}}" :mergeQuery="true"><query/></navigate></on>
@@ -97,7 +92,7 @@
               <span class="mg-sidebar-item-number" aria-hidden="true">{{String(moreIndex + 1).padStart(2, '0')}}</span>
               <span class="mg-sidebar-item-copy">
                 <span data-if="{{more.category}}" class="mg-sidebar-item-category">{{more.category}}</span>
-                <span class="mg-sidebar-item-title mg-clamp-2">{{more.title}}</span>
+                <span class="mg-sidebar-item-title mg-clamp-3">{{more.title}}</span>
                 <span class="mg-sidebar-item-date">{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
               </span>
               <icon name="arrow-right" size="xs" class="mg-sidebar-item-arrow"/>

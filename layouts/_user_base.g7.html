@@ -283,11 +283,12 @@
           </notification-center>
           <!-- 계정 — 로그인했으면 프로필 그림(누르면 내 메뉴), 아니면 로그인 단추. 넓은 화면에서만 보이고 휴대폰은 서랍에서 다룬다. -->
           <div data-if="{{_global.currentUser?.uuid}}" data-ref="header_account" class="mg-only-desktop mg-account">
-            <button type="button" class="mg-icon-btn" aria-label="$t:magazine.my_menu" aria-expanded="{{!!_global.mgAccountOpen}}">
+            <button type="button" class="mg-icon-btn mg-account-trigger" aria-label="$t:magazine.my_menu" aria-expanded="{{!!_global.mgAccountOpen}}">
               <on type="click">
                 <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}" :mgLangOpen="false"/>
               </on>
               <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm" :decorative="true"/>
+              <span data-if="{{_global.currentUser?.name}}" class="mg-account-name">{{_global.currentUser?.name}}</span>
             </button>
             <div data-if="{{_global.mgAccountOpen}}" class="mg-popover">
               <div class="mg-popover-head">

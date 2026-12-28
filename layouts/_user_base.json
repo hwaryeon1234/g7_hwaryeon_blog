@@ -889,7 +889,7 @@
                                                     ],
                                                     "props": {
                                                         "type": "button",
-                                                        "className": "mg-icon-btn",
+                                                        "className": "mg-icon-btn mg-account-trigger",
                                                         "aria-label": "$t:magazine.my_menu",
                                                         "aria-expanded": "{{!!_global.mgAccountOpen}}"
                                                     },
@@ -903,6 +903,15 @@
                                                                 "size": "sm",
                                                                 "decorative": true
                                                             }
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "if": "{{_global.currentUser?.name}}",
+                                                            "props": {
+                                                                "className": "mg-account-name"
+                                                            },
+                                                            "text": "{{_global.currentUser?.name}}"
                                                         }
                                                     ]
                                                 },

@@ -12,69 +12,6 @@
     },
     "children": [
         {
-            "comment": "관리자 진입 크로스링크 (게시판 관리 권한 보유 시) — 관리자 게시물 조회 + 게시판 관리, 새 탭",
-            "type": "basic",
-            "name": "Div",
-            "if": "{{post?.data?.abilities?.can_access_admin}}",
-            "props": {
-                "className": "mg-article-admin"
-            },
-            "children": [
-                {
-                    "type": "basic",
-                    "name": "A",
-                    "props": {
-                        "href": "/admin/board/{{route.slug}}/post/{{post?.data?.id ?? route.id}}",
-                        "target": "_blank",
-                        "rel": "noopener noreferrer",
-                        "title": "$t:board.admin_links.posts",
-                        "className": "mg-btn mg-btn-line"
-                    },
-                    "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "external-link",
-                                "size": "sm"
-                            }
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Span",
-                            "text": "$t:board.admin_links.posts"
-                        }
-                    ]
-                },
-                {
-                    "type": "basic",
-                    "name": "A",
-                    "props": {
-                        "href": "/admin/boards/{{route.slug}}/edit",
-                        "target": "_blank",
-                        "rel": "noopener noreferrer",
-                        "title": "$t:board.admin_links.manage",
-                        "className": "mg-btn mg-btn-line"
-                    },
-                    "children": [
-                        {
-                            "type": "basic",
-                            "name": "Icon",
-                            "props": {
-                                "name": "settings",
-                                "size": "sm"
-                            }
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Span",
-                            "text": "$t:board.admin_links.manage"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
             "comment": "글 본문 — 머리말(게시판·분류 / 제목 / 글쓴이·날짜·조회) 아래에 본문을 읽기 폭으로 놓는다",
             "type": "basic",
             "name": "Div",
@@ -82,6 +19,69 @@
                 "className": "mg-article-card"
             },
             "children": [
+                {
+                    "comment": "관리자 진입 크로스링크 (게시판 관리 권한 보유 시) — 관리자 게시물 조회 + 게시판 관리, 새 탭",
+                    "type": "basic",
+                    "name": "Div",
+                    "if": "{{post?.data?.abilities?.can_access_admin}}",
+                    "props": {
+                        "className": "mg-article-admin"
+                    },
+                    "children": [
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "props": {
+                                "href": "/admin/board/{{route.slug}}/post/{{post?.data?.id ?? route.id}}",
+                                "target": "_blank",
+                                "rel": "noopener noreferrer",
+                                "title": "$t:board.admin_links.posts",
+                                "className": "mg-btn mg-btn-line"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Icon",
+                                    "props": {
+                                        "name": "external-link",
+                                        "size": "sm"
+                                    }
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:board.admin_links.posts"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "basic",
+                            "name": "A",
+                            "props": {
+                                "href": "/admin/boards/{{route.slug}}/edit",
+                                "target": "_blank",
+                                "rel": "noopener noreferrer",
+                                "title": "$t:board.admin_links.manage",
+                                "className": "mg-btn mg-btn-line"
+                            },
+                            "children": [
+                                {
+                                    "type": "basic",
+                                    "name": "Icon",
+                                    "props": {
+                                        "name": "settings",
+                                        "size": "sm"
+                                    }
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Span",
+                                    "text": "$t:board.admin_links.manage"
+                                }
+                            ]
+                        }
+                    ]
+                },
                 {
                     "type": "basic",
                     "name": "Div",
