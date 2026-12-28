@@ -33,7 +33,7 @@
   <data-source id="navigation" label_key="$t:editor.data_source.navigation" type="api" endpoint="/api/modules/sirsoft-board/boards/{{route.slug}}/posts/{{route.id}}/navigation" method="GET" :auto_fetch="true" auth_mode="optional" :refetchOnMount="true">
     <params del="{{query.del ?? ''}}"/>
   </data-source>
-  <!-- 같은 주제의 다른 글 — 글 아래에 네 편을 보인다. 지금 글·이전다음 글·공지·비밀글을 빼고 고르므로 넉넉히 받는다. 볼 수 없는 게시판이면 본문이 이미 안내하므로 실패는 삼킨다. -->
+  <!-- 같은 주제의 다른 글 — 상세 화면의 읽기 레일에 네 편을 보인다. 현재 글·이전다음 글·공지·비밀글을 뺀다. -->
   <data-source id="more_posts" type="api" endpoint="/api/modules/sirsoft-board/boards/{{route.slug}}/posts" method="GET" :auto_fetch="true" auth_mode="optional" loading_strategy="progressive">
     <params :per_page="8"/>
     <fallback>
@@ -58,7 +58,53 @@
   <permissions/>
   <slot name="content">
     <container data-type="layout" class="mg-article mg-tint-{{route.slug}}">
-      <include src="partials/board/show/_type_renderer.g7.html"/>
+      <div class="mg-article-layout">
+        <div class="mg-article-primary">
+          <include src="partials/board/show/_type_renderer.g7.html"/>
+        </div>
+        <div data-ref="post_sidebar" data-if="{{post?.data?.id}}" class="mg-article-sidebar" role="complementary" aria-label="$t:magazine.more_in_board">
+          <div class="mg-sidebar-card mg-sidebar-context">
+            <div class="mg-sidebar-heading-row">
+              <h2 class="mg-sidebar-title">$t:magazine.post_info</h2>
+              <span class="mg-sidebar-heading-icon" aria-hidden="true"><icon name="book-open" size="sm"/></span>
+            </div>
+            <div class="mg-sidebar-byline">
+              <avatar data-type="composite" author="{{post?.data?.author}}" size="sm" :decorative="true"/>
+              <div class="mg-sidebar-author-copy">
+                <strong>{{post?.data?.author?.name ?? ''}}</strong>
+                <span>{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              </div>
+            </div>
+            <div class="mg-sidebar-stats">
+              <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}"><icon name="eye" size="xs"/>$t:magazine.views|count={{post?.data?.view_count}}</span>
+              <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}"><icon name="comments" size="xs"/>$t:magazine.comments|count={{post?.data?.comment_count}}</span>
+            </div>
+            <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-sidebar-board-link">
+              <on type="click"><navigate path="/board/{{route.slug}}" :mergeQuery="true"><query/></navigate></on>
+              <span>$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}</span>
+              <icon name="arrow-right" size="sm"/>
+            </a>
+          </div>
+          <div data-if="{{(_computed.morePosts ?? []).length > 0}}" class="mg-sidebar-card mg-sidebar-related">
+            <h2 class="mg-sidebar-title">$t:magazine.more_in_board</h2>
+            <a data-each="more, moreIndex in {{_computed.morePosts ?? []}}" href="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true" class="mg-sidebar-item">
+              <on type="click">
+                <sequence>
+                  <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
+                  <navigate path="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true"><query/></navigate>
+                </sequence>
+              </on>
+              <span class="mg-sidebar-item-number" aria-hidden="true">{{String(moreIndex + 1).padStart(2, '0')}}</span>
+              <span class="mg-sidebar-item-copy">
+                <span data-if="{{more.category}}" class="mg-sidebar-item-category">{{more.category}}</span>
+                <span class="mg-sidebar-item-title mg-clamp-2">{{more.title}}</span>
+                <span class="mg-sidebar-item-date">{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              </span>
+              <icon name="arrow-right" size="xs" class="mg-sidebar-item-arrow"/>
+            </a>
+          </div>
+        </div>
+      </div>
     </container>
   </slot>
   <!-- 삭제 확인 창 — 글과 댓글이 같은 창을 쓰고, 무엇을 지우는지는 창을 열 때 넘긴 대상이 정한다. -->

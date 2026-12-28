@@ -23,7 +23,8 @@
                     "name": "Div",
                     "iteration": {
                         "source": "{{posts?.data?.data ?? []}}",
-                        "item_var": "post"
+                        "item_var": "post",
+                        "index_var": "index"
                     },
                     "props": {
                         "className": "mg-postrow {{(query.page ?? 1) == 1 && !query.search && !query.category && post?.thumbnail && !post?.is_secret && post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
@@ -49,6 +50,15 @@
                                 "aria-label": "{{post?.title ?? ''}}",
                                 "className": "mg-card-link"
                             }
+                        },
+                        {
+                            "type": "basic",
+                            "name": "Span",
+                            "props": {
+                                "className": "mg-postrow-number",
+                                "aria-hidden": "true"
+                            },
+                            "text": "{{String(index + 1).padStart(2, '0')}}"
                         },
                         {
                             "type": "basic",
