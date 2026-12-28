@@ -142,28 +142,36 @@
           <span data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-brand-mark" aria-hidden="true">{{(_global.settings?.general?.site_name ?? $t('user.base_layout_title')).slice(0, 1)}}</span>
           <span data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-brand-name">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</span>
         </a>
-        <!-- 주제 메뉴 — 게시판 목록 앞 6개. 지금 보고 있는 게시판은 밑줄로 표시한다. 폭이 좁으면 CSS 가 숨기고 서랍으로 옮긴다. -->
+        <!-- 한 줄 주제 메뉴 — 넓은 화면에서는 브랜드와 도구 버튼 사이에 두고, 좁은 화면에서는 접근 가능한 메뉴 서랍으로 옮긴다. -->
         <nav data-ref="header_nav" class="mg-nav" aria-label="$t:magazine.topics">
-          <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}">
-            <on type="click">
-              <navigate/>
-            </on>
-            {{board.name}}
+          <a href="/" class="mg-nav-link mg-nav-home {{route?.path === '/' ? 'is-active' : ''}}" aria-current="{{route?.path === '/' ? 'page' : undefined}}">
+            <on type="click"><navigate path="/"/></on>
+            <icon name="home" size="sm"/>
+            <span>$t:magazine.home</span>
           </a>
-          <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}">
+          <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}" aria-current="{{route?.slug === board.slug ? 'page' : undefined}}">
             <on type="click">
               <navigate/>
             </on>
-            $t:magazine.popular
+            <icon name="{{board.slug === 'magazine' ? 'book-open' : board.slug === 'photo' ? 'image' : board.slug === 'tech' ? 'cogs' : board.slug === 'daily' ? 'calendar' : 'folder-open'}}" size="sm"/>
+            <span>{{board.name}}</span>
+          </a>
+          <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}" aria-current="{{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'page' : undefined}}">
+            <on type="click">
+              <navigate/>
+            </on>
+            <icon name="fire" size="sm"/>
+            <span>$t:magazine.popular</span>
           </a>
         </nav>
         <div data-ref="header_actions" class="mg-actions">
           <!-- 검색 화면으로 -->
-          <a href="/search" data-ref="header_search_btn" class="mg-icon-btn" aria-label="$t:magazine.search">
+          <a href="/search" data-ref="header_search_btn" class="mg-icon-btn mg-search-action" aria-label="$t:magazine.search">
             <on type="click">
               <navigate/>
             </on>
             <icon name="search" size="md"/>
+            <span class="mg-search-label">$t:magazine.search</span>
           </a>
           <!-- 언어 — 두 가지 이상일 때만. 지구본 + 지금 언어 코드(KO·EN·JA)를 누르면 작은 목록이 열린다. 휴대폰은 서랍에서 고른다. -->
           <div data-if="{{$locales.length > 1}}" data-ref="header_language" class="mg-only-desktop mg-account">
@@ -313,7 +321,7 @@
             $t:auth.login
           </a>
           <!-- 휴대폰 메뉴 단추 -->
-          <button type="button" data-ref="mobile_menu_toggle" class="mg-icon-btn mg-only-mobile" aria-label="$t:magazine.menu_open" aria-expanded="{{!!_global.mobileMenuOpen}}">
+          <button type="button" data-ref="mobile_menu_toggle" class="mg-icon-btn mg-only-mobile" aria-label="$t:magazine.menu_open" aria-expanded="{{!!_global.mobileMenuOpen}}" aria-controls="mobile-nav-drawer">
             <on type="click">
               <set-state target="global" mobileMenuOpen="{{!_global.mobileMenuOpen}}"/>
             </on>
@@ -334,7 +342,7 @@
         <set-state target="global" :mobileMenuOpen="false"/>
       </on>
     </div>
-    <div data-ref="mobile_nav_drawer" class="mg-drawer {{_global.mobileMenuOpen ? 'is-open' : ''}}" aria-hidden="{{!_global.mobileMenuOpen}}">
+    <div id="mobile-nav-drawer" data-ref="mobile_nav_drawer" class="mg-drawer {{_global.mobileMenuOpen ? 'is-open' : ''}}" role="dialog" aria-modal="{{!!_global.mobileMenuOpen}}" aria-label="$t:magazine.menu" aria-hidden="{{!_global.mobileMenuOpen}}">
       <div class="mg-drawer-head">
         <span class="mg-drawer-title">$t:magazine.menu</span>
         <button type="button" data-ref="mobile_drawer_close_btn" class="mg-icon-btn" aria-label="$t:magazine.menu_close">
@@ -363,7 +371,7 @@
       <!-- 주제 — 게시판 전체 -->
       <div data-ref="mobile_drawer_boards_section" class="mg-drawer-section">
         <span class="mg-drawer-label">$t:magazine.topics</span>
-        <a href="/" class="mg-drawer-link">
+        <a href="/" class="mg-drawer-link {{route?.path === '/' ? 'is-active' : ''}}" aria-current="{{route?.path === '/' ? 'page' : undefined}}">
           <on type="click">
             <sequence>
               <set-state target="global" :mobileMenuOpen="false"/>
@@ -373,7 +381,7 @@
           <span><span class="mg-emoji" aria-hidden="true">🏡</span><span>$t:magazine.home</span></span>
           <icon name="chevron-right" class="mg-arrow"/>
         </a>
-        <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-drawer-link">
+        <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-drawer-link {{route?.slug === board.slug ? 'is-active' : ''}}" aria-current="{{route?.slug === board.slug ? 'page' : undefined}}">
           <on type="click">
             <sequence>
               <set-state target="global" :mobileMenuOpen="false"/>
@@ -383,7 +391,7 @@
           <span><span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[board.slug] ?? '📝'}}</span><span>{{board.name}}</span></span>
           <icon name="chevron-right" class="mg-arrow"/>
         </a>
-        <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-drawer-link">
+        <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-drawer-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}" aria-current="{{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'page' : undefined}}">
           <on type="click">
             <sequence>
               <set-state target="global" :mobileMenuOpen="false"/>
@@ -460,21 +468,6 @@
         </div>
       </div>
     </div>
-    <!-- 좁은 화면의 주제 막대 — 머리글 메뉴가 서랍으로 숨는 폭에서, 서랍을 열지 않고 옆으로 밀어 게시판을 옮긴다. 넓은 화면에서는 CSS 가 숨긴다. -->
-    <nav data-ref="topic_bar" data-if="{{(boards?.data ?? []).length > 0}}" class="mg-topicbar" aria-label="$t:magazine.topics">
-      <a data-each="board in {{boards?.data ?? []}}" href="/board/{{board.slug}}" class="mg-topicbar-link {{route?.slug === board.slug ? 'is-active' : ''}}">
-        <on type="click">
-          <navigate/>
-        </on>
-        {{board.name}}
-      </a>
-      <a href="/boards/popular" class="mg-topicbar-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}">
-        <on type="click">
-          <navigate/>
-        </on>
-        $t:magazine.popular
-      </a>
-    </nav>
     <!-- ================= 본문 ================= -->
     <div data-ref="main_content_area" class="mg-main">
       <container data-type="layout" data-ref="main_content" data-slot="content" class="mg-wrap"/>

@@ -131,7 +131,8 @@
       <extension-point name="home_content_top" data-ref="home_content_top_slot">
         <default/>
       </extension-point>
-      <!-- ① 커버 — 화면 폭 가득한 표지 사진 위에 제목을 얹는다. 사진이 없으면 주제 색 바탕에 글자 표지(is-text). -->
+      <!-- ① 편집 리드 — 큰 커버와 새 글 레일을 한 묶음으로 보여 준다. 표지 사진이 없으면 글자 표지를 쓴다. -->
+      <div data-ref="home_lead" class="mg-home-lead">
       <a data-if="{{_computed.cover}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{_computed.cover.id}}" data-ref="home_cover" class="mg-cover2 {{_computed.cover.thumbnail ? '' : 'is-text'}} mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
         <on type="click">
           <navigate/>
@@ -185,10 +186,10 @@
         <p class="mg-empty-title">$t:magazine.empty_title</p>
         <p class="mg-empty-desc">$t:magazine.empty_desc</p>
       </div>
-      <!-- 새 글 — 커버 아래 가로 카드 줄. 휴대폰에서는 옆으로 밀어 본다. -->
-      <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-strip">
+      <!-- 새 글 — 커버 옆 편집 레일. 목록 주소와 게시판 데이터는 기존 recent_posts 를 그대로 쓴다. -->
+      <div data-if="{{(recent_posts?.data ?? []).length > 0}}" data-ref="home_latest" class="mg-strip mg-editorial-rail">
         <div class="mg-strip-head">
-          <span class="mg-latest-label">$t:magazine.latest_emoji</span>
+          <h2 id="home-latest-heading" class="mg-latest-label">$t:magazine.latest_emoji</h2>
           <a href="/boards" class="mg-more">
             <on type="click">
               <navigate/>
@@ -197,7 +198,7 @@
             <icon name="arrow-right"/>
           </a>
         </div>
-        <div class="mg-strip-row">
+        <div class="mg-strip-row" aria-labelledby="home-latest-heading">
           <a data-each="item, i in {{recent_posts?.data ?? []}}" href="/board/{{item.board_slug}}/{{item.id}}" class="mg-strip-card mg-tint-{{item.board_slug}}">
             <on type="click">
               <navigate/>
@@ -205,14 +206,16 @@
             <span class="mg-strip-top">
               <span class="mg-latest-num">{{String(i + 1).padStart(2, '0')}}</span>
               <span class="mg-kicker">
-                <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[item.board_slug] ?? '📝'}}</span>
+                <icon name="{{item.board_slug === 'magazine' ? 'book-open' : item.board_slug === 'photo' ? 'image' : item.board_slug === 'tech' ? 'cogs' : item.board_slug === 'daily' ? 'calendar' : 'folder-open'}}" size="xs"/>
                 <span>{{item.board_name}}</span>
               </span>
             </span>
             <span class="mg-strip-title mg-clamp-3">{{item.title}}</span>
             <span class="mg-meta">{{item.created_at_formatted}}</span>
+            <icon name="arrow-right" size="sm" class="mg-strip-arrow"/>
           </a>
         </div>
+      </div>
       </div>
       <!-- ② 매거진 카드 -->
       <div data-if="{{(_computed.magazineCards ?? []).length > 0}}" data-ref="home_magazine" class="mg-section mg-tint-{{cover_posts.data.board?.slug ?? 'magazine'}}">
@@ -230,20 +233,26 @@
           </a>
         </div>
         <div class="mg-feature">
-          <a data-each="post in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
+          <a data-each="post, cardIndex in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
             <on type="click">
               <navigate/>
             </on>
             <div class="mg-media">
               <img data-if="{{post.thumbnail}}" src="{{post.thumbnail}}" alt="" loading="lazy"/>
+              <span class="mg-card-index" aria-hidden="true">{{String(cardIndex + 1).padStart(2, '0')}}</span>
               <div data-if="{{!post.thumbnail}}" class="mg-noimg">
                 <span class="mg-noimg-title">{{post.category || cover_posts.data.board?.name}}</span>
               </div>
             </div>
             <div class="mg-card-body">
-              <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
+              <div class="mg-card-topline">
+                <span data-if="{{post.category}}" class="mg-kicker">{{post.category}}</span>
+                <span class="mg-card-board">{{cover_posts.data.board?.name ?? ''}}</span>
+              </div>
               <h3 class="mg-card-title mg-clamp-2">{{post.title}}</h3>
-              <div class="mg-meta">
+              <p data-if="{{post.content_preview}}" class="mg-card-excerpt mg-clamp-2">{{post.content_preview}}</p>
+              <div class="mg-meta mg-card-meta">
+                <span data-if="{{post.author?.name}}">{{post.author.name}}</span>
                 <span>{{(post.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
               </div>
             </div>

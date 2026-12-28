@@ -335,7 +335,7 @@
                                     ]
                                 },
                                 {
-                                    "comment": "주제 메뉴 — 게시판 목록 앞 6개. 지금 보고 있는 게시판은 밑줄로 표시한다. 폭이 좁으면 CSS 가 숨기고 서랍으로 옮긴다.",
+                                    "comment": "주제 메뉴 — 홈과 게시판 여섯 개, 많이 읽은 글을 아이콘과 이름으로 보여 준다. 현재 항목은 활성 상태로 표시한다.",
                                     "id": "header_nav",
                                     "type": "basic",
                                     "name": "Nav",
@@ -344,6 +344,39 @@
                                         "aria-label": "$t:magazine.topics"
                                     },
                                     "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate",
+                                                    "params": {
+                                                        "path": "/"
+                                                    }
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/",
+                                                "className": "mg-nav-link mg-nav-home {{route?.path === '/' ? 'is-active' : ''}}",
+                                                "aria-current": "{{route?.path === '/' ? 'page' : 'false'}}"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "home",
+                                                        "size": "sm"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "$t:magazine.home"
+                                                }
+                                            ]
+                                        },
                                         {
                                             "type": "basic",
                                             "name": "A",
@@ -359,9 +392,24 @@
                                             ],
                                             "props": {
                                                 "href": "/board/{{board.slug}}",
-                                                "className": "mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}"
+                                                "className": "mg-nav-link {{route?.slug === board.slug ? 'is-active' : ''}}",
+                                                "aria-current": "{{route?.slug === board.slug ? 'page' : 'false'}}"
                                             },
-                                            "text": "{{board.name}}"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "{{board.slug === 'magazine' ? 'book-open' : board.slug === 'photo' ? 'image' : board.slug === 'tech' ? 'cogs' : board.slug === 'daily' ? 'calendar' : 'folder-open'}}",
+                                                        "size": "sm"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{board.name}}"
+                                                }
+                                            ]
                                         },
                                         {
                                             "type": "basic",
@@ -375,9 +423,24 @@
                                             ],
                                             "props": {
                                                 "href": "/boards/popular",
-                                                "className": "mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}"
+                                                "className": "mg-nav-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}",
+                                                "aria-current": "{{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'page' : 'false'}}"
                                             },
-                                            "text": "$t:magazine.popular"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Icon",
+                                                    "props": {
+                                                        "name": "fire",
+                                                        "size": "sm"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "$t:magazine.popular"
+                                                }
+                                            ]
                                         }
                                     ]
                                 },
@@ -402,7 +465,7 @@
                                             ],
                                             "props": {
                                                 "href": "/search",
-                                                "className": "mg-icon-btn",
+                                                "className": "mg-icon-btn mg-search-action",
                                                 "aria-label": "$t:magazine.search"
                                             },
                                             "children": [
@@ -413,6 +476,14 @@
                                                         "name": "search",
                                                         "size": "md"
                                                     }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "className": "mg-search-label"
+                                                    },
+                                                    "text": "$t:magazine.search"
                                                 }
                                             ]
                                         },
@@ -967,7 +1038,8 @@
                                                 "type": "button",
                                                 "className": "mg-icon-btn mg-only-mobile",
                                                 "aria-label": "$t:magazine.menu_open",
-                                                "aria-expanded": "{{!!_global.mobileMenuOpen}}"
+                                                "aria-expanded": "{{!!_global.mobileMenuOpen}}",
+                                                "aria-controls": "mobile-nav-drawer"
                                             },
                                             "children": [
                                                 {
@@ -1032,7 +1104,11 @@
                     "name": "Div",
                     "props": {
                         "className": "mg-drawer {{_global.mobileMenuOpen ? 'is-open' : ''}}",
-                        "aria-hidden": "{{!_global.mobileMenuOpen}}"
+                        "aria-hidden": "{{!_global.mobileMenuOpen}}",
+                        "id": "mobile-nav-drawer",
+                        "role": "dialog",
+                        "aria-modal": "{{!!_global.mobileMenuOpen}}",
+                        "aria-label": "$t:magazine.menu"
                     },
                     "children": [
                         {
@@ -1189,7 +1265,8 @@
                                     ],
                                     "props": {
                                         "href": "/",
-                                        "className": "mg-drawer-link"
+                                        "className": "mg-drawer-link {{route?.path === '/' ? 'is-active' : ''}}",
+                                        "aria-current": "{{route?.path === '/' ? 'page' : 'false'}}"
                                     },
                                     "children": [
                                         {
@@ -1252,7 +1329,8 @@
                                     ],
                                     "props": {
                                         "href": "/board/{{board.slug}}",
-                                        "className": "mg-drawer-link"
+                                        "className": "mg-drawer-link {{route?.slug === board.slug ? 'is-active' : ''}}",
+                                        "aria-current": "{{route?.slug === board.slug ? 'page' : 'false'}}"
                                     },
                                     "children": [
                                         {
@@ -1312,7 +1390,8 @@
                                     ],
                                     "props": {
                                         "href": "/boards/popular",
-                                        "className": "mg-drawer-link"
+                                        "className": "mg-drawer-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}",
+                                        "aria-current": "{{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'page' : 'false'}}"
                                     },
                                     "children": [
                                         {
@@ -1596,53 +1675,6 @@
                                     ]
                                 }
                             ]
-                        }
-                    ]
-                },
-                {
-                    "comment": "좁은 화면의 주제 막대 — 머리글 메뉴가 서랍으로 숨는 폭에서, 서랍을 열지 않고 옆으로 밀어 게시판을 옮긴다. 넓은 화면에서는 CSS 가 숨긴다.",
-                    "id": "topic_bar",
-                    "type": "basic",
-                    "name": "Nav",
-                    "if": "{{(boards?.data ?? []).length > 0}}",
-                    "props": {
-                        "className": "mg-topicbar",
-                        "aria-label": "$t:magazine.topics"
-                    },
-                    "children": [
-                        {
-                            "type": "basic",
-                            "name": "A",
-                            "iteration": {
-                                "source": "{{boards?.data ?? []}}",
-                                "item_var": "board"
-                            },
-                            "actions": [
-                                {
-                                    "type": "click",
-                                    "handler": "navigate"
-                                }
-                            ],
-                            "props": {
-                                "className": "mg-topicbar-link {{route?.slug === board.slug ? 'is-active' : ''}}",
-                                "href": "/board/{{board.slug}}"
-                            },
-                            "text": "{{board.name}}"
-                        },
-                        {
-                            "type": "basic",
-                            "name": "A",
-                            "actions": [
-                                {
-                                    "type": "click",
-                                    "handler": "navigate"
-                                }
-                            ],
-                            "props": {
-                                "className": "mg-topicbar-link {{(_global.requiredInfoGate?.from ?? '').split('?')[0] === '/boards/popular' ? 'is-active' : ''}}",
-                                "href": "/boards/popular"
-                            },
-                            "text": "$t:magazine.popular"
                         }
                     ]
                 },

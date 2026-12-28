@@ -135,7 +135,322 @@
                 },
                 "children": [
                     {
-                        "partial": "partials/board/show/_type_renderer.json"
+                        "type": "basic",
+                        "name": "Div",
+                        "props": {
+                            "className": "mg-article-layout"
+                        },
+                        "children": [
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "props": {
+                                    "className": "mg-article-primary"
+                                },
+                                "children": [
+                                    {
+                                        "partial": "partials/board/show/_type_renderer.json"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "name": "Div",
+                                "id": "post_sidebar",
+                                "if": "{{post?.data?.id}}",
+                                "props": {
+                                    "className": "mg-article-sidebar",
+                                    "role": "complementary",
+                                    "aria-label": "$t:magazine.more_in_board"
+                                },
+                                "children": [
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "props": {
+                                            "className": "mg-sidebar-card mg-sidebar-context"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-sidebar-heading-row"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "H2",
+                                                        "props": {
+                                                            "className": "mg-sidebar-title"
+                                                        },
+                                                        "text": "$t:magazine.post_info"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-sidebar-heading-icon",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "book-open",
+                                                                    "size": "sm"
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-sidebar-byline"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "composite",
+                                                        "name": "Avatar",
+                                                        "props": {
+                                                            "author": "{{post?.data?.author}}",
+                                                            "size": "sm",
+                                                            "decorative": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Div",
+                                                        "props": {
+                                                            "className": "mg-sidebar-author-copy"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Strong",
+                                                                "text": "{{post?.data?.author?.name ?? ''}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "{{(post?.data?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "Div",
+                                                "props": {
+                                                    "className": "mg-sidebar-stats"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{post?.data?.board?.show_view_count !== false && post?.data?.view_count !== undefined}}",
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "eye",
+                                                                    "size": "xs"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:magazine.views|count={{post?.data?.view_count}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "if": "{{post?.data?.board?.use_comment && post?.data?.comment_count > 0}}",
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Icon",
+                                                                "props": {
+                                                                    "name": "comments",
+                                                                    "size": "xs"
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "text": "$t:magazine.comments|count={{post?.data?.comment_count}}"
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "navigate",
+                                                        "params": {
+                                                            "path": "/board/{{route.slug}}",
+                                                            "mergeQuery": true,
+                                                            "query": {}
+                                                        }
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{route.slug}}",
+                                                    "mergeQuery": true,
+                                                    "className": "mg-sidebar-board-link"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "text": "$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Icon",
+                                                        "props": {
+                                                            "name": "arrow-right",
+                                                            "size": "sm"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "basic",
+                                        "name": "Div",
+                                        "if": "{{(_computed.morePosts ?? []).length > 0}}",
+                                        "props": {
+                                            "className": "mg-sidebar-card mg-sidebar-related"
+                                        },
+                                        "children": [
+                                            {
+                                                "type": "basic",
+                                                "name": "H2",
+                                                "props": {
+                                                    "className": "mg-sidebar-title"
+                                                },
+                                                "text": "$t:magazine.more_in_board"
+                                            },
+                                            {
+                                                "type": "basic",
+                                                "name": "A",
+                                                "iteration": {
+                                                    "source": "{{_computed.morePosts ?? []}}",
+                                                    "item_var": "more",
+                                                    "index_var": "moreIndex"
+                                                },
+                                                "actions": [
+                                                    {
+                                                        "type": "click",
+                                                        "handler": "sequence",
+                                                        "actions": [
+                                                            {
+                                                                "handler": "setState",
+                                                                "params": {
+                                                                    "target": "local",
+                                                                    "isScraped": null,
+                                                                    "scrapCount": null,
+                                                                    "scrapLoading": null,
+                                                                    "reactingTypeId": null,
+                                                                    "reactionApplied": null,
+                                                                    "myReactionTypeId": null,
+                                                                    "reactionCounts": null,
+                                                                    "commentReacting": null,
+                                                                    "commentReactionApplied": null,
+                                                                    "commentMyReaction": null,
+                                                                    "commentReactionCounts": null
+                                                                }
+                                                            },
+                                                            {
+                                                                "handler": "navigate",
+                                                                "params": {
+                                                                    "path": "/board/{{route.slug}}/{{more.id}}",
+                                                                    "mergeQuery": true,
+                                                                    "query": {}
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ],
+                                                "props": {
+                                                    "href": "/board/{{route.slug}}/{{more.id}}",
+                                                    "mergeQuery": true,
+                                                    "className": "mg-sidebar-item"
+                                                },
+                                                "children": [
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-sidebar-item-number",
+                                                            "aria-hidden": "true"
+                                                        },
+                                                        "text": "{{String(moreIndex + 1).padStart(2, '0')}}"
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Span",
+                                                        "props": {
+                                                            "className": "mg-sidebar-item-copy"
+                                                        },
+                                                        "children": [
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "if": "{{more.category}}",
+                                                                "props": {
+                                                                    "className": "mg-sidebar-item-category"
+                                                                },
+                                                                "text": "{{more.category}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-sidebar-item-title mg-clamp-2"
+                                                                },
+                                                                "text": "{{more.title}}"
+                                                            },
+                                                            {
+                                                                "type": "basic",
+                                                                "name": "Span",
+                                                                "props": {
+                                                                    "className": "mg-sidebar-item-date"
+                                                                },
+                                                                "text": "{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "basic",
+                                                        "name": "Icon",
+                                                        "props": {
+                                                            "name": "arrow-right",
+                                                            "size": "xs",
+                                                            "className": "mg-sidebar-item-arrow"
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 ]
             }

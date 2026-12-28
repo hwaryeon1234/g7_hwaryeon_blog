@@ -4,7 +4,7 @@
   <div>
     <include src="partials/board/index/_mg_head.g7.html"/>
     <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-postlist">
-      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-postrow {{(query.page ?? 1) == 1 &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; post?.thumbnail &amp;&amp; !post?.is_secret &amp;&amp; post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+      <div data-each="post, index in {{posts?.data?.data ?? []}}" class="mg-postrow {{(query.page ?? 1) == 1 &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; post?.thumbnail &amp;&amp; !post?.is_secret &amp;&amp; post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
         <!-- 행 전체가 링크 — 목록 상태(분류·검색·쪽)를 상세 주소에 붙여 돌아올 때 그대로 복원한다 -->
         <a href="/board/{{route?.slug}}/{{post?.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
           <on type="click">
@@ -13,6 +13,7 @@
             </navigate>
           </on>
         </a>
+        <span class="mg-postrow-number" aria-hidden="true">{{String(index + 1).padStart(2, '0')}}</span>
         <div class="mg-row-body">
           <!-- 공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다. 공지 표식도 여기에 단다 -->
           <span data-if="{{(post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret}}" class="mg-kicker">
