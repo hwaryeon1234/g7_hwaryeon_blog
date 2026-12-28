@@ -7488,3 +7488,135 @@ a.mg-kicker-link:hover {
     justify-content: center;
   }
 }
+
+/* 2.0.11 — vertical topic controls and quieter cover title */
+@media (min-width: 1081px) {
+  .mg-header-inner {
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  .mg-header-inner > .mg-nav {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 2px;
+    overflow: visible;
+  }
+
+  .mg-nav-link {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: max-content;
+    min-height: 60px;
+    padding: 6px 7px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .mg-nav-link > i {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .mg-actions {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  .mg-actions .mg-icon-btn,
+  .mg-actions theme-toggle button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mg-actions .mg-search-action {
+    min-width: 82px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .mg-account-trigger {
+    max-width: 142px;
+  }
+
+  .mg-account-name {
+    max-width: 76px;
+  }
+
+  .mg-actions .mg-only-mobile {
+    display: none !important;
+  }
+
+  .mg-actions .mg-only-desktop {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .mg-header-inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .mg-header-inner > .mg-nav {
+    display: none !important;
+  }
+
+  .mg-actions .mg-only-mobile {
+    display: inline-flex !important;
+  }
+
+  .mg-actions .mg-only-desktop {
+    display: none !important;
+  }
+}
+
+.mg-sidebar-context .mg-sidebar-board-link {
+  margin-top: 14px;
+}
+
+.mg-article-admin {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mg-article-admin .mg-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.mg-cover2-title {
+  max-width: min(100%, 28ch);
+  font-size: clamp(28px, 2.35vw, 40px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .mg-article-admin {
+    justify-content: flex-end;
+    margin-bottom: 18px;
+  }
+
+  .mg-article-admin .mg-btn {
+    flex: 0 1 auto;
+  }
+
+  .mg-cover2-title {
+    max-width: 100%;
+    font-size: clamp(24px, 6vw, 28px);
+    line-height: 1.24;
+  }
+}
