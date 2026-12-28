@@ -7783,7 +7783,7 @@ a.mg-kicker-link:hover {
 }
 
 .mg-feature .mg-card-board {
-  display: none;
+  display: inline-flex;
 }
 
 .mg-feature .mg-card-body,
@@ -8051,7 +8051,7 @@ a.mg-kicker-link:hover {
   }
 
   .mg-home-lead > .mg-cover2 {
-    height: clamp(292px, 78vw, 320px);
+    height: clamp(320px, 78vw, 340px);
     min-height: 0;
   }
 
@@ -8224,5 +8224,51 @@ a.mg-kicker-link:hover {
       linear-gradient(currentColor, currentColor) top / 100% 2px no-repeat,
       linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
       linear-gradient(currentColor, currentColor) bottom / 100% 2px no-repeat;
+  }
+}
+
+/* 2.0.12 검토 보완 — 커버와 같은 줄·카드 행의 하단을 맞추고 좁은 화면 버튼에 여유를 둔다. */
+@media (min-width: 1101px) {
+  .mg-home-lead {
+    align-items: stretch;
+  }
+
+  .mg-home-lead > .mg-cover2 {
+    height: auto;
+    min-height: clamp(390px, 30vw, 470px);
+    align-self: stretch;
+  }
+
+  .mg-editorial-rail {
+    align-self: stretch;
+  }
+}
+
+.mg-feature {
+  align-items: stretch;
+}
+
+.mg-feature > .mg-card {
+  align-self: stretch;
+}
+
+.mg-cover2-shade {
+  background:
+    linear-gradient(to top, rgba(18, 14, 18, 0.82) 0%, rgba(18, 14, 18, 0.62) 38%, rgba(18, 14, 18, 0.3) 74%, rgba(18, 14, 18, 0.12) 92%),
+    linear-gradient(to bottom, rgba(18, 14, 18, 0.28) 0%, rgba(18, 14, 18, 0) 35%);
+}
+
+.mg-cover2-title {
+  text-shadow: 0 1px 3px rgba(18, 14, 18, 0.42);
+}
+
+@media (max-width: 767px) {
+  .mg-cover2-body {
+    padding-bottom: 30px;
+  }
+
+  .mg-cover2-go {
+    flex-shrink: 0;
+    margin-bottom: 2px;
   }
 }
