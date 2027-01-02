@@ -2965,6 +2965,19 @@ span.mg-empty-emoji {
   line-height: 1.7;
 }
 
+.mg-root .mg-article-layout .mg-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre;
+}
+
+.mg-root .mg-article-layout .mg-prose pre code {
+  white-space: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 .mg-root .mg-prose pre code {
   padding: 0;
   background: none;
@@ -5725,6 +5738,22 @@ a.mg-kicker-link:hover {
   }
 }
 
+/* 게시글의 편집기 표와 일반 HTML 표를 각각 스크롤 영역으로 둔다. */
+html .mg-root .mg-article-layout .mg-prose figure.table,
+.mg-root .mg-article-layout .mg-prose table:not(figure.table table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767px) {
+  .mg-root .mg-article-layout .mg-article-body .mg-prose table :is(th, td) {
+    min-width: 5.5rem;
+    padding: 8px 10px;
+  }
+}
+
 /* ═════════════ 이전·다음 글이 하나뿐일 때 (2.0.5) ═════════════
  * 한쪽에 치우치지 않게 가운데 둔다 */
 .mg-foot-pair > .mg-foot-link:only-child {
@@ -8114,6 +8143,24 @@ a.mg-kicker-link:hover {
   .mg-article-title {
     font-size: clamp(26px, 7vw, 34px);
     max-width: 100%;
+  }
+
+  .mg-article-layout .mg-article-card {
+    padding-inline: 12px;
+  }
+
+  .mg-article-layout .mg-article-title {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.25;
+  }
+
+  .mg-article-layout .mg-article-body {
+    padding-top: 20px;
+  }
+
+  .mg-article-layout .mg-prose {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
   }
 
   .mg-article-nav {
