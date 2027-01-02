@@ -170,7 +170,33 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
+                                            "text": "{{post?.author?.name ?? ''}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
                                             "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.show_view_count !== false && post?.view_count !== undefined && post?.view_count !== null}}",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.show_view_count !== false && post?.view_count !== undefined && post?.view_count !== null}}",
+                                            "text": "$t:magazine.views|count={{post?.view_count}}"
                                         },
                                         {
                                             "type": "basic",

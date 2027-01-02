@@ -208,40 +208,6 @@
                                             },
                                             {
                                                 "type": "basic",
-                                                "name": "Div",
-                                                "props": {
-                                                    "className": "mg-sidebar-byline"
-                                                },
-                                                "children": [
-                                                    {
-                                                        "type": "composite",
-                                                        "name": "Avatar",
-                                                        "props": {
-                                                            "author": "{{post?.data?.author}}",
-                                                            "size": "sm",
-                                                            "decorative": true
-                                                        }
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Div",
-                                                        "props": {
-                                                            "className": "mg-sidebar-author-copy"
-                                                        },
-                                                        "children": [
-                                                            {
-                                                                "type": "composite",
-                                                                "name": "UserInfo",
-                                                                "props": {
-                                                                    "author": "{{post?.data?.author}}"
-                                                                }
-                                                            }
-                                                        ]
-                                                    }
-                                                ]
-                                            },
-                                            {
-                                                "type": "basic",
                                                 "name": "A",
                                                 "actions": [
                                                     {

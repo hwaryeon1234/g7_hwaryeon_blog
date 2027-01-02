@@ -198,12 +198,13 @@
                                     },
                                     "children": [
                                         {
-                                            "type": "composite",
-                                            "name": "Avatar",
+                                            "type": "basic",
+                                            "name": "Img",
+                                            "if": "{{!!post?.data?.author?.avatar}}",
                                             "props": {
-                                                "author": "{{post?.data?.author}}",
-                                                "size": "sm",
-                                                "decorative": true
+                                                "src": "{{post?.data?.author?.avatar}}",
+                                                "alt": "",
+                                                "className": "mg-byline-avatar"
                                             }
                                         },
                                         {
@@ -225,10 +226,88 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
+                                            "if": "{{!!post?.data?.created_at}}",
                                             "props": {
-                                                "title": "{{post?.data?.created_at ?? ''}}"
+                                                "className": "mg-byline-date"
                                             },
-                                            "text": "{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') + ' (' + ($t('magazine.weekdays_short').split(',')[new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00').getDay()] ?? '') + ') ' + (post?.data?.created_at ?? '').slice(11, 16) : ''}}"
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "props": {
+                                                        "title": "{{post?.data?.created_at ?? ''}}"
+                                                    },
+                                                    "text": "{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') : ''}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 0}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_sun"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 1}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_mon"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 2}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_tue"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 3}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_wed"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 4}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_thu"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 5}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_fri"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "if": "{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 6}}",
+                                                    "props": {
+                                                        "className": "mg-byline-day"
+                                                    },
+                                                    "text": "$t:magazine.weekday_sat"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Span",
+                                                    "text": "{{(post?.data?.created_at ?? '').slice(11, 16)}}"
+                                                }
+                                            ]
                                         },
                                         {
                                             "type": "basic",

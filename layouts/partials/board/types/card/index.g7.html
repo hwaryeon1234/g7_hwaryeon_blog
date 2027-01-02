@@ -26,7 +26,11 @@
           <h2 class="mg-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>
           <p data-if="{{post?.content_preview &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
           <div class="mg-meta">
+            <span>{{post?.author?.name ?? ''}}</span>
+            <span class="mg-dot"/>
             <span>{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+            <span data-if="{{posts?.data?.board?.show_view_count !== false &amp;&amp; post?.view_count !== undefined &amp;&amp; post?.view_count !== null}}" class="mg-dot"/>
+            <span data-if="{{posts?.data?.board?.show_view_count !== false &amp;&amp; post?.view_count !== undefined &amp;&amp; post?.view_count !== null}}">$t:magazine.views|count={{post?.view_count}}</span>
             <span data-if="{{post?.comment_count > 0}}" class="mg-dot"/>
             <span data-if="{{post?.comment_count > 0}}">$t:magazine.comments|count={{post?.comment_count}}</span>
             <span data-if="{{post?.deleted_at}}" class="mg-tag mg-tag-muted">$t:board.post.deleted_badge</span>

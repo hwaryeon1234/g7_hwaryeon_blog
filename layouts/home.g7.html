@@ -233,13 +233,12 @@
           </a>
         </div>
         <div class="mg-feature">
-          <a data-each="post, cardIndex in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
+          <a data-each="post in {{_computed.magazineCards ?? []}}" href="/board/{{cover_posts.data.board?.slug ?? 'magazine'}}/{{post.id}}" class="mg-card mg-hover">
             <on type="click">
               <navigate/>
             </on>
             <div class="mg-media">
               <img data-if="{{post.thumbnail}}" src="{{post.thumbnail}}" alt="" loading="lazy"/>
-              <span class="mg-card-index" aria-hidden="true">{{String(cardIndex + 1).padStart(2, '0')}}</span>
               <div data-if="{{!post.thumbnail}}" class="mg-noimg">
                 <span class="mg-noimg-title">{{post.category || cover_posts.data.board?.name}}</span>
               </div>

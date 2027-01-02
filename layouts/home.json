@@ -762,8 +762,7 @@
                                         "name": "A",
                                         "iteration": {
                                             "source": "{{_computed.magazineCards ?? []}}",
-                                            "item_var": "post",
-                                            "index_var": "cardIndex"
+                                            "item_var": "post"
                                         },
                                         "actions": [
                                             {
@@ -792,15 +791,6 @@
                                                             "alt": "",
                                                             "loading": "lazy"
                                                         }
-                                                    },
-                                                    {
-                                                        "type": "basic",
-                                                        "name": "Span",
-                                                        "props": {
-                                                            "className": "mg-card-index",
-                                                            "aria-hidden": "true"
-                                                        },
-                                                        "text": "{{String(cardIndex + 1).padStart(2, '0')}}"
                                                     },
                                                     {
                                                         "type": "basic",

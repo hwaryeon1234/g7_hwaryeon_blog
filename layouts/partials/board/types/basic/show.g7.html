@@ -31,11 +31,21 @@
         <extension-point name="board_post_header_badges" class="contents" data-extension-point="board_post_header_badges" post="{{post?.data}}" postId="{{post?.data?.id}}" boardSlug="{{route?.slug}}" context="board_show"/>
         <div class="mg-byline">
           <div class="mg-byline-author">
-            <avatar data-type="composite" author="{{post?.data?.author}}" size="sm" :decorative="true"/>
+            <img data-if="{{!!post?.data?.author?.avatar}}" src="{{post?.data?.author?.avatar}}" alt="" class="mg-byline-avatar"/>
             <user-info data-type="composite" author="{{post?.data?.author}}"/>
           </div>
           <div class="mg-meta">
-            <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') + ' (' + ($t('magazine.weekdays_short').split(',')[new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00').getDay()] ?? '') + ') ' + (post?.data?.created_at ?? '').slice(11, 16) : ''}}</span>
+            <span data-if="{{!!post?.data?.created_at}}" class="mg-byline-date">
+              <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') : ''}}</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 0}}">$t:magazine.weekday_sun</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 1}}">$t:magazine.weekday_mon</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 2}}">$t:magazine.weekday_tue</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 3}}">$t:magazine.weekday_wed</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 4}}">$t:magazine.weekday_thu</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 5}}">$t:magazine.weekday_fri</span>
+              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 6}}">$t:magazine.weekday_sat</span>
+              <span>{{(post?.data?.created_at ?? '').slice(11, 16)}}</span>
+            </span>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}" class="mg-dot"/>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}">$t:magazine.views|count={{post.data.view_count}}</span>
             <span data-if="{{post?.data?.board?.use_comment &amp;&amp; post?.data?.comment_count > 0}}" class="mg-dot"/>

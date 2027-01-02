@@ -68,12 +68,6 @@
               <h2 class="mg-sidebar-title">$t:magazine.post_info</h2>
               <span class="mg-sidebar-heading-icon" aria-hidden="true"><icon name="book-open" size="sm"/></span>
             </div>
-            <div class="mg-sidebar-byline">
-              <avatar data-type="composite" author="{{post?.data?.author}}" size="sm" :decorative="true"/>
-              <div class="mg-sidebar-author-copy">
-                <user-info data-type="composite" author="{{post?.data?.author}}"/>
-              </div>
-            </div>
             <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-sidebar-board-link">
               <on type="click"><navigate path="/board/{{route.slug}}" :mergeQuery="true"><query/></navigate></on>
               <span>$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}</span>
