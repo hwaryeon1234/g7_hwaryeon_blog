@@ -1971,11 +1971,28 @@
                                                     },
                                                     "children": [
                                                         {
-                                                            "comment": "플러그인이 제공하는 사업자 정보",
-                                                            "id": "user_global_footer_slot",
-                                                            "type": "extension_point",
-                                                            "name": "user_global_footer",
-                                                            "default": []
+                                                            "type": "basic",
+                                                            "name": "Div",
+                                                            "props": {
+                                                                "className": "mg-footer-business-source"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "comment": "플러그인이 제공하는 사업자 정보",
+                                                                    "id": "user_global_footer_slot",
+                                                                    "type": "extension_point",
+                                                                    "name": "user_global_footer",
+                                                                    "default": []
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Div",
+                                                            "props": {
+                                                                "className": "mg-footer-business-groups",
+                                                                "hidden": true
+                                                            }
                                                         }
                                                     ]
                                                 }

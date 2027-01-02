@@ -531,10 +531,13 @@
             <div data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
             <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
             <div class="mg-footer-business">
-              <!-- 플러그인이 제공하는 사업자 정보 -->
-              <extension-point name="user_global_footer" data-ref="user_global_footer_slot">
-                <default/>
-              </extension-point>
+              <div class="mg-footer-business-source">
+                <!-- 플러그인이 제공하는 사업자 정보 -->
+                <extension-point name="user_global_footer" data-ref="user_global_footer_slot">
+                  <default/>
+                </extension-point>
+              </div>
+              <div class="mg-footer-business-groups" :hidden="true"/>
             </div>
           </div>
           <div class="mg-footer-quick" role="navigation" aria-label="$t:magazine.footer_quick">

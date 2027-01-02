@@ -107,6 +107,7 @@ import templateMetadata from '../template.json';
 
 // Handlers
 import { handlerMap } from './handlers';
+import { installFooterBusinessGroups } from './support/footerBusiness';
 
 // IDV Modal Launcher (engine-v1.46.0+)
 import { registerSirsoftBasicIdentityLauncher } from './handlers/identityLauncher';
@@ -191,6 +192,7 @@ export function initTemplate(): void {
 // (ready 큐 stub)은 편집기 로드 전 등록도 큐로 보존했다가 flush 하므로, 핸들러 등록 타이밍과
 // 무관하게 모듈 로드 시 즉시 등록하는 것이 진입 경로(SPA 전환 / 직접 로드)와 무관하게 결정적이다.
 registerSirsoftBasicEditorWidgets();
+installFooterBusinessGroups();
 
 // 템플릿 초기화 자동 실행
 initTemplate();
