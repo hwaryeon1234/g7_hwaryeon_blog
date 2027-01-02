@@ -19,6 +19,13 @@
         <span class="mg-photo-caption">
           <small data-if="{{post?.category}}">{{post?.category}}</small>
           <span>{{post?.title ?? ''}}</span>
+          <span class="mg-meta">
+            <span>{{post?.author?.name ?? ''}}</span>
+            <span class="mg-dot"/>
+            <span>{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+            <span data-if="{{posts?.data?.board?.show_view_count !== false &amp;&amp; post?.view_count !== undefined &amp;&amp; post?.view_count !== null}}" class="mg-dot"/>
+            <span data-if="{{posts?.data?.board?.show_view_count !== false &amp;&amp; post?.view_count !== undefined &amp;&amp; post?.view_count !== null}}">$t:magazine.views|count={{post?.view_count}}</span>
+          </span>
         </span>
       </a>
     </div>

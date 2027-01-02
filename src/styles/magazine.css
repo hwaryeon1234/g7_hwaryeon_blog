@@ -4765,16 +4765,16 @@ a.mg-kicker-link:hover {
  * 쇼핑몰 모듈이 user_global_footer 자리에 붙이는 사업자 정보 줄은 모듈 자체 모양(회색 판, 화면 폭 끝까지 선, 좁은 여백)이라
  * 블로그 바닥글 밑에 다른 색 띠가 한 겹 더 붙어 보였다. 바닥글과 같은 바탕·같은 폭·같은 가는 선·같은 작은 회색 글자로 맞춰
  * 바닥글의 마지막 줄처럼 이어지게 한다(다크 모드도 블로그 색을 따른다). 모듈이 꺼져 있으면 이 규칙은 아무것도 고르지 않는다. */
-#user_global_footer_slot {
-  background: var(--mg-paper);
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) {
+  background: var(--mg-editorial-wash, var(--mg-paper));
 }
 
-#user_global_footer_slot > [role='contentinfo'] {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] {
   border-top: 0;
   background: transparent;
 }
 
-#user_global_footer_slot > [role='contentinfo'] > div {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] > div {
   position: relative;
   max-width: calc(var(--mg-max) + var(--mg-gutter) * 2);
   margin: 0 auto;
@@ -4786,7 +4786,7 @@ a.mg-kicker-link:hover {
 }
 
 /* 바닥글 저작권 줄과 같은 안쪽 가는 선 — 화면 끝까지 긋지 않고 본문 폭 안에서만 */
-#user_global_footer_slot > [role='contentinfo'] > div::before {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] > div::before {
   content: '';
   position: absolute;
   top: 0;
@@ -4796,22 +4796,22 @@ a.mg-kicker-link:hover {
   background: var(--mg-line);
 }
 
-#user_global_footer_slot > [role='contentinfo'] > div > span > span:not(:first-child) {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] > div > span > span:not(:first-child) {
   color: var(--mg-ink-2);
 }
 
-#user_global_footer_slot > [role='contentinfo'] a {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] a {
   color: var(--mg-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-#user_global_footer_slot > [role='contentinfo'] a:hover {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] a:hover {
   color: var(--mg-accent);
 }
 
 /* 사업자 정보가 붙으면 바닥글 저작권 줄의 아래 여백을 줄여 두 줄이 한 덩어리로 읽히게 한다 */
-.mg-root:has(#user_global_footer_slot > [role='contentinfo']) .mg-footer-bottom {
+.mg-root:has(:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo']) .mg-footer-bottom {
   padding-bottom: 18px;
 }
 
@@ -6536,25 +6536,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   transform: scale(1.035);
 }
 
-.mg-card-index {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(31, 24, 28, 0.72);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(8px);
-}
-
 .mg-feature .mg-card-body {
   flex: 1 1 auto;
   gap: 10px;
@@ -6708,21 +6689,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   background: color-mix(in srgb, var(--mg-surface) 72%, var(--mg-accent-soft));
 }
 
-.mg-postrow-number {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--mg-sunken);
-  color: var(--mg-accent);
-  font-size: 11px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
 .mg-postrow .mg-row-body {
   grid-column: 2;
   gap: 8px;
@@ -6758,14 +6724,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   margin: 18px 0 12px;
   padding: 0 0 24px;
   border-bottom: 1px solid var(--mg-line-strong);
-}
-
-.mg-postrow.is-lead .mg-postrow-number {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 3;
-  background: var(--mg-surface);
 }
 
 .mg-postrow.is-lead .mg-row-body {
@@ -6905,29 +6863,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   border-radius: 11px;
   background: var(--mg-accent-soft);
   color: var(--mg-accent);
-}
-
-.mg-sidebar-byline {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--mg-line);
-}
-
-.mg-sidebar-author-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--mg-ink);
-  font-size: 13px;
-}
-
-.mg-sidebar-author-copy > span {
-  color: var(--mg-muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
 
 .mg-sidebar-stats {
@@ -7131,7 +7066,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
     display: none;
   }
 
-  .mg-actions theme-toggle,
   .mg-actions .mg-lang-btn,
   .mg-actions .mg-only-desktop {
     display: none !important;
@@ -7242,12 +7176,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
     padding: 16px 4px;
   }
 
-  .mg-postrow-number {
-    width: 28px;
-    height: 28px;
-    font-size: 10px;
-  }
-
   .mg-postrow .mg-row-body {
     grid-column: 2;
   }
@@ -7290,11 +7218,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
 
   .mg-postrow.is-lead .mg-row-title {
     font-size: 23px;
-  }
-
-  .mg-postrow.is-lead .mg-postrow-number {
-    top: 12px;
-    left: 12px;
   }
 
   .mg-article-layout {
@@ -7390,12 +7313,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
 .mg-article-admin .mg-btn {
   min-height: 36px;
   border-radius: 10px !important;
-}
-
-.mg-sidebar-author-copy {
-  flex: 1 1 auto;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .mg-sidebar-item {
@@ -7969,7 +7886,7 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   padding: 16px 0 22px;
 }
 
-#user_global_footer_slot > [role='contentinfo'] > div {
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role='contentinfo'] > div {
   padding-top: 14px;
   padding-bottom: 24px;
   font-size: 13px;

@@ -23,8 +23,7 @@
                     "name": "Div",
                     "iteration": {
                         "source": "{{posts?.data?.data ?? []}}",
-                        "item_var": "post",
-                        "index_var": "index"
+                        "item_var": "post"
                     },
                     "props": {
                         "className": "mg-postrow {{(query.page ?? 1) == 1 && !query.search && !query.category && post?.thumbnail && !post?.is_secret && post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
@@ -50,15 +49,6 @@
                                 "aria-label": "{{post?.title ?? ''}}",
                                 "className": "mg-card-link"
                             }
-                        },
-                        {
-                            "type": "basic",
-                            "name": "Span",
-                            "props": {
-                                "className": "mg-postrow-number",
-                                "aria-hidden": "true"
-                            },
-                            "text": "{{String(index + 1).padStart(2, '0')}}"
                         },
                         {
                             "type": "basic",
@@ -166,6 +156,20 @@
                                                 "title": "{{post?.created_at ?? ''}}"
                                             },
                                             "text": "{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.show_view_count !== false && post?.view_count !== undefined && post?.view_count !== null}}",
+                                            "props": {
+                                                "className": "mg-dot"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{posts?.data?.board?.show_view_count !== false && post?.view_count !== undefined && post?.view_count !== null}}",
+                                            "text": "$t:magazine.views|count={{post?.view_count}}"
                                         },
                                         {
                                             "type": "basic",

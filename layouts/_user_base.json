@@ -587,6 +587,7 @@
                                             "type": "composite",
                                             "name": "ThemeToggle",
                                             "props": {
+                                                "className": "mg-theme-action",
                                                 "autoText": "$t:common.theme.auto",
                                                 "lightText": "$t:common.theme.light",
                                                 "darkText": "$t:common.theme.dark"
