@@ -171,7 +171,6 @@
               <navigate/>
             </on>
             <icon name="search" size="md"/>
-            <span class="mg-search-label">$t:magazine.search</span>
           </a>
           <!-- 언어 — 두 가지 이상일 때만. 지구본 + 지금 언어 코드(KO·EN·JA)를 누르면 작은 목록이 열린다. 휴대폰은 서랍에서 고른다. -->
           <div data-if="{{$locales.length > 1}}" data-ref="header_language" class="mg-only-desktop mg-account">
@@ -195,7 +194,7 @@
           <!-- 밝게·어둡게·자동 -->
           <theme-toggle data-type="composite" data-ref="header_theme_btn" class="mg-theme-action" autoText="$t:common.theme.auto" lightText="$t:common.theme.light" darkText="$t:common.theme.dark"/>
           <!-- 알림 — 로그인했을 때만. 읽음·삭제·더 보기는 기본 템플릿과 같은 API 흐름이다. -->
-          <notification-center data-type="composite" data-ref="header_notification_center" data-if="{{_global.currentUser?.uuid}}" notifications="{{(notifications?.data?.data ?? []).map(n => ({ id: n.id, title: n.subject ?? '', message: n.body ?? '', time: n.created_at ?? '', read: !!n.read_at, url: n.url ?? '', data: n.data ?? {} }))}}" unreadCount="{{_global.notificationCount ?? 0}}" hasMore="{{_global.notificationsHasMore ?? notifications?.data?.pagination?.has_more_pages ?? false}}" loading="{{_global.notificationsLoadingMore ?? (notifications === undefined)}}" titleText="$t:mypage.notifications.title" emptyText="$t:mypage.notifications.empty" markAllReadText="$t:mypage.notifications.mark_all_read" deleteAllText="$t:mypage.notifications.delete_all" unreadOnlyText="$t:mypage.notifications.unread_only" unreadOnly="{{_global.notificationsUnreadOnly ?? true}}" canUpdate="{{notifications?.data?.abilities?.can_update === true}}" canDelete="{{notifications?.data?.abilities?.can_delete === true}}" dropdownAlign="right">
+          <notification-center data-type="composite" data-ref="header_notification_center" class="mg-notification-action" data-if="{{_global.currentUser?.uuid}}" notifications="{{(notifications?.data?.data ?? []).map(n => ({ id: n.id, title: n.subject ?? '', message: n.body ?? '', time: n.created_at ?? '', read: !!n.read_at, url: n.url ?? '', data: n.data ?? {} }))}}" unreadCount="{{_global.notificationCount ?? 0}}" hasMore="{{_global.notificationsHasMore ?? notifications?.data?.pagination?.has_more_pages ?? false}}" loading="{{_global.notificationsLoadingMore ?? (notifications === undefined)}}" titleText="$t:mypage.notifications.title" emptyText="$t:mypage.notifications.empty" markAllReadText="$t:mypage.notifications.mark_all_read" deleteAllText="$t:mypage.notifications.delete_all" unreadOnlyText="$t:mypage.notifications.unread_only" unreadOnly="{{_global.notificationsUnreadOnly ?? true}}" canUpdate="{{notifications?.data?.abilities?.can_update === true}}" canDelete="{{notifications?.data?.abilities?.can_delete === true}}" dropdownAlign="right">
             <on event="onClose">
               <!-- 알림 창을 닫을 때 그 사이 본 알림을 한꺼번에 읽음 처리하고 배지를 다시 받는다. -->
               <sequence>
@@ -287,7 +286,7 @@
               <on type="click">
                 <set-state target="global" mgAccountOpen="{{!_global.mgAccountOpen}}" :mgLangOpen="false"/>
               </on>
-              <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="sm" :decorative="true"/>
+              <avatar data-type="composite" avatar="{{_global.currentUser?.avatar}}" name="{{_global.currentUser?.name ?? '?'}}" size="xs" :decorative="true"/>
               <span data-if="{{_global.currentUser?.name}}" class="mg-account-name">{{_global.currentUser?.name}}</span>
             </button>
             <div data-if="{{_global.mgAccountOpen}}" class="mg-popover">
@@ -476,17 +475,6 @@
     <!-- ================= 바닥글 ================= -->
     <div data-ref="site_footer" class="mg-footer">
       <div class="mg-wrap">
-        <!-- 마무리 인사 — 바닥글 맨 위의 큰 문장과 소개로 가는 단추 -->
-        <div class="mg-footer-hero">
-          <p class="mg-footer-big">$t:magazine.footer_big</p>
-          <a href="/page/about" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-btn mg-btn-primary">
-            <on type="click">
-              <navigate/>
-            </on>
-            <span>$t:magazine.footer_about_cta</span>
-            <icon name="arrow-right" size="sm"/>
-          </a>
-        </div>
         <div class="mg-footer-top">
           <div>
             <!-- 관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준) -->

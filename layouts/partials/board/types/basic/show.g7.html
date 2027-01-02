@@ -37,13 +37,13 @@
           <div class="mg-meta">
             <span data-if="{{!!post?.data?.created_at}}" class="mg-byline-date">
               <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') : ''}}</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 0}}">$t:magazine.weekday_sun</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 1}}">$t:magazine.weekday_mon</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 2}}">$t:magazine.weekday_tue</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 3}}">$t:magazine.weekday_wed</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 4}}">$t:magazine.weekday_thu</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 5}}">$t:magazine.weekday_fri</span>
-              <span class="mg-byline-day" data-if="{{new Date((post?.data?.created_at ?? '').slice(0, 10) + 'T00:00:00Z').getUTCDay() === 6}}">$t:magazine.weekday_sat</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 0}}">$t:magazine.weekday_sun</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 1}}">$t:magazine.weekday_mon</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 2}}">$t:magazine.weekday_tue</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 3}}">$t:magazine.weekday_wed</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 4}}">$t:magazine.weekday_thu</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 5}}">$t:magazine.weekday_fri</span>
+              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 6}}">$t:magazine.weekday_sat</span>
               <span>{{(post?.data?.created_at ?? '').slice(11, 16)}}</span>
             </span>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}" class="mg-dot"/>

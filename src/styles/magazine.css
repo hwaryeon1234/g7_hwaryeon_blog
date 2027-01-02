@@ -7396,7 +7396,6 @@ html .mg-root .mg-article-layout .mg-prose figure.table,
   justify-content: flex-start;
   gap: 8px;
   padding: 0 10px;
-  border: 1px solid var(--mg-line) !important;
   border-radius: 999px;
 }
 

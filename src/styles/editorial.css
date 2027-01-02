@@ -40,15 +40,50 @@
 }
 
 .mg-header-inner > .mg-actions {
+  --mg-action-size: 36px;
   align-items: center;
   flex-shrink: 0;
   gap: 4px;
 }
 
-.mg-header .mg-actions :is(.mg-icon-btn, .mg-theme-action > button) {
-  min-height: 44px;
-  min-width: 44px;
-  border-radius: 12px;
+.mg-header .mg-actions :is(.mg-icon-btn, .mg-lang-btn, .mg-login, .mg-theme-action > button, .mg-notification-action > button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 5px;
+  min-width: var(--mg-action-size);
+  height: var(--mg-action-size);
+  min-height: var(--mg-action-size);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mg-ink-2);
+  line-height: 1;
+}
+
+.mg-header .mg-actions :is(.mg-icon-btn, .mg-lang-btn, .mg-login, .mg-theme-action > button, .mg-notification-action > button):is(:hover, [aria-expanded='true']) {
+  background: var(--mg-sunken);
+  color: var(--mg-accent-strong);
+}
+
+.mg-header .mg-actions :is(.mg-search-action, .mg-theme-action > button, .mg-notification-action > button, .mg-only-mobile.mg-icon-btn) {
+  width: var(--mg-action-size);
+  padding: 0;
+}
+
+.mg-header .mg-actions .mg-login {
+  margin-inline-start: 0;
+  background: var(--mg-ink);
+}
+
+.mg-header .mg-actions .mg-login:hover {
+  background: var(--mg-ink-2);
+}
+
+.mg-header .mg-actions .mg-notification-action > button + div {
+  max-width: calc(100vw - 64px);
 }
 
 .mg-root :is(a, button, input, textarea, select, [tabindex]):focus-visible {
@@ -175,16 +210,29 @@
   font-size: clamp(28px, 4vw, 48px);
 }
 
-.mg-postlist {
-  max-width: 1020px;
-  margin-inline: auto;
+.mg-root .mg-postlist {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.mg-root .mg-postlist .mg-postrow {
+  margin: 0;
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid var(--mg-card-line);
+  border-radius: 12px;
+  background: var(--mg-surface);
+}
+
+.mg-root .mg-postlist .mg-postrow:hover {
+  border-color: var(--mg-line-strong);
 }
 
 .mg-root .mg-postrow:not(.is-lead) {
   grid-template-columns: minmax(0, 1fr) clamp(84px, 17vw, 180px);
   gap: clamp(12px, 3vw, 36px);
-  padding: 20px 0;
-  border-radius: 0;
 }
 
 .mg-root .mg-postrow:not(.is-lead):not(:has(.mg-row-thumb)) {
@@ -200,8 +248,8 @@
   width: 100%;
 }
 
-.mg-postrow.is-lead .mg-row-body {
-  padding: clamp(12px, 2vw, 24px);
+.mg-root .mg-postlist .mg-postrow.is-lead .mg-row-body {
+  padding: 0;
 }
 
 .mg-postrow .mg-row-title {
@@ -243,6 +291,30 @@
   gap: clamp(10px, 1.8vw, 22px);
 }
 
+.mg-fresh-label {
+  color: var(--mg-accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mg-root .mg-grid > .mg-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-root .mg-grid .mg-card-body,
+.mg-root .mg-tint-magazine .mg-postlist .mg-row-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.mg-root :is(.mg-grid .mg-card-body, .mg-tint-magazine .mg-postlist .mg-row-body) > .mg-meta {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
 .mg-gallery .mg-photo {
   display: grid;
   grid-template: auto 1fr / minmax(0, 1fr);
@@ -264,7 +336,8 @@
 
 .mg-gallery .mg-photo-caption {
   position: static;
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 10px 12px 12px;
   background: none;
@@ -279,7 +352,8 @@
 .mg-gallery .mg-photo-caption .mg-photo-meta {
   display: grid;
   gap: 2px;
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 6px;
 }
 
 .mg-photo-stats {
@@ -422,25 +496,61 @@
   background: var(--mg-editorial-wash);
 }
 
-.mg-footer-hero {
-  gap: 10px 24px;
+.mg-root .mg-footer-top {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .85fr);
+  gap: 8px 18px;
+  padding: 12px 0 8px;
 }
 
-.mg-footer-logo {
+.mg-root .mg-footer-logo {
+  height: 27px;
   object-fit: contain;
+}
+
+.mg-root .mg-footer-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.mg-root .mg-footer-label {
+  margin-bottom: 3px;
+}
+
+.mg-root .mg-footer-links {
+  flex-flow: row wrap;
+  gap: 3px 12px;
+}
+
+.mg-root .mg-footer-link {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mg-root .mg-footer .mg-footer-bottom {
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role="contentinfo"] > div {
+  padding-block: 6px 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .mg-root .mg-footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
   .mg-header-inner > .mg-actions {
+    --mg-action-size: 44px;
     gap: 2px;
   }
 
   .mg-home-lead .mg-cover2-img {
     aspect-ratio: 1.85;
-  }
-
-  .mg-root .mg-postrow:not(.is-lead) {
-    padding-block: 16px;
   }
 
   .mg-article-layout .mg-article-card {
@@ -457,22 +567,8 @@
   }
 }
 
-.mg-header .mg-theme-action > button {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--mg-line);
-  background: var(--mg-surface);
-  color: var(--mg-ink-2);
-}
-
-.mg-header .mg-theme-action > button:is(:hover, [aria-expanded='true']) {
-  background: var(--mg-sunken);
-  color: var(--mg-accent-strong);
-}
-
 /* 매거진의 운영 게시판이 일반형이어도 표지로 글을 고를 수 있게 한다. */
-.mg-tint-magazine .mg-postlist {
+.mg-root .mg-tint-magazine .mg-postlist {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: clamp(14px, 2vw, 24px);
@@ -502,8 +598,7 @@
   border-radius: 0;
 }
 
-.mg-root .mg-tint-magazine .mg-postlist .mg-row-body {
-  flex: 1;
+.mg-root .mg-tint-magazine .mg-postlist .mg-postrow .mg-row-body {
   padding: clamp(14px, 2vw, 22px);
 }
 
