@@ -476,14 +476,6 @@
                                                         "name": "search",
                                                         "size": "md"
                                                     }
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "Span",
-                                                    "props": {
-                                                        "className": "mg-search-label"
-                                                    },
-                                                    "text": "$t:magazine.search"
                                                 }
                                             ]
                                         },
@@ -861,7 +853,8 @@
                                                 "unreadOnly": "{{_global.notificationsUnreadOnly ?? true}}",
                                                 "canUpdate": "{{notifications?.data?.abilities?.can_update === true}}",
                                                 "canDelete": "{{notifications?.data?.abilities?.can_delete === true}}",
-                                                "dropdownAlign": "right"
+                                                "dropdownAlign": "right",
+                                                "className": "mg-notification-action"
                                             }
                                         },
                                         {
@@ -901,7 +894,7 @@
                                                             "props": {
                                                                 "avatar": "{{_global.currentUser?.avatar}}",
                                                                 "name": "{{_global.currentUser?.name ?? '?'}}",
-                                                                "size": "sm",
+                                                                "size": "xs",
                                                                 "decorative": true
                                                             }
                                                         },
@@ -1724,54 +1717,6 @@
                                 "className": "mg-wrap"
                             },
                             "children": [
-                                {
-                                    "comment": "마무리 인사 — 바닥글 맨 위의 큰 문장과 소개로 가는 단추",
-                                    "type": "basic",
-                                    "name": "Div",
-                                    "props": {
-                                        "className": "mg-footer-hero"
-                                    },
-                                    "children": [
-                                        {
-                                            "type": "basic",
-                                            "name": "P",
-                                            "props": {
-                                                "className": "mg-footer-big"
-                                            },
-                                            "text": "$t:magazine.footer_big"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "A",
-                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
-                                            "actions": [
-                                                {
-                                                    "type": "click",
-                                                    "handler": "navigate"
-                                                }
-                                            ],
-                                            "props": {
-                                                "href": "/page/about",
-                                                "className": "mg-btn mg-btn-primary"
-                                            },
-                                            "children": [
-                                                {
-                                                    "type": "basic",
-                                                    "name": "Span",
-                                                    "text": "$t:magazine.footer_about_cta"
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "Icon",
-                                                    "props": {
-                                                        "name": "arrow-right",
-                                                        "size": "sm"
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                },
                                 {
                                     "type": "basic",
                                     "name": "Div",

@@ -22,9 +22,12 @@
           </div>
         </div>
         <div class="mg-card-body">
-          <span data-if="{{post?.category}}" class="mg-kicker">{{post?.category}}</span>
-          <h2 class="mg-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>
-          <p data-if="{{post?.content_preview &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
+          <div data-if="{{post?.category || post?.is_new}}" class="mg-card-topline">
+            <span data-if="{{post?.category}}" class="mg-kicker">{{post?.category}}</span>
+            <span data-if="{{post?.is_new}}" class="mg-fresh-label">$t:magazine.fresh_post</span>
+          </div>
+          <h2 class="mg-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
+          <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
           <div class="mg-meta">
             <span>{{post?.author?.name ?? ''}}</span>
             <span class="mg-dot"/>

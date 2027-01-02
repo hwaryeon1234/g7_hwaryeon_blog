@@ -121,12 +121,31 @@
                             "children": [
                                 {
                                     "type": "basic",
-                                    "name": "Span",
-                                    "if": "{{post?.category}}",
+                                    "name": "Div",
+                                    "if": "{{post?.category || post?.is_new}}",
                                     "props": {
-                                        "className": "mg-kicker"
+                                        "className": "mg-card-topline"
                                     },
-                                    "text": "{{post?.category}}"
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.category}}",
+                                            "props": {
+                                                "className": "mg-kicker"
+                                            },
+                                            "text": "{{post?.category}}"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.is_new}}",
+                                            "props": {
+                                                "className": "mg-fresh-label"
+                                            },
+                                            "text": "$t:magazine.fresh_post"
+                                        }
+                                    ]
                                 },
                                 {
                                     "type": "basic",
@@ -139,22 +158,13 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "text": "{{post?.title ?? ''}}"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "if": "{{post?.is_new}}",
-                                            "props": {
-                                                "className": "mg-new",
-                                                "aria-hidden": "true"
-                                            }
                                         }
                                     ]
                                 },
                                 {
                                     "type": "basic",
                                     "name": "P",
-                                    "if": "{{post?.content_preview && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
+                                    "if": "{{(post?.content_preview ?? '').trim() && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                                     "props": {
                                         "className": "mg-card-excerpt mg-clamp-2"
                                     },

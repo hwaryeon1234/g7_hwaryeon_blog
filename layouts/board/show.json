@@ -122,6 +122,8 @@
     ],
     "computed": {
         "morePosts": "{{(more_posts?.data?.data ?? []).filter(p => p.row_type !== 'notice' && !p.is_secret && !p.deleted_at && String(p.id) !== String(route.id) && p.id !== navigation?.data?.prev?.id && p.id !== navigation?.data?.next?.id).slice(0, 4)}}",
+        "postWeekdayYear": "{{((post?.data?.created_at ?? '').slice(0, 4) - ((post?.data?.created_at ?? '').slice(5, 7) < 3 ? 1 : 0))}}",
+        "postWeekday": "{{((_computed.postWeekdayYear + (_computed.postWeekdayYear - _computed.postWeekdayYear % 4) / 4 - (_computed.postWeekdayYear - _computed.postWeekdayYear % 100) / 100 + (_computed.postWeekdayYear - _computed.postWeekdayYear % 400) / 400 + [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4][(post?.data?.created_at ?? '').slice(5, 7) - 1] + ((post?.data?.created_at ?? '').slice(8, 10) - 0)) % 7)}}",
         "commentRootMap": "{{(post?.data?.comments ?? []).reduce((map, c) => ({...map, [c.id]: c.depth === 0 ? c.id : (map[c.parent_id] ?? c.parent_id)}), {})}}"
     },
     "permissions": [],

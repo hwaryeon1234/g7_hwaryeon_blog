@@ -60,7 +60,7 @@
                                 {
                                     "type": "basic",
                                     "name": "Span",
-                                    "if": "{{(post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret}}",
+                                    "if": "{{(post?.category && !(post?.row_type === 'notice' && (post?.category === '공지' || post?.category === 'Notice' || post?.category === 'お知らせ'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret || post?.is_new}}",
                                     "props": {
                                         "className": "mg-kicker"
                                     },
@@ -83,7 +83,7 @@
                                         {
                                             "type": "basic",
                                             "name": "Span",
-                                            "if": "{{post?.category && !(post?.row_type === 'notice' && post?.category === $t('magazine.notice'))}}",
+                                            "if": "{{post?.category && !(post?.row_type === 'notice' && (post?.category === '공지' || post?.category === 'Notice' || post?.category === 'お知らせ'))}}",
                                             "text": "{{post?.category}}"
                                         },
                                         {
@@ -94,6 +94,15 @@
                                                 "name": "lock",
                                                 "size": "xs"
                                             }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Span",
+                                            "if": "{{post?.is_new}}",
+                                            "props": {
+                                                "className": "mg-fresh-label"
+                                            },
+                                            "text": "$t:magazine.fresh_post"
                                         }
                                     ],
                                     "comment": "공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다. 공지 표식도 여기에 단다"
@@ -109,15 +118,6 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "text": "{{post?.title ?? ''}}"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Span",
-                                            "if": "{{post?.is_new}}",
-                                            "props": {
-                                                "className": "mg-new",
-                                                "aria-hidden": "true"
-                                            }
                                         }
                                     ]
                                 },

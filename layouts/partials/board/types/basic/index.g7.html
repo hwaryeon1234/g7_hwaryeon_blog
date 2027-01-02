@@ -15,13 +15,14 @@
         </a>
         <div class="mg-row-body">
           <!-- 공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다. 공지 표식도 여기에 단다 -->
-          <span data-if="{{(post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; post?.category === $t('magazine.notice'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret}}" class="mg-kicker">
+          <span data-if="{{(post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; (post?.category === '공지' || post?.category === 'Notice' || post?.category === 'お知らせ'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret || post?.is_new}}" class="mg-kicker">
             <span data-if="{{post?.row_type === 'notice'}}" class="mg-tag">$t:magazine.notice</span>
             <span data-if="{{post?.row_type === 'reply'}}">$t:magazine.reply</span>
-            <span data-if="{{post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; post?.category === $t('magazine.notice'))}}">{{post?.category}}</span>
+            <span data-if="{{post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; (post?.category === '공지' || post?.category === 'Notice' || post?.category === 'お知らせ'))}}">{{post?.category}}</span>
             <icon data-if="{{post?.is_secret}}" name="lock" size="xs"/>
+            <span data-if="{{post?.is_new}}" class="mg-fresh-label">$t:magazine.fresh_post</span>
           </span>
-          <h2 class="mg-row-title mg-clamp-2"><span>{{post?.title ?? ''}}</span><span data-if="{{post?.is_new}}" class="mg-new" aria-hidden="true"/></h2>
+          <h2 class="mg-row-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
           <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-row-excerpt mg-clamp-2">{{post?.content_preview}}</p>
           <div class="mg-meta">
             <span>{{post?.author?.name ?? ''}}</span>
