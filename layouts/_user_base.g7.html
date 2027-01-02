@@ -126,6 +126,7 @@
         </when>
       </conditions>
     </on>
+    <a href="#mg-main-content" class="mg-skip-link">$t:magazine.skip_to_content</a>
     <!-- 플러그인이 전역 오버레이를 띄울 수 있는 공용 확장 지점 -->
     <extension-point name="user_global_overlay" data-ref="user_global_overlay_slot">
       <default/>
@@ -469,7 +470,7 @@
       </div>
     </div>
     <!-- ================= 본문 ================= -->
-    <div data-ref="main_content_area" class="mg-main">
+    <div data-ref="main_content_area" id="mg-main-content" class="mg-main" role="main" tabindex="-1">
       <container data-type="layout" data-ref="main_content" data-slot="content" class="mg-wrap"/>
     </div>
     <!-- ================= 바닥글 ================= -->

@@ -264,6 +264,15 @@
             },
             "children": [
                 {
+                    "type": "basic",
+                    "name": "A",
+                    "props": {
+                        "href": "#mg-main-content",
+                        "className": "mg-skip-link"
+                    },
+                    "text": "$t:magazine.skip_to_content"
+                },
+                {
                     "comment": "플러그인이 전역 오버레이를 띄울 수 있는 공용 확장 지점",
                     "id": "user_global_overlay_slot",
                     "type": "extension_point",
@@ -1687,7 +1696,10 @@
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "mg-main"
+                        "className": "mg-main",
+                        "id": "mg-main-content",
+                        "role": "main",
+                        "tabIndex": -1
                     },
                     "children": [
                         {

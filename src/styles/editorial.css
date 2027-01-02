@@ -1,4 +1,4 @@
-/* 화련의 블로그 2.1.0 — 사진과 글을 한 지면에 배치하는 편집 스타일 */
+/* 화련의 블로그 — 사진과 글을 한 지면에 배치하는 편집 스타일 */
 :root {
   --mg-paper: #f6f2eb;
   --mg-surface: #fffcf7;
@@ -15,6 +15,8 @@
   --mg-accent-soft: #f0dfe8;
   --mg-editorial-wash: #eee4e9;
   --mg-editorial-code: #eee7ef;
+  --mg-editorial-touch: 44px;
+  --mg-editorial-radius: 12px;
 }
 
 .dark {
@@ -73,12 +75,12 @@
   padding: 0;
 }
 
-.mg-header .mg-actions .mg-login {
+.mg-header .mg-actions a.mg-login {
   margin-inline-start: 0;
   background: var(--mg-ink);
 }
 
-.mg-header .mg-actions .mg-login:hover {
+.mg-header .mg-actions a.mg-login:hover {
   background: var(--mg-ink-2);
 }
 
@@ -91,6 +93,33 @@
   outline-offset: 3px;
 }
 
+.mg-skip-link {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--mg-surface);
+  color: var(--mg-accent-strong);
+}
+
+.mg-skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.mg-main[tabindex="-1"] {
+  scroll-margin-top: calc(var(--mg-header-h) + 12px);
+}
+
+@media (min-width: 1280px) {
+  .mg-header .mg-nav-link {
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}
+
 .mg-home-lead {
   gap: clamp(16px, 2vw, 28px);
 }
@@ -101,8 +130,8 @@
   min-height: 0;
   height: auto;
   border: 1px solid var(--mg-card-line);
-  border-radius: 14px;
-  background: var(--mg-editorial-wash);
+  border-radius: var(--mg-editorial-radius);
+  background: var(--mg-surface);
 }
 
 .mg-home-lead > .mg-cover2.is-text {
@@ -113,7 +142,7 @@
   position: static;
   z-index: auto;
   height: auto;
-  aspect-ratio: 2.45;
+  aspect-ratio: 2.35;
 }
 
 .mg-home-lead .mg-cover2:hover .mg-cover2-img {
@@ -127,29 +156,51 @@
 
 .mg-home-lead .mg-cover2-body {
   min-width: 0;
-  gap: 12px;
-  padding: clamp(16px, 2.5vw, 30px);
+  gap: 8px;
+  padding: clamp(16px, 2.2vw, 28px);
   color: var(--mg-ink);
 }
 
+.mg-home-lead .mg-cover2-top .mg-sticker {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mg-accent-strong);
+  transform: none;
+}
+
 .mg-home-lead .mg-cover2-text {
-  gap: 9px;
+  gap: 10px;
+}
+
+.mg-home-lead .mg-cover2-excerpt {
+  color: var(--mg-ink-2);
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .mg-home-lead .mg-cover2-title {
-  max-width: 27ch;
-  font-size: clamp(24px, 2.9vw, 40px);
-  line-height: 1.21;
+  max-width: 29ch;
+  font-size: clamp(23px, 2.8vw, 42px);
+  line-height: 1.23;
   text-wrap: pretty;
   text-shadow: none;
 }
 
-.mg-home-lead .mg-cover2 .mg-kicker,
-.mg-cover2 .mg-cover2-go {
-  border: 1px solid var(--mg-card-line);
-  background: var(--mg-surface);
-  color: var(--mg-accent-strong);
+.mg-home-lead .mg-cover2 .mg-kicker {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mg-muted);
   backdrop-filter: none;
+}
+
+.mg-cover2 .mg-cover2-go {
+  padding: 6px 12px;
+  border: 0;
+  background: var(--mg-accent-soft);
+  color: var(--mg-accent-strong);
 }
 
 .mg-home-lead .mg-cover2-meta {
@@ -158,8 +209,17 @@
   color: var(--mg-muted);
 }
 
-.mg-editorial-rail {
-  border-radius: 14px;
+.mg-home-lead .mg-editorial-rail {
+  align-self: start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.mg-editorial-rail .mg-strip-card:focus-visible,
+.mg-editorial-rail .mg-strip-card:hover {
+  background: var(--mg-sunken);
 }
 
 .mg-editorial-rail .mg-strip-card {
@@ -175,8 +235,16 @@
 }
 
 .mg-section-head {
+  gap: 12px;
   border-bottom: 1px solid var(--mg-line);
   padding-bottom: 12px;
+}
+
+.mg-section-head .mg-more {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 36px;
 }
 
 .mg-root .mg-band {
@@ -212,7 +280,7 @@
 
 .mg-root .mg-postlist {
   display: grid;
-  gap: 12px;
+  gap: clamp(8px, 1.3vw, 16px);
   width: 100%;
   max-width: none;
   margin-inline: 0;
@@ -220,13 +288,13 @@
 
 .mg-root .mg-postlist .mg-postrow {
   margin: 0;
-  padding: clamp(16px, 2.2vw, 28px);
+  padding: clamp(13px, 2vw, 24px);
   border: 1px solid var(--mg-card-line);
-  border-radius: 12px;
+  border-radius: var(--mg-editorial-radius);
   background: var(--mg-surface);
 }
 
-.mg-root .mg-postlist .mg-postrow:hover {
+.mg-root .mg-postlist .mg-postrow:is(:hover, :focus-within) {
   border-color: var(--mg-line-strong);
 }
 
@@ -345,6 +413,10 @@
   text-shadow: none;
 }
 
+.mg-gallery .mg-photo:focus-visible {
+  outline-offset: 2px;
+}
+
 .mg-gallery .mg-photo-caption small {
   color: var(--mg-accent-strong);
 }
@@ -372,7 +444,15 @@
 .mg-article-layout .mg-article-card {
   border: 0;
   border-radius: 14px;
-  padding-inline: clamp(24px, 4vw, 48px);
+  padding-inline: clamp(24px, 3.5vw, 48px);
+}
+
+.mg-article-layout .mg-article-head {
+  padding-bottom: 16px;
+}
+
+.mg-article-layout .mg-article-body {
+  padding-top: 18px;
 }
 
 .mg-article-layout .mg-article-head .mg-kicker {
@@ -413,6 +493,12 @@
 
 .mg-byline-day {
   color: var(--mg-ink-2);
+}
+
+.mg-root .mg-article-layout .mg-prose a {
+  color: var(--mg-accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
 }
 
 .mg-root .mg-article-layout .mg-prose :is(p, ul, ol) {
@@ -692,12 +778,24 @@
 
 @media (max-width: 767px) {
   .mg-header-inner > .mg-actions {
-    --mg-action-size: 44px;
+    --mg-action-size: var(--mg-editorial-touch);
     gap: 2px;
   }
 
   .mg-home-lead .mg-cover2-img {
-    aspect-ratio: 1.85;
+    aspect-ratio: 1.78;
+  }
+
+  .mg-home-lead .mg-editorial-rail {
+    padding-top: 4px;
+  }
+
+  .mg-band + .mg-filter .mg-chips .mg-chip {
+    min-height: var(--mg-editorial-touch);
+  }
+
+  .mg-section-head .mg-more {
+    min-height: var(--mg-editorial-touch);
   }
 
   .mg-article-layout .mg-article-card {
@@ -758,5 +856,16 @@
   .mg-postlist .mg-row-excerpt.mg-clamp-2 {
     display: -webkit-box;
     font-size: 14px;
+  }
+}
+
+.mg-main .mg-search-field input {
+  min-height: var(--mg-editorial-touch);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-root :is(.mg-cover2, .mg-cover2-img, .mg-card, .mg-card img, .mg-photo img, .mg-strip-arrow) {
+    animation: none;
+    transition: none;
   }
 }
