@@ -6,6 +6,9 @@
     },
     "type": "basic",
     "name": "Div",
+    "props": {
+        "className": "mg-board-listing"
+    },
     "children": [
         {
             "comment": "basic + fallback. 새 유형 추가 시 이 블록 아래에 해당 유형 블록 추가 후 !includes 배열에도 추가",

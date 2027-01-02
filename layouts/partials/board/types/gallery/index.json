@@ -15,7 +15,7 @@
             "name": "Div",
             "if": "{{(posts?.data?.data ?? []).length > 0}}",
             "props": {
-                "className": "mg-gallery"
+                "className": "mg-board-gallery"
             },
             "children": [
                 {
@@ -39,7 +39,7 @@
                         "href": "/board/{{route.slug}}/{{post.id}}",
                         "mergeQuery": true,
                         "aria-label": "{{post?.title ?? ''}}",
-                        "className": "mg-photo {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
+                        "className": "mg-board-photo {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
                     },
                     "children": [
                         {
@@ -57,14 +57,14 @@
                             "name": "Div",
                             "if": "{{!post?.thumbnail || (post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                             "props": {
-                                "className": "mg-noimg"
+                                "className": "mg-board-noimg"
                             },
                             "children": [
                                 {
                                     "type": "basic",
                                     "name": "Span",
                                     "props": {
-                                        "className": "mg-noimg-title"
+                                        "className": "mg-board-noimg-title"
                                     },
                                     "text": "{{post?.category || posts?.data?.board?.name}}"
                                 }
@@ -75,7 +75,7 @@
                             "name": "Div",
                             "if": "{{post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}",
                             "props": {
-                                "className": "mg-media-lock"
+                                "className": "mg-board-media-lock"
                             },
                             "children": [
                                 {
@@ -91,7 +91,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-photo-caption"
+                                "className": "mg-board-photo-caption"
                             },
                             "children": [
                                 {
@@ -109,7 +109,7 @@
                                     "type": "basic",
                                     "name": "Span",
                                     "props": {
-                                        "className": "mg-meta mg-photo-meta"
+                                        "className": "mg-meta mg-board-photo-meta"
                                     },
                                     "children": [
                                         {
@@ -121,7 +121,7 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "props": {
-                                                "className": "mg-photo-stats"
+                                                "className": "mg-board-photo-stats"
                                             },
                                             "children": [
                                                 {

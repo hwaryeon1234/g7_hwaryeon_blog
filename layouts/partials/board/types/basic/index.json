@@ -15,7 +15,7 @@
             "name": "Div",
             "if": "{{(posts?.data?.data ?? []).length > 0}}",
             "props": {
-                "className": "mg-postlist"
+                "className": "mg-board-list"
             },
             "children": [
                 {
@@ -26,7 +26,7 @@
                         "item_var": "post"
                     },
                     "props": {
-                        "className": "mg-postrow {{(query.page ?? 1) == 1 && !query.search && !query.category && post?.thumbnail && !post?.is_secret && post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
+                        "className": "mg-board-list-row {{(query.page ?? 1) == 1 && !query.search && !query.category && post?.thumbnail && !post?.is_secret && post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
                     },
                     "children": [
                         {
@@ -47,14 +47,14 @@
                                 "href": "/board/{{route?.slug}}/{{post?.id}}",
                                 "mergeQuery": true,
                                 "aria-label": "{{post?.title ?? ''}}",
-                                "className": "mg-card-link"
+                                "className": "mg-board-card-link"
                             }
                         },
                         {
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-row-body"
+                                "className": "mg-board-list-copy"
                             },
                             "children": [
                                 {
@@ -111,7 +111,7 @@
                                     "type": "basic",
                                     "name": "H2",
                                     "props": {
-                                        "className": "mg-row-title mg-clamp-2"
+                                        "className": "mg-board-list-title mg-clamp-2"
                                     },
                                     "children": [
                                         {
@@ -126,7 +126,7 @@
                                     "name": "P",
                                     "if": "{{(post?.content_preview ?? '').trim() && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                                     "props": {
-                                        "className": "mg-row-excerpt mg-clamp-2"
+                                        "className": "mg-board-list-excerpt mg-clamp-2"
                                     },
                                     "text": "{{post?.content_preview}}"
                                 },
@@ -216,7 +216,7 @@
                             "name": "Span",
                             "if": "{{post?.thumbnail && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                             "props": {
-                                "className": "mg-row-thumb"
+                                "className": "mg-board-list-thumbnail"
                             },
                             "children": [
                                 {

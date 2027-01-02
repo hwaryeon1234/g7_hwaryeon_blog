@@ -2,32 +2,32 @@
 <partial description="게시판 카드형(card) 인덱스 — 화련 매거진 카드 격자">
   <div>
     <include src="partials/board/index/_mg_head.g7.html"/>
-    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-grid">
-      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-card mg-hover {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
-        <a href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-board-grid">
+      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-board-card mg-board-interactive {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+        <a href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-board-card-link">
           <on type="click">
             <navigate :mergeQuery="true">
               <query/>
             </navigate>
           </on>
         </a>
-        <div class="mg-media">
+        <div class="mg-board-media">
           <img data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" src="{{post?.thumbnail}}" alt="" loading="lazy"/>
-          <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-noimg">
-            <span class="mg-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
+          <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-board-noimg">
+            <span class="mg-board-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
           </div>
-          <span data-if="{{post?.is_notice}}" class="mg-media-badge">$t:magazine.notice</span>
-          <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-media-lock">
+          <span data-if="{{post?.is_notice}}" class="mg-board-media-badge">$t:magazine.notice</span>
+          <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-board-media-lock">
             <icon name="lock"/>
           </div>
         </div>
-        <div class="mg-card-body">
-          <div data-if="{{post?.category || post?.is_new}}" class="mg-card-topline">
+        <div class="mg-board-card-body">
+          <div data-if="{{post?.category || post?.is_new}}" class="mg-board-card-topline">
             <span data-if="{{post?.category}}" class="mg-kicker">{{post?.category}}</span>
             <span data-if="{{post?.is_new}}" class="mg-fresh-label">$t:magazine.fresh_post</span>
           </div>
-          <h2 class="mg-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
-          <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
+          <h2 class="mg-board-card-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
+          <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-board-card-excerpt mg-clamp-2">{{post?.content_preview}}</p>
           <div class="mg-meta">
             <span>{{post?.author?.name ?? ''}}</span>
             <span class="mg-dot"/>
