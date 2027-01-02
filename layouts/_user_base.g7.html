@@ -475,14 +475,28 @@
     <!-- ================= 바닥글 ================= -->
     <div data-ref="site_footer" class="mg-footer">
       <div class="mg-wrap">
-        <div class="mg-footer-top">
-          <div>
-            <!-- 관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준) -->
-            <img data-if="{{_global.settings?.general?.site_logo_url}}" src="{{_global.settings?.general?.site_logo_url}}" alt="{{_global.settings?.general?.site_name ?? ''}}" class="mg-footer-logo"/>
-            <div data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
-            <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
-          </div>
-          <div data-if="{{(boards?.data ?? []).length > 0}}">
+        <div data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-footer-policy" role="navigation" aria-label="$t:magazine.footer_policy">
+          <a data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" href="/page/about" class="mg-footer-link">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:magazine.footer_about
+          </a>
+          <a data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" href="/page/privacy" class="mg-footer-link">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:magazine.footer_privacy
+          </a>
+          <a data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" href="/page/terms" class="mg-footer-link">
+            <on type="click">
+              <navigate/>
+            </on>
+            $t:magazine.footer_terms
+          </a>
+        </div>
+        <div class="mg-footer-menu">
+          <div data-if="{{(boards?.data ?? []).length > 0}}" class="mg-footer-link-group" role="navigation" aria-label="$t:magazine.footer_topics">
             <div class="mg-footer-label">$t:magazine.footer_topics</div>
             <div class="mg-footer-links">
               <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-footer-link">
@@ -493,10 +507,10 @@
               </a>
             </div>
           </div>
-          <div>
+          <div class="mg-footer-link-group" role="navigation" aria-label="$t:magazine.footer_blog">
             <div class="mg-footer-label">$t:magazine.footer_blog</div>
             <div class="mg-footer-links">
-              <a href="/boards/popular" data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" class="mg-footer-link">
+              <a data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" href="/boards/popular" class="mg-footer-link">
                 <on type="click">
                   <navigate/>
                 </on>
@@ -508,42 +522,55 @@
                 </on>
                 $t:magazine.search
               </a>
-              <!-- 안내 문서는 페이지 모듈이 슬러그로 서빙한다 — 관리자 화면에서 about·privacy·terms 문서를 만들어 두면 열린다. -->
-              <a href="/page/about" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-footer-link">
+            </div>
+          </div>
+        </div>
+        <div class="mg-footer-body">
+          <div class="mg-footer-identity">
+            <img data-if="{{_global.settings?.general?.site_logo_url}}" src="{{_global.settings?.general?.site_logo_url}}" alt="{{_global.settings?.general?.site_name ?? ''}}" class="mg-footer-logo"/>
+            <div data-if="{{!_global.settings?.general?.site_logo_url}}" class="mg-footer-brand">{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</div>
+            <p class="mg-footer-desc">{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}</p>
+            <div class="mg-footer-business">
+              <!-- 플러그인이 제공하는 사업자 정보 -->
+              <extension-point name="user_global_footer" data-ref="user_global_footer_slot">
+                <default/>
+              </extension-point>
+            </div>
+          </div>
+          <div class="mg-footer-quick" role="navigation" aria-label="$t:magazine.footer_quick">
+            <div class="mg-footer-label">$t:magazine.footer_quick</div>
+            <div class="mg-footer-links">
+              <a href="/" class="mg-footer-link">
                 <on type="click">
                   <navigate/>
                 </on>
-                $t:magazine.footer_about
+                $t:magazine.home
               </a>
-              <a href="/page/privacy" data-if="{{_global.activeModules?.includes('sirsoft-page') ?? true}}" class="mg-footer-link">
+              <a data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" href="/boards" class="mg-footer-link">
                 <on type="click">
                   <navigate/>
                 </on>
-                $t:magazine.footer_privacy
+                $t:magazine.all_topics
+              </a>
+            </div>
+            <div class="mg-footer-social">
+              <a data-if="{{_global.settings?.social?.github}}" href="{{_global.settings?.social?.github}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="GitHub">
+                <icon name="fa-github" iconStyle="brands"/>
+              </a>
+              <a data-if="{{_global.settings?.social?.twitter}}" href="{{_global.settings?.social?.twitter}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="X">
+                <icon name="fa-x-twitter" iconStyle="brands"/>
+              </a>
+              <a data-if="{{_global.settings?.social?.discord}}" href="{{_global.settings?.social?.discord}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="Discord">
+                <icon name="fa-discord" iconStyle="brands"/>
               </a>
             </div>
           </div>
         </div>
         <div class="mg-footer-bottom">
           <span>$t:footer.copyright|siteName={{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}</span>
-          <div class="mg-footer-social">
-            <a data-if="{{_global.settings?.social?.github}}" href="{{_global.settings?.social?.github}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="GitHub">
-              <icon name="fa-github" iconStyle="brands"/>
-            </a>
-            <a data-if="{{_global.settings?.social?.twitter}}" href="{{_global.settings?.social?.twitter}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="X">
-              <icon name="fa-x-twitter" iconStyle="brands"/>
-            </a>
-            <a data-if="{{_global.settings?.social?.discord}}" href="{{_global.settings?.social?.discord}}" target="_blank" rel="noopener noreferrer" class="mg-icon-btn" aria-label="Discord">
-              <icon name="fa-discord" iconStyle="brands"/>
-            </a>
-          </div>
         </div>
       </div>
     </div>
-    <!-- 플러그인이 바닥글 아래 정보 영역을 붙일 수 있는 공용 확장 지점 -->
-    <extension-point name="user_global_footer" data-ref="user_global_footer_slot">
-      <default/>
-    </extension-point>
   </div>
   <!-- 본인인증 요구 창 — 코어가 428 응답을 받으면 어느 화면에서든 띄우므로 상속원에 둔다. -->
   <modal src="partials/_identity_challenge_modal.g7.html"/>
