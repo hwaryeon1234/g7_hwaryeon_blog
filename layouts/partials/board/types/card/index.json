@@ -15,7 +15,7 @@
             "name": "Div",
             "if": "{{(posts?.data?.data ?? []).length > 0}}",
             "props": {
-                "className": "mg-grid"
+                "className": "mg-board-grid"
             },
             "children": [
                 {
@@ -26,7 +26,7 @@
                         "item_var": "post"
                     },
                     "props": {
-                        "className": "mg-card mg-hover {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
+                        "className": "mg-board-card mg-board-interactive {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}"
                     },
                     "children": [
                         {
@@ -46,14 +46,14 @@
                                 "href": "/board/{{route.slug}}/{{post.id}}",
                                 "mergeQuery": true,
                                 "aria-label": "{{post?.title ?? ''}}",
-                                "className": "mg-card-link"
+                                "className": "mg-board-card-link"
                             }
                         },
                         {
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-media"
+                                "className": "mg-board-media"
                             },
                             "children": [
                                 {
@@ -71,14 +71,14 @@
                                     "name": "Div",
                                     "if": "{{!post?.thumbnail || (post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                                     "props": {
-                                        "className": "mg-noimg"
+                                        "className": "mg-board-noimg"
                                     },
                                     "children": [
                                         {
                                             "type": "basic",
                                             "name": "Span",
                                             "props": {
-                                                "className": "mg-noimg-title"
+                                                "className": "mg-board-noimg-title"
                                             },
                                             "text": "{{post?.category || posts?.data?.board?.name}}"
                                         }
@@ -89,7 +89,7 @@
                                     "name": "Span",
                                     "if": "{{post?.is_notice}}",
                                     "props": {
-                                        "className": "mg-media-badge"
+                                        "className": "mg-board-media-badge"
                                     },
                                     "text": "$t:magazine.notice"
                                 },
@@ -98,7 +98,7 @@
                                     "name": "Div",
                                     "if": "{{post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}",
                                     "props": {
-                                        "className": "mg-media-lock"
+                                        "className": "mg-board-media-lock"
                                     },
                                     "children": [
                                         {
@@ -116,7 +116,7 @@
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-card-body"
+                                "className": "mg-board-card-body"
                             },
                             "children": [
                                 {
@@ -124,7 +124,7 @@
                                     "name": "Div",
                                     "if": "{{post?.category || post?.is_new}}",
                                     "props": {
-                                        "className": "mg-card-topline"
+                                        "className": "mg-board-card-topline"
                                     },
                                     "children": [
                                         {
@@ -151,7 +151,7 @@
                                     "type": "basic",
                                     "name": "H2",
                                     "props": {
-                                        "className": "mg-card-title mg-clamp-2"
+                                        "className": "mg-board-card-title mg-clamp-2"
                                     },
                                     "children": [
                                         {
@@ -166,7 +166,7 @@
                                     "name": "P",
                                     "if": "{{(post?.content_preview ?? '').trim() && !(post?.is_secret && !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}",
                                     "props": {
-                                        "className": "mg-card-excerpt mg-clamp-2"
+                                        "className": "mg-board-card-excerpt mg-clamp-2"
                                     },
                                     "text": "{{post?.content_preview}}"
                                 },

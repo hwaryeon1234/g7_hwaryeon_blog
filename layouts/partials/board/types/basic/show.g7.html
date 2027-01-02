@@ -4,8 +4,8 @@
   <div>
     <blur-until-loaded sources="post"/>
     <!-- 글 본문 — 머리말(게시판·분류 / 제목 / 글쓴이·날짜·조회) 아래에 본문을 읽기 폭으로 놓는다 -->
-    <div class="mg-article-card">
-      <div data-if="{{post?.data?.abilities?.can_access_admin}}" class="mg-article-admin">
+    <div class="mg-board-article">
+      <div data-if="{{post?.data?.abilities?.can_access_admin}}" class="mg-board-admin">
         <a href="/admin/board/{{route.slug}}/post/{{post?.data?.id ?? route.id}}" target="_blank" rel="noopener noreferrer" title="$t:board.admin_links.posts" class="mg-btn mg-btn-line">
           <icon name="external-link" size="sm"/>
           <span>$t:board.admin_links.posts</span>
@@ -15,7 +15,7 @@
           <span>$t:board.admin_links.manage</span>
         </a>
       </div>
-      <div class="mg-article-head">
+      <div class="mg-board-article-head">
         <span class="mg-kicker">
           <span class="mg-emoji" aria-hidden="true">{{_global.mgEmoji?.[route.slug] ?? '📝'}}</span>
           <span>{{post?.data?.board?.name ?? ''}}</span>
@@ -26,24 +26,24 @@
           <span data-if="{{post?.data?.status === 'blinded'}}" class="mg-tag mg-tag-muted">$t:board.blinded_post</span>
           <span data-if="{{post?.data?.deleted_at}}" class="mg-tag mg-tag-muted">$t:board.post.deleted_badge</span>
         </span>
-        <h1 class="mg-article-title">{{post?.data?.title ?? ''}}</h1>
+        <h1 class="mg-board-title">{{post?.data?.title ?? ''}}</h1>
         <!-- 확장 자리 — 확장이 제목 아래에 배지를 붙인다(#149) -->
         <extension-point name="board_post_header_badges" class="contents" data-extension-point="board_post_header_badges" post="{{post?.data}}" postId="{{post?.data?.id}}" boardSlug="{{route?.slug}}" context="board_show"/>
-        <div class="mg-byline">
-          <div class="mg-byline-author">
-            <img data-if="{{!!post?.data?.author?.avatar}}" src="{{post?.data?.author?.avatar}}" alt="" class="mg-byline-avatar"/>
+        <div class="mg-board-meta">
+          <div class="mg-board-author">
+            <img data-if="{{!!post?.data?.author?.avatar}}" src="{{post?.data?.author?.avatar}}" alt="" class="mg-board-avatar"/>
             <user-info data-type="composite" author="{{post?.data?.author}}"/>
           </div>
           <div class="mg-meta">
-            <span data-if="{{!!post?.data?.created_at}}" class="mg-byline-date">
+            <span data-if="{{!!post?.data?.created_at}}" class="mg-board-date">
               <span title="{{post?.data?.created_at ?? ''}}">{{(post?.data?.created_at ?? '') ? (post?.data?.created_at ?? '').slice(0, 10).split('-').join('.') : ''}}</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 0}}">$t:magazine.weekday_sun</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 1}}">$t:magazine.weekday_mon</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 2}}">$t:magazine.weekday_tue</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 3}}">$t:magazine.weekday_wed</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 4}}">$t:magazine.weekday_thu</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 5}}">$t:magazine.weekday_fri</span>
-              <span class="mg-byline-day" data-if="{{_computed.postWeekday === 6}}">$t:magazine.weekday_sat</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 0}}">$t:magazine.weekday_sun</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 1}}">$t:magazine.weekday_mon</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 2}}">$t:magazine.weekday_tue</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 3}}">$t:magazine.weekday_wed</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 4}}">$t:magazine.weekday_thu</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 5}}">$t:magazine.weekday_fri</span>
+              <span class="mg-board-day" data-if="{{_computed.postWeekday === 6}}">$t:magazine.weekday_sat</span>
               <span>{{(post?.data?.created_at ?? '').slice(11, 16)}}</span>
             </span>
             <span data-if="{{post?.data?.board?.show_view_count !== false &amp;&amp; post?.data?.view_count !== undefined}}" class="mg-dot"/>
@@ -107,7 +107,7 @@
         </div>
       </div>
       <!-- 게시글 내용 영역 -->
-      <div class="mg-article-body">
+      <div class="mg-board-body">
         <!-- 블라인드 처리된 게시글 - 상세 사유 표시 -->
         <div data-if="{{post?.data?.status === 'blinded'}}" class="text-center py-12 bg-gray-50 dark:bg-gray-900/30 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-700">
           <!-- 블라인드 사유 - trigger_type에 따라 동적 표시.
@@ -257,7 +257,7 @@
         </extension-point>
       </div>
       <!-- 게시글 하단 바 — 반응(추천/비추천) 영역과 액션 버튼(답변/신고/수정/삭제)을 한 줄에 좌우로 배치. 반응은 왼쪽, 액션은 오른쪽. 휴대폰 폭에서는 두 묶음을 풀어(contents) 단추가 한 흐름으로 이어 채우게 한다 — 묶음마다 줄을 따로 써 3줄이 되던 것을 2줄로. 둘 중 하나만 표시될 때도 justify-between 으로 정렬 유지. 둘 다 없으면 바 자체 미노출. -->
-      <div data-if="{{(post?.data?.board?.use_reaction &amp;&amp; (post?.data?.board?.reaction_type_options ?? []).length > 0) || post?.data?.is_guest_post || post?.data?.is_author || post?.data?.abilities?.can_manage || post?.data?.board?.use_reply || (_global.currentUser?.uuid &amp;&amp; post?.data?.board?.use_report)}}" class="mg-article-bar">
+      <div data-if="{{(post?.data?.board?.use_reaction &amp;&amp; (post?.data?.board?.reaction_type_options ?? []).length > 0) || post?.data?.is_guest_post || post?.data?.is_author || post?.data?.abilities?.can_manage || post?.data?.board?.use_reply || (_global.currentUser?.uuid &amp;&amp; post?.data?.board?.use_report)}}" class="mg-board-actions">
         <!-- 반응(추천/비추천) 영역 — 반응 사용 on + 게시판이 켠 유형이 1개 이상일 때만 노출(확정 11). 활성 유형을 iteration 으로 순회해 유형별 버튼(아이콘+라벨+개수, 개수 0도 항상 노출, 확정 09). 본인 글은 버튼/개수는 노출하되 클릭 불가(확정 08). 비로그인은 안내 후 로그인 유도, 로그인 사용자는 같은 유형 재클릭=해제·다른 유형=전환. -->
         <div data-if="{{post?.data?.board?.use_reaction &amp;&amp; (post?.data?.board?.reaction_type_options ?? []).length > 0 &amp;&amp; (!post?.data?.is_secret || post?.data?.content !== null)}}" class="flex flex-wrap items-center gap-2">
           <responsive on="portable" class="contents"/>

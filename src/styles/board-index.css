@@ -1,0 +1,400 @@
+/* 게시판 목록은 중첩 패널 대신 행 구분과 단일 카드만 사용한다. */
+.mg-board-listing {
+  min-width: 0;
+}
+
+.mg-board-list {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  gap: 0;
+}
+
+.mg-board-list-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(92px, 148px);
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 28px);
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--mg-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.mg-board-list-row:not(:has(.mg-board-list-thumbnail)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mg-board-list-row:hover {
+  background: transparent;
+}
+
+.mg-board-list-row.is-dim,
+.mg-board-card.is-dim,
+.mg-board-photo.is-dim {
+  opacity: .62;
+}
+
+.mg-board-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 0;
+}
+
+.mg-board-list-copy {
+  display: flex;
+  grid-column: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mg-board-list-title {
+  margin: 0;
+  color: var(--mg-ink);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 720;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.mg-board-list-row.is-lead .mg-board-list-title {
+  font-size: clamp(20px, 1.9vw, 25px);
+}
+
+.mg-board-list-excerpt {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mg-board-list-copy > .mg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-board-list-thumbnail {
+  display: block;
+  grid-column: 2;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mg-sunken);
+}
+
+.mg-board-list-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 매거진은 사진 위, 제목 아래의 단일 카드로 통일한다. 첫 글도 분할 패널로 키우지 않는다. */
+.mg-tint-magazine .mg-board-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.mg-tint-magazine .mg-board-list-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mg-card-line);
+  border-radius: 14px;
+  background: var(--mg-surface);
+}
+
+.mg-tint-magazine .mg-board-list-row:hover {
+  border-color: var(--mg-line-strong);
+}
+
+.mg-tint-magazine .mg-board-list-copy {
+  flex: 1 1 auto;
+  gap: 9px;
+  padding: 16px 18px 18px;
+}
+
+.mg-tint-magazine .mg-board-list-title {
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+
+.mg-tint-magazine .mg-board-list-excerpt {
+  font-size: 14px;
+}
+
+.mg-tint-magazine .mg-board-list-copy > .mg-meta {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.mg-tint-magazine .mg-board-list-thumbnail {
+  order: -1;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+/* 카드형 게시판도 미디어와 내용을 한 장의 카드에 세로로 놓는다. */
+.mg-board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.mg-board-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--mg-card-line);
+  border-radius: 14px;
+  background: var(--mg-surface);
+}
+
+.mg-board-card:hover {
+  border-color: var(--mg-line-strong);
+}
+
+.mg-board-media {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--mg-sunken);
+}
+
+.mg-board-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mg-board-noimg {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 20px;
+  background: var(--mg-editorial-wash);
+  color: var(--mg-ink-2);
+  text-align: center;
+}
+
+.mg-board-noimg-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mg-board-media-badge,
+.mg-board-media-lock {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+}
+
+.mg-board-media-lock {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg-surface);
+  color: var(--mg-ink);
+}
+
+.mg-board-media-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--mg-surface);
+  color: var(--mg-accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mg-board-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+}
+
+.mg-board-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.mg-board-card-title {
+  margin: 0;
+  color: var(--mg-ink);
+  font-size: 18px;
+  font-weight: 720;
+  line-height: 1.4;
+}
+
+.mg-board-card-excerpt {
+  margin: 0;
+  color: var(--mg-ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mg-board-card-body > .mg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-board-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* 갤러리형은 사진 모서리를 카드 프레임으로 감싸지 않고 캡션을 아래에 둔다. */
+.mg-board-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px 16px;
+}
+
+.mg-board-photo {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mg-ink);
+  text-decoration: none;
+}
+
+.mg-board-photo > :is(img, .mg-board-noimg) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 9px;
+  background: var(--mg-sunken);
+}
+
+.mg-board-photo-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 0 0;
+  color: var(--mg-ink);
+  line-height: 1.45;
+}
+
+.mg-board-photo-caption > span:first-of-type {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 650;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mg-board-photo-caption > small {
+  color: var(--mg-accent-strong);
+  font-size: 11px;
+}
+
+.mg-board-photo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 3px;
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-board-photo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+@media (max-width: 1023px) {
+  .mg-tint-magazine .mg-board-list,
+  .mg-board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mg-board-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .mg-board-list-row {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .mg-board-list-title,
+  .mg-board-list-row.is-lead .mg-board-list-title {
+    font-size: 17px;
+  }
+
+  .mg-board-list-excerpt {
+    font-size: 13px;
+  }
+
+  .mg-tint-magazine .mg-board-list,
+  .mg-board-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .mg-tint-magazine .mg-board-list-title {
+    font-size: 18px;
+  }
+
+  .mg-board-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}

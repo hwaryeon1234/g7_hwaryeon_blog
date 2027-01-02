@@ -8,7 +8,7 @@
     "name": "Div",
     "if": "{{post?.data?.id}}",
     "props": {
-        "className": "mg-foot"
+        "className": "mg-board-foot"
     },
     "children": [
         {
@@ -16,7 +16,7 @@
             "name": "Div",
             "if": "{{navigation?.data?.prev?.id || navigation?.data?.next?.id}}",
             "props": {
-                "className": "mg-foot-pair"
+                "className": "mg-board-foot-pair"
             },
             "children": [
                 {
@@ -57,7 +57,7 @@
                         }
                     ],
                     "props": {
-                        "className": "mg-foot-link is-prev",
+                        "className": "mg-board-foot-link is-prev",
                         "href": "/board/{{route.slug}}/{{navigation.data.prev.id}}",
                         "mergeQuery": true
                     },
@@ -66,7 +66,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-foot-label"
+                                "className": "mg-board-foot-label"
                             },
                             "text": "$t:board.prev"
                         },
@@ -74,7 +74,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-foot-title mg-clamp-2"
+                                "className": "mg-board-foot-title mg-clamp-2"
                             },
                             "text": "{{navigation.data.prev.title ?? ''}}"
                         }
@@ -118,7 +118,7 @@
                         }
                     ],
                     "props": {
-                        "className": "mg-foot-link is-next",
+                        "className": "mg-board-foot-link is-next",
                         "href": "/board/{{route.slug}}/{{navigation.data.next.id}}",
                         "mergeQuery": true
                     },
@@ -127,7 +127,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-foot-label"
+                                "className": "mg-board-foot-label"
                             },
                             "text": "$t:board.next"
                         },
@@ -135,7 +135,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-foot-title mg-clamp-2"
+                                "className": "mg-board-foot-title mg-clamp-2"
                             },
                             "text": "{{navigation.data.next.title ?? ''}}"
                         }
@@ -147,7 +147,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "mg-foot-list"
+                "className": "mg-board-foot-list"
             },
             "children": [
                 {

@@ -3,17 +3,17 @@
 <partial description="게시판 기본형(basic) 인덱스 — 화련 매거진 목차형 목록">
   <div>
     <include src="partials/board/index/_mg_head.g7.html"/>
-    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-postlist">
-      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-postrow {{(query.page ?? 1) == 1 &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; post?.thumbnail &amp;&amp; !post?.is_secret &amp;&amp; post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-board-list">
+      <div data-each="post in {{posts?.data?.data ?? []}}" class="mg-board-list-row {{(query.page ?? 1) == 1 &amp;&amp; !query.search &amp;&amp; !query.category &amp;&amp; post?.thumbnail &amp;&amp; !post?.is_secret &amp;&amp; post?.id === ((posts?.data?.data ?? []).find(p => p?.row_type !== 'notice') ?? {}).id ? 'is-lead' : ''}} {{post?.row_type === 'notice' ? 'is-notice' : ''}} {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
         <!-- 행 전체가 링크 — 목록 상태(분류·검색·쪽)를 상세 주소에 붙여 돌아올 때 그대로 복원한다 -->
-        <a href="/board/{{route?.slug}}/{{post?.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-card-link">
+        <a href="/board/{{route?.slug}}/{{post?.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-board-card-link">
           <on type="click">
             <navigate :mergeQuery="true">
               <query/>
             </navigate>
           </on>
         </a>
-        <div class="mg-row-body">
+        <div class="mg-board-list-copy">
           <!-- 공지 줄에서 분류 이름이 «공지» 표식과 같으면 두 번 보이므로 빼고, 남는 것이 없으면 머리말도 접는다. 공지 표식도 여기에 단다 -->
           <span data-if="{{(post?.category &amp;&amp; !(post?.row_type === 'notice' &amp;&amp; (post?.category === '공지' || post?.category === 'Notice' || post?.category === 'お知らせ'))) || post?.row_type === 'reply' || post?.row_type === 'notice' || post?.is_secret || post?.is_new}}" class="mg-kicker">
             <span data-if="{{post?.row_type === 'notice'}}" class="mg-tag">$t:magazine.notice</span>
@@ -22,8 +22,8 @@
             <icon data-if="{{post?.is_secret}}" name="lock" size="xs"/>
             <span data-if="{{post?.is_new}}" class="mg-fresh-label">$t:magazine.fresh_post</span>
           </span>
-          <h2 class="mg-row-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
-          <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-row-excerpt mg-clamp-2">{{post?.content_preview}}</p>
+          <h2 class="mg-board-list-title mg-clamp-2"><span>{{post?.title ?? ''}}</span></h2>
+          <p data-if="{{(post?.content_preview ?? '').trim() &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-board-list-excerpt mg-clamp-2">{{post?.content_preview}}</p>
           <div class="mg-meta">
             <span>{{post?.author?.name ?? ''}}</span>
             <span class="mg-dot"/>
@@ -37,7 +37,7 @@
             <extension-point name="board_post_row_badges" class="contents" data-extension-point="board_post_row_badges" post="{{post}}" postId="{{post?.id}}" boardSlug="{{route?.slug}}" context="board_list"/>
           </div>
         </div>
-        <span data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-row-thumb">
+        <span data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-board-list-thumbnail">
           <img src="{{post?.thumbnail}}" alt="" loading="lazy"/>
         </span>
       </div>

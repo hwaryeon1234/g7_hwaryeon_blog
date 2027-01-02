@@ -2,26 +2,26 @@
 <partial description="게시판 갤러리형(gallery) 인덱스 — 화련 매거진 사진 격자">
   <div>
     <include src="partials/board/index/_mg_head.g7.html"/>
-    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-gallery">
-      <a data-each="post in {{posts?.data?.data ?? []}}" href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-photo {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
+    <div data-if="{{(posts?.data?.data ?? []).length > 0}}" class="mg-board-gallery">
+      <a data-each="post in {{posts?.data?.data ?? []}}" href="/board/{{route.slug}}/{{post.id}}" :mergeQuery="true" aria-label="{{post?.title ?? ''}}" class="mg-board-photo {{(post?.status === 'blinded' || post?.deleted_at) ? 'is-dim' : ''}}">
         <on type="click">
           <navigate :mergeQuery="true">
             <query/>
           </navigate>
         </on>
         <img data-if="{{post?.thumbnail &amp;&amp; !(post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" src="{{post?.thumbnail}}" alt="" loading="lazy"/>
-        <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-noimg">
-          <span class="mg-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
+        <div data-if="{{!post?.thumbnail || (post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage))}}" class="mg-board-noimg">
+          <span class="mg-board-noimg-title">{{post?.category || posts?.data?.board?.name}}</span>
         </div>
-        <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-media-lock">
+        <div data-if="{{post?.is_secret &amp;&amp; !(post?.is_author || posts?.data?.abilities?.can_read_secret || posts?.data?.abilities?.can_manage)}}" class="mg-board-media-lock">
           <icon name="lock"/>
         </div>
-        <span class="mg-photo-caption">
+        <span class="mg-board-photo-caption">
           <small data-if="{{post?.category}}">{{post?.category}}</small>
           <span>{{post?.title ?? ''}}</span>
-          <span class="mg-meta mg-photo-meta">
+          <span class="mg-meta mg-board-photo-meta">
             <span>{{post?.author?.name ?? ''}}</span>
-            <span class="mg-photo-stats">
+            <span class="mg-board-photo-stats">
               <span>{{(post?.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
               <span data-if="{{posts?.data?.board?.show_view_count !== false &amp;&amp; post?.view_count !== undefined &amp;&amp; post?.view_count !== null}}">$t:magazine.views|count={{post?.view_count}}</span>
             </span>

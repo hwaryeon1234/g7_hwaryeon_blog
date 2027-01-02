@@ -7,7 +7,7 @@
     "type": "basic",
     "name": "Div",
     "props": {
-        "className": "mg-article-nav"
+        "className": "mg-board-nav"
     },
     "children": [
         {
@@ -48,7 +48,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "mg-article-nav-side"
+                "className": "mg-board-nav-side"
             },
             "children": [
                 {
