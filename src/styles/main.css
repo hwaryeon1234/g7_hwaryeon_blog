@@ -6,6 +6,7 @@
 /* 화련 매거진 디자인 시스템 — 레이어 밖(unlayered)이라 Tailwind 유틸리티보다 우선한다 */
 @import './magazine.css';
 @import './editorial.css';
+@import './board-reading.css';
 
 /*
  * Typography — `prose` / `prose-sm` / `dark:prose-invert` 를 쓰는 화면이 의존한다.

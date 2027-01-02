@@ -133,21 +133,21 @@
                 "type": "layout",
                 "name": "Container",
                 "props": {
-                    "className": "mg-article mg-tint-{{route.slug}}"
+                    "className": "mg-board-page mg-tint-{{route.slug}}"
                 },
                 "children": [
                     {
                         "type": "basic",
                         "name": "Div",
                         "props": {
-                            "className": "mg-article-layout"
+                            "className": "mg-board-layout"
                         },
                         "children": [
                             {
                                 "type": "basic",
                                 "name": "Div",
                                 "props": {
-                                    "className": "mg-article-primary"
+                                    "className": "mg-board-primary"
                                 },
                                 "children": [
                                     {
@@ -161,7 +161,7 @@
                                 "id": "post_sidebar",
                                 "if": "{{post?.data?.id}}",
                                 "props": {
-                                    "className": "mg-article-sidebar",
+                                    "className": "mg-board-sidebar",
                                     "role": "complementary",
                                     "aria-label": "$t:magazine.more_in_board"
                                 },
@@ -170,21 +170,21 @@
                                         "type": "basic",
                                         "name": "Div",
                                         "props": {
-                                            "className": "mg-sidebar-card mg-sidebar-context"
+                                            "className": "mg-board-panel mg-board-panel-context"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
                                                 "name": "Div",
                                                 "props": {
-                                                    "className": "mg-sidebar-heading-row"
+                                                    "className": "mg-board-panel-heading"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
                                                         "name": "H2",
                                                         "props": {
-                                                            "className": "mg-sidebar-title"
+                                                            "className": "mg-board-panel-title"
                                                         },
                                                         "text": "$t:magazine.post_info"
                                                     },
@@ -192,7 +192,7 @@
                                                         "type": "basic",
                                                         "name": "Span",
                                                         "props": {
-                                                            "className": "mg-sidebar-heading-icon",
+                                                            "className": "mg-board-panel-icon",
                                                             "aria-hidden": "true"
                                                         },
                                                         "children": [
@@ -225,7 +225,7 @@
                                                 "props": {
                                                     "href": "/board/{{route.slug}}",
                                                     "mergeQuery": true,
-                                                    "className": "mg-sidebar-board-link"
+                                                    "className": "mg-board-panel-link"
                                                 },
                                                 "children": [
                                                     {
@@ -250,14 +250,14 @@
                                         "name": "Div",
                                         "if": "{{(_computed.morePosts ?? []).length > 0}}",
                                         "props": {
-                                            "className": "mg-sidebar-card mg-sidebar-related"
+                                            "className": "mg-board-panel mg-board-panel-related"
                                         },
                                         "children": [
                                             {
                                                 "type": "basic",
                                                 "name": "H2",
                                                 "props": {
-                                                    "className": "mg-sidebar-title"
+                                                    "className": "mg-board-panel-title"
                                                 },
                                                 "text": "$t:magazine.more_in_board"
                                             },
@@ -305,14 +305,14 @@
                                                 "props": {
                                                     "href": "/board/{{route.slug}}/{{more.id}}",
                                                     "mergeQuery": true,
-                                                    "className": "mg-sidebar-item"
+                                                    "className": "mg-board-related-item"
                                                 },
                                                 "children": [
                                                     {
                                                         "type": "basic",
                                                         "name": "Span",
                                                         "props": {
-                                                            "className": "mg-sidebar-item-number",
+                                                            "className": "mg-board-related-number",
                                                             "aria-hidden": "true"
                                                         },
                                                         "text": "{{String(moreIndex + 1).padStart(2, '0')}}"
@@ -321,7 +321,7 @@
                                                         "type": "basic",
                                                         "name": "Span",
                                                         "props": {
-                                                            "className": "mg-sidebar-item-copy"
+                                                            "className": "mg-board-related-copy"
                                                         },
                                                         "children": [
                                                             {
@@ -329,7 +329,7 @@
                                                                 "name": "Span",
                                                                 "if": "{{more.category}}",
                                                                 "props": {
-                                                                    "className": "mg-sidebar-item-category"
+                                                                    "className": "mg-board-related-category"
                                                                 },
                                                                 "text": "{{more.category}}"
                                                             },
@@ -337,7 +337,7 @@
                                                                 "type": "basic",
                                                                 "name": "Span",
                                                                 "props": {
-                                                                    "className": "mg-sidebar-item-title mg-clamp-3"
+                                                                    "className": "mg-board-related-title mg-clamp-3"
                                                                 },
                                                                 "text": "{{more.title}}"
                                                             },
@@ -345,7 +345,7 @@
                                                                 "type": "basic",
                                                                 "name": "Span",
                                                                 "props": {
-                                                                    "className": "mg-sidebar-item-date"
+                                                                    "className": "mg-board-related-date"
                                                                 },
                                                                 "text": "{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}"
                                                             }
@@ -357,7 +357,7 @@
                                                         "props": {
                                                             "name": "arrow-right",
                                                             "size": "xs",
-                                                            "className": "mg-sidebar-item-arrow"
+                                                            "className": "mg-board-related-arrow"
                                                         }
                                                     }
                                                 ]

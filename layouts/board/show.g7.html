@@ -59,39 +59,39 @@
   <computed name="commentRootMap">{{(post?.data?.comments ?? []).reduce((map, c) => ({...map, [c.id]: c.depth === 0 ? c.id : (map[c.parent_id] ?? c.parent_id)}), {})}}</computed>
   <permissions/>
   <slot name="content">
-    <container data-type="layout" class="mg-article mg-tint-{{route.slug}}">
-      <div class="mg-article-layout">
-        <div class="mg-article-primary">
+    <container data-type="layout" class="mg-board-page mg-tint-{{route.slug}}">
+      <div class="mg-board-layout">
+        <div class="mg-board-primary">
           <include src="partials/board/show/_type_renderer.g7.html"/>
         </div>
-        <div data-ref="post_sidebar" data-if="{{post?.data?.id}}" class="mg-article-sidebar" role="complementary" aria-label="$t:magazine.more_in_board">
-          <div class="mg-sidebar-card mg-sidebar-context">
-            <div class="mg-sidebar-heading-row">
-              <h2 class="mg-sidebar-title">$t:magazine.post_info</h2>
-              <span class="mg-sidebar-heading-icon" aria-hidden="true"><icon name="book-open" size="sm"/></span>
+        <div data-ref="post_sidebar" data-if="{{post?.data?.id}}" class="mg-board-sidebar" role="complementary" aria-label="$t:magazine.more_in_board">
+          <div class="mg-board-panel mg-board-panel-context">
+            <div class="mg-board-panel-heading">
+              <h2 class="mg-board-panel-title">$t:magazine.post_info</h2>
+              <span class="mg-board-panel-icon" aria-hidden="true"><icon name="book-open" size="sm"/></span>
             </div>
-            <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-sidebar-board-link">
+            <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-board-panel-link">
               <on type="click"><navigate path="/board/{{route.slug}}" :mergeQuery="true"><query/></navigate></on>
               <span>$t:magazine.back_to_board|name={{post?.data?.board?.name ?? ''}}</span>
               <icon name="arrow-right" size="sm"/>
             </a>
           </div>
-          <div data-if="{{(_computed.morePosts ?? []).length > 0}}" class="mg-sidebar-card mg-sidebar-related">
-            <h2 class="mg-sidebar-title">$t:magazine.more_in_board</h2>
-            <a data-each="more, moreIndex in {{_computed.morePosts ?? []}}" href="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true" class="mg-sidebar-item">
+          <div data-if="{{(_computed.morePosts ?? []).length > 0}}" class="mg-board-panel mg-board-panel-related">
+            <h2 class="mg-board-panel-title">$t:magazine.more_in_board</h2>
+            <a data-each="more, moreIndex in {{_computed.morePosts ?? []}}" href="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true" class="mg-board-related-item">
               <on type="click">
                 <sequence>
                   <set-state target="local" :isScraped="null" :scrapCount="null" :scrapLoading="null" :reactingTypeId="null" :reactionApplied="null" :myReactionTypeId="null" :reactionCounts="null" :commentReacting="null" :commentReactionApplied="null" :commentMyReaction="null" :commentReactionCounts="null"/>
                   <navigate path="/board/{{route.slug}}/{{more.id}}" :mergeQuery="true"><query/></navigate>
                 </sequence>
               </on>
-              <span class="mg-sidebar-item-number" aria-hidden="true">{{String(moreIndex + 1).padStart(2, '0')}}</span>
-              <span class="mg-sidebar-item-copy">
-                <span data-if="{{more.category}}" class="mg-sidebar-item-category">{{more.category}}</span>
-                <span class="mg-sidebar-item-title mg-clamp-3">{{more.title}}</span>
-                <span class="mg-sidebar-item-date">{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
+              <span class="mg-board-related-number" aria-hidden="true">{{String(moreIndex + 1).padStart(2, '0')}}</span>
+              <span class="mg-board-related-copy">
+                <span data-if="{{more.category}}" class="mg-board-related-category">{{more.category}}</span>
+                <span class="mg-board-related-title mg-clamp-3">{{more.title}}</span>
+                <span class="mg-board-related-date">{{(more.created_at ?? '').slice(0, 10).split('-').join('.')}}</span>
               </span>
-              <icon name="arrow-right" size="xs" class="mg-sidebar-item-arrow"/>
+              <icon name="arrow-right" size="xs" class="mg-board-related-arrow"/>
             </a>
           </div>
         </div>

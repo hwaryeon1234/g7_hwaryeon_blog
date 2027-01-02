@@ -16,7 +16,7 @@
             "type": "basic",
             "name": "Div",
             "props": {
-                "className": "mg-article-card"
+                "className": "mg-board-article"
             },
             "children": [
                 {
@@ -25,7 +25,7 @@
                     "name": "Div",
                     "if": "{{post?.data?.abilities?.can_access_admin}}",
                     "props": {
-                        "className": "mg-article-admin"
+                        "className": "mg-board-admin"
                     },
                     "children": [
                         {
@@ -86,7 +86,7 @@
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "mg-article-head"
+                        "className": "mg-board-article-head"
                     },
                     "children": [
                         {
@@ -166,7 +166,7 @@
                             "type": "basic",
                             "name": "H1",
                             "props": {
-                                "className": "mg-article-title"
+                                "className": "mg-board-title"
                             },
                             "text": "{{post?.data?.title ?? ''}}"
                         },
@@ -187,14 +187,14 @@
                             "type": "basic",
                             "name": "Div",
                             "props": {
-                                "className": "mg-byline"
+                                "className": "mg-board-meta"
                             },
                             "children": [
                                 {
                                     "type": "basic",
                                     "name": "Div",
                                     "props": {
-                                        "className": "mg-byline-author"
+                                        "className": "mg-board-author"
                                     },
                                     "children": [
                                         {
@@ -204,7 +204,7 @@
                                             "props": {
                                                 "src": "{{post?.data?.author?.avatar}}",
                                                 "alt": "",
-                                                "className": "mg-byline-avatar"
+                                                "className": "mg-board-avatar"
                                             }
                                         },
                                         {
@@ -228,7 +228,7 @@
                                             "name": "Span",
                                             "if": "{{!!post?.data?.created_at}}",
                                             "props": {
-                                                "className": "mg-byline-date"
+                                                "className": "mg-board-date"
                                             },
                                             "children": [
                                                 {
@@ -244,7 +244,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 0}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_sun"
                                                 },
@@ -253,7 +253,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 1}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_mon"
                                                 },
@@ -262,7 +262,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 2}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_tue"
                                                 },
@@ -271,7 +271,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 3}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_wed"
                                                 },
@@ -280,7 +280,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 4}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_thu"
                                                 },
@@ -289,7 +289,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 5}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_fri"
                                                 },
@@ -298,7 +298,7 @@
                                                     "name": "Span",
                                                     "if": "{{_computed.postWeekday === 6}}",
                                                     "props": {
-                                                        "className": "mg-byline-day"
+                                                        "className": "mg-board-day"
                                                     },
                                                     "text": "$t:magazine.weekday_sat"
                                                 },
@@ -577,7 +577,7 @@
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "mg-article-body"
+                        "className": "mg-board-body"
                     },
                     "children": [
                         {
@@ -1148,7 +1148,7 @@
                     "name": "Div",
                     "if": "{{(post?.data?.board?.use_reaction && (post?.data?.board?.reaction_type_options ?? []).length > 0) || post?.data?.is_guest_post || post?.data?.is_author || post?.data?.abilities?.can_manage || post?.data?.board?.use_reply || (_global.currentUser?.uuid && post?.data?.board?.use_report)}}",
                     "props": {
-                        "className": "mg-article-bar"
+                        "className": "mg-board-actions"
                     },
                     "children": [
                         {

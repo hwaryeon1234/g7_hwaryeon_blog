@@ -1,6 +1,6 @@
 <!-- 글 위쪽 막대 — 왼쪽은 게시판 목록으로(목록 상태를 그대로 복원), 오른쪽은 이전·다음 글. -->
 <partial description="게시글 상단 네비게이션. 게시판 목록으로 + 이전글/다음글">
-  <div class="mg-article-nav">
+  <div class="mg-board-nav">
     <!-- 목록으로 — 상세 주소에 실린 목록 상태(분류·검색·쪽)를 그대로 가지고 돌아간다 -->
     <a href="/board/{{route.slug}}" :mergeQuery="true" class="mg-more">
       <on type="click">
@@ -11,7 +11,7 @@
       <icon name="arrow-left"/>
       <span>{{post?.data?.board?.name ?? ''}}</span>
     </a>
-    <div class="mg-article-nav-side">
+    <div class="mg-board-nav-side">
       <a href="/board/{{route.slug}}/{{navigation.data.prev.id}}" :mergeQuery="true" data-if="{{navigation?.data?.prev?.id}}" class="mg-more">
         <on type="click">
           <!-- 글을 옮기면 앞 글의 반응·스크랩 낙관값이 남지 않도록 지운다 -->

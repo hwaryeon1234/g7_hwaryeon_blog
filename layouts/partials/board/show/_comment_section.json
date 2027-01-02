@@ -7,21 +7,21 @@
     "type": "basic",
     "name": "Div",
     "props": {
-        "className": "mg-comments"
+        "className": "mg-board-comments"
     },
     "children": [
         {
             "type": "basic",
             "name": "H3",
             "props": {
-                "className": "mg-comments-head"
+                "className": "mg-board-comments-head"
             },
             "children": [
                 {
                     "type": "basic",
                     "name": "Div",
                     "props": {
-                        "className": "mg-comments-title"
+                        "className": "mg-board-comments-title"
                     },
                     "children": [
                         {
@@ -42,7 +42,7 @@
                             "type": "basic",
                             "name": "Span",
                             "props": {
-                                "className": "mg-comments-count"
+                                "className": "mg-board-comments-count"
                             },
                             "text": "{{post?.data?.comment_count ?? 0}}"
                         }
@@ -94,7 +94,7 @@
             "name": "Div",
             "if": "{{(post?.data?.comment_count ?? 0) === 0 && post?.data?.abilities?.can_write_comments && post?.data?.status !== 'blinded'}}",
             "props": {
-                "className": "mg-comments-empty"
+                "className": "mg-board-comments-empty"
             },
             "children": [
                 {
