@@ -1,20 +1,20 @@
 /* 화련의 블로그 — 사진과 글을 한 지면에 배치하는 편집 스타일 */
 :root {
-  --mg-paper: #f6f2eb;
-  --mg-surface: #fffcf7;
-  --mg-sunken: #eee6da;
-  --mg-warm: #f0e8dd;
+  --mg-paper: #ffffff;
+  --mg-surface: #ffffff;
+  --mg-sunken: #f6f6f6;
+  --mg-warm: #f7f7f7;
   --mg-ink: #29232a;
   --mg-ink-2: #494149;
   --mg-muted: #675b65;
-  --mg-line: #dcd0c4;
-  --mg-card-line: #dcd0c4;
+  --mg-line: #e3e3e3;
+  --mg-card-line: #dddddd;
   --mg-line-strong: #765369;
   --mg-accent: #7c3658;
   --mg-accent-strong: #662343;
   --mg-accent-soft: #f0dfe8;
-  --mg-editorial-wash: #eee4e9;
-  --mg-editorial-code: #eee7ef;
+  --mg-editorial-wash: #f4f2f3;
+  --mg-editorial-code: #f3f2f3;
   --mg-editorial-touch: 44px;
   --mg-editorial-radius: 12px;
   --mg-cover-paper: #45243e;
