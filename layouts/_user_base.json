@@ -1796,7 +1796,22 @@
                                                     "props": {
                                                         "className": "mg-footer-label"
                                                     },
-                                                    "text": "$t:magazine.footer_topics"
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "📚"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_topics"
+                                                        }
+                                                    ]
                                                 },
                                                 {
                                                     "type": "basic",
@@ -1843,7 +1858,22 @@
                                                     "props": {
                                                         "className": "mg-footer-label"
                                                     },
-                                                    "text": "$t:magazine.footer_blog"
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "✍️"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_blog"
+                                                        }
+                                                    ]
                                                 },
                                                 {
                                                     "type": "basic",
@@ -1969,7 +1999,22 @@
                                                     "props": {
                                                         "className": "mg-footer-label"
                                                     },
-                                                    "text": "$t:magazine.footer_quick"
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "🧭"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_quick"
+                                                        }
+                                                    ]
                                                 },
                                                 {
                                                     "type": "basic",

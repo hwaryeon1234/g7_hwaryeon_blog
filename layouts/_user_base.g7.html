@@ -497,7 +497,7 @@
         </div>
         <div class="mg-footer-menu">
           <div data-if="{{(boards?.data ?? []).length > 0}}" class="mg-footer-link-group" role="navigation" aria-label="$t:magazine.footer_topics">
-            <div class="mg-footer-label">$t:magazine.footer_topics</div>
+            <div class="mg-footer-label"><span class="mg-footer-emoji" aria-hidden="true">📚</span><span>$t:magazine.footer_topics</span></div>
             <div class="mg-footer-links">
               <a data-each="board in {{(boards?.data ?? []).slice(0, 6)}}" href="/board/{{board.slug}}" class="mg-footer-link">
                 <on type="click">
@@ -508,7 +508,7 @@
             </div>
           </div>
           <div class="mg-footer-link-group" role="navigation" aria-label="$t:magazine.footer_blog">
-            <div class="mg-footer-label">$t:magazine.footer_blog</div>
+            <div class="mg-footer-label"><span class="mg-footer-emoji" aria-hidden="true">✍️</span><span>$t:magazine.footer_blog</span></div>
             <div class="mg-footer-links">
               <a data-if="{{_global.activeModules?.includes('sirsoft-board') ?? true}}" href="/boards/popular" class="mg-footer-link">
                 <on type="click">
@@ -538,7 +538,7 @@
             </div>
           </div>
           <div class="mg-footer-quick" role="navigation" aria-label="$t:magazine.footer_quick">
-            <div class="mg-footer-label">$t:magazine.footer_quick</div>
+            <div class="mg-footer-label"><span class="mg-footer-emoji" aria-hidden="true">🧭</span><span>$t:magazine.footer_quick</span></div>
             <div class="mg-footer-links">
               <a href="/" class="mg-footer-link">
                 <on type="click">

@@ -529,7 +529,7 @@
 
 .mg-footer-link-group {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
   gap: 4px 12px;
   align-items: start;
 }
@@ -548,11 +548,20 @@
 }
 
 .mg-footer :is(.mg-footer-menu, .mg-footer-quick) .mg-footer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin: 0;
   color: var(--mg-ink);
   font-size: 13px;
   line-height: 2;
   letter-spacing: 0;
+}
+
+.mg-footer-emoji {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
 }
 
 .mg-footer .mg-footer-links {
@@ -618,6 +627,19 @@
   color: var(--mg-ink-2);
 }
 
+/* The provider marks short fields as nowrap and leaves the address free to wrap. */
+.mg-footer-business [role='contentinfo'] > div > span:not([class~='ecommerce:whitespace-nowrap']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  grid-column: 1 / -1;
+}
+
+.mg-footer-business [role='contentinfo'] > div > span:not([class~='ecommerce:whitespace-nowrap']) > span:first-child {
+  margin: 0;
+}
+
 .mg-footer-business [role='contentinfo'] a {
   display: block;
   width: fit-content;
@@ -646,7 +668,7 @@
   }
 
   .mg-footer-link-group {
-    grid-template-columns: 2.75rem minmax(0, 1fr);
+    grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr);
     column-gap: 10px;
   }
 
