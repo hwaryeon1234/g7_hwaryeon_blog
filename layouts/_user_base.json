@@ -1721,43 +1721,70 @@
                                     "type": "basic",
                                     "name": "Div",
                                     "props": {
-                                        "className": "mg-footer-top"
+                                        "className": "mg-footer-policy",
+                                        "role": "navigation",
+                                        "aria-label": "$t:magazine.footer_policy"
                                     },
                                     "children": [
                                         {
+                                            "comment": "안내 문서는 페이지 모듈이 슬러그로 서빙한다 — 관리자 화면에서 about·privacy·terms 문서를 만들어 두면 열린다.",
                                             "type": "basic",
-                                            "name": "Div",
-                                            "children": [
+                                            "name": "A",
+                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                            "actions": [
                                                 {
-                                                    "comment": "관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준)",
-                                                    "type": "basic",
-                                                    "name": "Img",
-                                                    "if": "{{_global.settings?.general?.site_logo_url}}",
-                                                    "props": {
-                                                        "src": "{{_global.settings?.general?.site_logo_url}}",
-                                                        "alt": "{{_global.settings?.general?.site_name ?? ''}}",
-                                                        "className": "mg-footer-logo"
-                                                    }
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "Div",
-                                                    "if": "{{!_global.settings?.general?.site_logo_url}}",
-                                                    "props": {
-                                                        "className": "mg-footer-brand"
-                                                    },
-                                                    "text": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "P",
-                                                    "props": {
-                                                        "className": "mg-footer-desc"
-                                                    },
-                                                    "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
+                                                    "type": "click",
+                                                    "handler": "navigate"
                                                 }
-                                            ]
+                                            ],
+                                            "props": {
+                                                "href": "/page/about",
+                                                "className": "mg-footer-link"
+                                            },
+                                            "text": "$t:magazine.footer_about"
                                         },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/page/privacy",
+                                                "className": "mg-footer-link"
+                                            },
+                                            "text": "$t:magazine.footer_privacy"
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "A",
+                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                            "actions": [
+                                                {
+                                                    "type": "click",
+                                                    "handler": "navigate"
+                                                }
+                                            ],
+                                            "props": {
+                                                "href": "/page/terms",
+                                                "className": "mg-footer-link"
+                                            },
+                                            "text": "$t:magazine.footer_terms"
+                                        }
+                                    ],
+                                    "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}"
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-footer-menu"
+                                    },
+                                    "children": [
                                         {
                                             "type": "basic",
                                             "name": "Div",
@@ -1769,7 +1796,22 @@
                                                     "props": {
                                                         "className": "mg-footer-label"
                                                     },
-                                                    "text": "$t:magazine.footer_topics"
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "📚"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_topics"
+                                                        }
+                                                    ]
                                                 },
                                                 {
                                                     "type": "basic",
@@ -1799,7 +1841,12 @@
                                                         }
                                                     ]
                                                 }
-                                            ]
+                                            ],
+                                            "props": {
+                                                "className": "mg-footer-link-group",
+                                                "role": "navigation",
+                                                "aria-label": "$t:magazine.footer_topics"
+                                            }
                                         },
                                         {
                                             "type": "basic",
@@ -1811,7 +1858,22 @@
                                                     "props": {
                                                         "className": "mg-footer-label"
                                                     },
-                                                    "text": "$t:magazine.footer_blog"
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "✍️"
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_blog"
+                                                        }
+                                                    ]
                                                 },
                                                 {
                                                     "type": "basic",
@@ -1850,12 +1912,120 @@
                                                                 "className": "mg-footer-link"
                                                             },
                                                             "text": "$t:magazine.search"
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "className": "mg-footer-link-group",
+                                                "role": "navigation",
+                                                "aria-label": "$t:magazine.footer_blog"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "basic",
+                                    "name": "Div",
+                                    "props": {
+                                        "className": "mg-footer-body"
+                                    },
+                                    "children": [
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "children": [
+                                                {
+                                                    "comment": "관리자 설정의 사이트 로고가 있으면 그것을, 없으면 사이트 이름을 쓴다(머리글과 같은 기준)",
+                                                    "type": "basic",
+                                                    "name": "Img",
+                                                    "if": "{{_global.settings?.general?.site_logo_url}}",
+                                                    "props": {
+                                                        "src": "{{_global.settings?.general?.site_logo_url}}",
+                                                        "alt": "{{_global.settings?.general?.site_name ?? ''}}",
+                                                        "className": "mg-footer-logo"
+                                                    }
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "if": "{{!_global.settings?.general?.site_logo_url}}",
+                                                    "props": {
+                                                        "className": "mg-footer-brand"
+                                                    },
+                                                    "text": "{{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "P",
+                                                    "props": {
+                                                        "className": "mg-footer-desc"
+                                                    },
+                                                    "text": "{{_global.settings?.general?.site_description || $t('magazine.intro_desc')}}"
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-business"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "comment": "플러그인이 제공하는 사업자 정보",
+                                                            "id": "user_global_footer_slot",
+                                                            "type": "extension_point",
+                                                            "name": "user_global_footer",
+                                                            "default": []
+                                                        }
+                                                    ]
+                                                }
+                                            ],
+                                            "props": {
+                                                "className": "mg-footer-identity"
+                                            }
+                                        },
+                                        {
+                                            "type": "basic",
+                                            "name": "Div",
+                                            "props": {
+                                                "className": "mg-footer-quick",
+                                                "role": "navigation",
+                                                "aria-label": "$t:magazine.footer_quick"
+                                            },
+                                            "children": [
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-label"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "props": {
+                                                                "className": "mg-footer-emoji",
+                                                                "aria-hidden": "true"
+                                                            },
+                                                            "text": "🧭"
                                                         },
                                                         {
-                                                            "comment": "안내 문서는 페이지 모듈이 슬러그로 서빙한다 — 관리자 화면에서 about·privacy·terms 문서를 만들어 두면 열린다.",
+                                                            "type": "basic",
+                                                            "name": "Span",
+                                                            "text": "$t:magazine.footer_quick"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-links"
+                                                    },
+                                                    "children": [
+                                                        {
                                                             "type": "basic",
                                                             "name": "A",
-                                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
                                                             "actions": [
                                                                 {
                                                                     "type": "click",
@@ -1863,15 +2033,15 @@
                                                                 }
                                                             ],
                                                             "props": {
-                                                                "href": "/page/about",
+                                                                "href": "/",
                                                                 "className": "mg-footer-link"
                                                             },
-                                                            "text": "$t:magazine.footer_about"
+                                                            "text": "$t:magazine.home"
                                                         },
                                                         {
                                                             "type": "basic",
                                                             "name": "A",
-                                                            "if": "{{_global.activeModules?.includes('sirsoft-page') ?? true}}",
+                                                            "if": "{{_global.activeModules?.includes('sirsoft-board') ?? true}}",
                                                             "actions": [
                                                                 {
                                                                     "type": "click",
@@ -1879,10 +2049,85 @@
                                                                 }
                                                             ],
                                                             "props": {
-                                                                "href": "/page/privacy",
+                                                                "href": "/boards",
                                                                 "className": "mg-footer-link"
                                                             },
-                                                            "text": "$t:magazine.footer_privacy"
+                                                            "text": "$t:magazine.all_topics"
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "basic",
+                                                    "name": "Div",
+                                                    "props": {
+                                                        "className": "mg-footer-social"
+                                                    },
+                                                    "children": [
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.settings?.social?.github}}",
+                                                            "props": {
+                                                                "href": "{{_global.settings?.social?.github}}",
+                                                                "target": "_blank",
+                                                                "rel": "noopener noreferrer",
+                                                                "className": "mg-icon-btn",
+                                                                "aria-label": "GitHub"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "type": "basic",
+                                                                    "name": "Icon",
+                                                                    "props": {
+                                                                        "name": "fa-github",
+                                                                        "iconStyle": "brands"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.settings?.social?.twitter}}",
+                                                            "props": {
+                                                                "href": "{{_global.settings?.social?.twitter}}",
+                                                                "target": "_blank",
+                                                                "rel": "noopener noreferrer",
+                                                                "className": "mg-icon-btn",
+                                                                "aria-label": "X"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "type": "basic",
+                                                                    "name": "Icon",
+                                                                    "props": {
+                                                                        "name": "fa-x-twitter",
+                                                                        "iconStyle": "brands"
+                                                                    }
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "type": "basic",
+                                                            "name": "A",
+                                                            "if": "{{_global.settings?.social?.discord}}",
+                                                            "props": {
+                                                                "href": "{{_global.settings?.social?.discord}}",
+                                                                "target": "_blank",
+                                                                "rel": "noopener noreferrer",
+                                                                "className": "mg-icon-btn",
+                                                                "aria-label": "Discord"
+                                                            },
+                                                            "children": [
+                                                                {
+                                                                    "type": "basic",
+                                                                    "name": "Icon",
+                                                                    "props": {
+                                                                        "name": "fa-discord",
+                                                                        "iconStyle": "brands"
+                                                                    }
+                                                                }
+                                                            ]
                                                         }
                                                     ]
                                                 }
@@ -1901,94 +2146,12 @@
                                             "type": "basic",
                                             "name": "Span",
                                             "text": "$t:footer.copyright|siteName={{_global.settings?.general?.site_name ?? $t('user.base_layout_title')}}"
-                                        },
-                                        {
-                                            "type": "basic",
-                                            "name": "Div",
-                                            "props": {
-                                                "className": "mg-footer-social"
-                                            },
-                                            "children": [
-                                                {
-                                                    "type": "basic",
-                                                    "name": "A",
-                                                    "if": "{{_global.settings?.social?.github}}",
-                                                    "props": {
-                                                        "href": "{{_global.settings?.social?.github}}",
-                                                        "target": "_blank",
-                                                        "rel": "noopener noreferrer",
-                                                        "className": "mg-icon-btn",
-                                                        "aria-label": "GitHub"
-                                                    },
-                                                    "children": [
-                                                        {
-                                                            "type": "basic",
-                                                            "name": "Icon",
-                                                            "props": {
-                                                                "name": "fa-github",
-                                                                "iconStyle": "brands"
-                                                            }
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "A",
-                                                    "if": "{{_global.settings?.social?.twitter}}",
-                                                    "props": {
-                                                        "href": "{{_global.settings?.social?.twitter}}",
-                                                        "target": "_blank",
-                                                        "rel": "noopener noreferrer",
-                                                        "className": "mg-icon-btn",
-                                                        "aria-label": "X"
-                                                    },
-                                                    "children": [
-                                                        {
-                                                            "type": "basic",
-                                                            "name": "Icon",
-                                                            "props": {
-                                                                "name": "fa-x-twitter",
-                                                                "iconStyle": "brands"
-                                                            }
-                                                        }
-                                                    ]
-                                                },
-                                                {
-                                                    "type": "basic",
-                                                    "name": "A",
-                                                    "if": "{{_global.settings?.social?.discord}}",
-                                                    "props": {
-                                                        "href": "{{_global.settings?.social?.discord}}",
-                                                        "target": "_blank",
-                                                        "rel": "noopener noreferrer",
-                                                        "className": "mg-icon-btn",
-                                                        "aria-label": "Discord"
-                                                    },
-                                                    "children": [
-                                                        {
-                                                            "type": "basic",
-                                                            "name": "Icon",
-                                                            "props": {
-                                                                "name": "fa-discord",
-                                                                "iconStyle": "brands"
-                                                            }
-                                                        }
-                                                    ]
-                                                }
-                                            ]
                                         }
                                     ]
                                 }
                             ]
                         }
                     ]
-                },
-                {
-                    "comment": "플러그인이 바닥글 아래 정보 영역을 붙일 수 있는 공용 확장 지점",
-                    "id": "user_global_footer_slot",
-                    "type": "extension_point",
-                    "name": "user_global_footer",
-                    "default": []
                 }
             ]
         }

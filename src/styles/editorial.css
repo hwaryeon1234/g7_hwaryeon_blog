@@ -491,55 +491,196 @@
   background: var(--mg-editorial-wash);
 }
 
+/* 정책, 메뉴, 운영 정보, 저작권을 각각의 줄에 배치한다. */
 .mg-root .mg-footer {
-  border-top: 2px solid var(--mg-line-strong);
+  border-top: 1px solid var(--mg-card-line);
   background: var(--mg-editorial-wash);
 }
 
-.mg-root .mg-footer-top {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .85fr);
-  gap: 8px 18px;
-  padding: 12px 0 8px;
+.mg-footer-policy,
+.mg-footer-menu,
+.mg-footer-body {
+  border-bottom: 1px solid var(--mg-card-line);
 }
 
-.mg-root .mg-footer-logo {
-  height: 27px;
+.mg-footer-policy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(16px, 2.5vw, 32px);
+  padding-block: 14px;
+  font-weight: 700;
+}
+
+.mg-footer-menu,
+.mg-footer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 27%);
+  align-items: start;
+  gap: 24px clamp(24px, 5vw, 64px);
+}
+
+.mg-footer-menu {
+  padding-block: 20px;
+}
+
+.mg-footer-body {
+  padding-block: clamp(24px, 3vw, 42px);
+}
+
+.mg-footer-link-group {
+  display: grid;
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: start;
+}
+
+.mg-footer-body .mg-footer-logo {
+  height: 38px;
+  max-width: 100%;
   object-fit: contain;
 }
 
-.mg-root .mg-footer-desc {
-  margin-top: 2px;
-  font-size: 12px;
-  line-height: 1.35;
+.mg-footer-body .mg-footer-desc {
+  max-width: 50ch;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-.mg-root .mg-footer-label {
-  margin-bottom: 3px;
-}
-
-.mg-root .mg-footer-links {
-  flex-flow: row wrap;
-  gap: 3px 12px;
-}
-
-.mg-root .mg-footer-link {
+.mg-footer :is(.mg-footer-menu, .mg-footer-quick) .mg-footer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--mg-ink);
   font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+.mg-footer-emoji {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.mg-footer .mg-footer-links {
+  flex-flow: row wrap;
+  gap: 4px 18px;
+}
+
+.mg-footer .mg-footer-link {
+  max-width: 100%;
+  padding-block: 3px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
+.mg-footer-quick {
+  min-width: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--mg-card-line);
+}
+
+.mg-footer-quick .mg-footer-links {
+  margin-top: 6px;
+}
+
+.mg-footer-quick .mg-footer-social:not(:empty) {
+  margin-top: 10px;
+}
+
+.mg-footer-business [role='contentinfo'] {
+  margin-top: 18px;
+  border: 0;
+  background: transparent;
+}
+
+.mg-footer-business [role='contentinfo'] > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px 24px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: var(--mg-ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mg-footer-business [role='contentinfo'] > div > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mg-footer-business [role='contentinfo'] > div > span > span:first-child {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--mg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mg-footer-business [role='contentinfo'] > div > span > span:not(:first-child) {
+  margin-inline-start: 0;
+  color: var(--mg-ink-2);
+}
+
+/* The provider marks short fields as nowrap and leaves the address free to wrap. */
+.mg-footer-business [role='contentinfo'] > div > span:not([class~='ecommerce:whitespace-nowrap']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  grid-column: 1 / -1;
+}
+
+.mg-footer-business [role='contentinfo'] > div > span:not([class~='ecommerce:whitespace-nowrap']) > span:first-child {
+  margin: 0;
+}
+
+.mg-footer-business [role='contentinfo'] a {
+  display: block;
+  width: fit-content;
+  margin: 3px 0 0;
+  color: var(--mg-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .mg-root .mg-footer .mg-footer-bottom {
-  padding: 6px 0;
+  justify-content: flex-start;
+  padding: 14px 0 16px;
+  border: 0;
   font-size: 12px;
 }
 
-:is(#user_global_footer_slot, .mg-footer + div:has(> [role="contentinfo"])) > [role="contentinfo"] > div {
-  padding-block: 6px 10px;
-  line-height: 1.4;
-}
-
 @media (max-width: 767px) {
-  .mg-root .mg-footer-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .mg-footer-menu,
+  .mg-footer-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .mg-footer-menu {
+    padding-block: 16px;
+  }
+
+  .mg-footer-link-group {
+    grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .mg-footer-quick {
+    padding: 12px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--mg-card-line);
+  }
+
+  .mg-footer-business [role='contentinfo'] > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    column-gap: 12px;
   }
 }
 
